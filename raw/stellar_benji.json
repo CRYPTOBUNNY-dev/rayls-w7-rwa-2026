@@ -1,0 +1,31 @@
+{
+  "asset": {
+    "accounts": {
+      "authorized": 1412,
+      "authorized_to_maintain_liabilities": 0,
+      "unauthorized": 1187
+    },
+    "balances": {
+      "authorized": "1159694079.5407917",
+      "authorized_to_maintain_liabilities": "0.0000000",
+      "unauthorized": "25.1845626"
+    },
+    "code": "BENJI",
+    "contract_id": "CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A"
+  },
+  "flags": {
+    "auth_clawback_enabled": true,
+    "auth_immutable": false,
+    "auth_required": true,
+    "auth_revocable": true
+  },
+  "home_domain": "www.franklintempleton.com",
+  "issuer": "GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+  "signer_count": 15,
+  "stellar_toml": "https://www.franklintempleton.com/.well-known/stellar.toml",
+  "thresholds": {
+    "high_threshold": 6,
+    "low_threshold": 2,
+    "med_threshold": 2
+  }
+}

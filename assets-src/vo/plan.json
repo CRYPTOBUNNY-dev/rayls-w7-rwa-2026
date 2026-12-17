@@ -1,0 +1,50 @@
+[
+ {
+  "i": 0,
+  "start": 0.3,
+  "dur": 5.37,
+  "text": "The Compliance Officer's RWA Test, running live. One command, read only, no keys."
+ },
+ {
+  "i": 1,
+  "start": 6.8,
+  "dur": 4.12,
+  "text": "Four live chains first. On Rayls, the finalized block is the latest block."
+ },
+ {
+  "i": 2,
+  "start": 13.4,
+  "dur": 7.74,
+  "text": "On Rayls mainnet, a transfer of TokenOne's NF01 to a brand-new wallet reverts with CannotTransfer. The approved transfer passes."
+ },
+ {
+  "i": 3,
+  "start": 22.4,
+  "dur": 6.39,
+  "text": "NF02 and NF03 have no module attached yet. All three add up to the issuer's thirty five million reais."
+ },
+ {
+  "i": 4,
+  "start": 31.0,
+  "dur": 4.86,
+  "text": "BlackRock's BUIDL rejects the fresh wallet on Ethereum and Avalanche. Registered holders pass."
+ },
+ {
+  "i": 5,
+  "start": 38.6,
+  "dur": 2.8,
+  "text": "Ondo's OUSG only lets a KYC'd wallet receive."
+ },
+ {
+  "i": 6,
+  "start": 42.2,
+  "dur": 4.67,
+  "text": "On Stellar, Franklin Templeton's BENJI issuer has auth required, revocable and clawback on."
+ },
+ {
+  "i": 7,
+  "start": 47.6,
+  "dur": 5.11,
+  "text": "Fifty four of fifty four checks pass, and every raw file matches its SHA-256 hash."
+ }
+]

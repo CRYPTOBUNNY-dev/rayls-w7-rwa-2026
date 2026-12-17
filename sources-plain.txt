@@ -1,0 +1,20 @@
+1. RWAWeekly, Tokenized RWAs by blockchain: https://rwaweekly.io/chains/
+2. RWAWeekly, Which blockchain holds the most tokenised RWAs: https://rwaweekly.io/compare/tokenised-rwas-by-blockchain/
+3. Memeburn, BlackRock's first blockchain report: https://memeburn.com/blackrocks-first-blockchain-report-ranks-7-networks/
+4. Rayls Transparency Portal: https://dapp.rayls.com/transparency
+5. Rayls blog, TokenOne on the Rayls Public Chain: https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain
+6. Rayls on X, Capitare announcement (Dec 15, 2026): https://x.com/RaylsLabs/status/2132875148672065955
+7. Rayls blog, Núclea AMA recap: https://www.rayls.com/blog/nuclea-rayls-ama-recap
+8. Rayls docs, Rayls Private Networks: https://docs.rayls.com/docs/rayls-private-networks
+9. Rayls docs, Build for the Rayls Public Chain: https://docs.rayls.com/docs/public-chain-reference
+10. Rayls explorer, NF01: https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376
+11. BlackRock, official token addresses: https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses
+12. Ondo docs, smart contract addresses: https://docs.ondo.finance/addresses
+13. Stellar Horizon, BENJI issuer account: https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5
+14. Circle, USDC smart contract for BUIDL investors: https://www.circle.com/pressroom/circle-announces-usdc-smart-contract-for-transfers-by-blackrocks-buidl-fund-investors
+15. EIB, first digital bond on a public blockchain: https://www.eib.org/en/press/all/2021-141-european-investment-bank-eib-issues-its-first-ever-digital-bond-on-a-public-blockchain
+16. Alea Research, Benji on Stellar: https://alearesearch.io/newsletters/benji-first-tokenized-treasuries
+17. Broadridge, Distributed Ledger Repo November 2026 volume: https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html
+18. Canton docs, Privacy model: https://docs.canton.network/overview/learn/privacy-model
+19. Chainlink data feeds: https://data.chain.link/
+20. Verifier repo: https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026

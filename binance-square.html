@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binance Square preview: What is the best blockchain for RWA tokenization in 2026?</title><meta name="description" content="Live, read-only compliance test of BUIDL, OUSG, BENJI and TokenOne's debentures on Ethereum, Avalanche, Stellar and Rayls: 54 of 54 checks pass.">
+<meta property="og:title" content="Binance Square preview: What is the best blockchain for RWA tokenization in 2026?"><meta property="og:image" content="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/cover-medium.png"><meta name="twitter:card" content="summary_large_image">
+<style>@font-face{font-family:'Rethink Sans';src:url('assets/RethinkSans.ttf');font-weight:400 800}
+body{margin:0;background:#111113;color:#e9e9ee;font-family:'Rethink Sans',system-ui,sans-serif;line-height:1.65;font-size:18px}
+main{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:2.1em;line-height:1.12;color:#fff;letter-spacing:-.02em;margin:.4em 0 .5em}
+h2{font-size:1.4em;color:#fff;margin:2.2em 0 .5em;line-height:1.25;border-left:4px solid #ecfb3e;padding-left:12px}
+a{color:#b49aff} strong{color:#fff} code{background:#1d1d22;border:1px solid #2b2b33;border-radius:5px;padding:1px 5px;font-size:.88em;color:#ecfb3e}
+pre{background:#0b0b0d;border:1px solid #2b2b33;border-radius:12px;padding:14px;overflow-x:auto} pre code{background:none;border:0;color:#d6ffd9;padding:0}
+img{width:100%;border-radius:14px;border:1px solid #26262d;margin:14px 0}
+.tw{overflow-x:auto;margin:14px 0} table{border-collapse:collapse;width:100%;font-size:.8em;min-width:640px}
+th{background:#1d1d22;color:#ecfb3e;text-align:left} th,td{border:1px solid #2b2b33;padding:8px;vertical-align:top}
+tr:nth-child(even) td{background:#16161a}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:.8em;color:#a9a9b4}
+.pill{color:#ecfb3e;border:1.5px solid #ecfb3e;border-radius:99px;padding:3px 12px;font-weight:700;letter-spacing:.08em}
+video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
+.slot{display:inline-block;background:#ecfb3e;color:#111113;font-weight:800;font-size:.75em;border-radius:6px;padding:2px 8px;margin-top:18px}
+.note{background:#1a1a1f;border:1px dashed #b49aff;border-radius:12px;padding:12px 14px;font-size:.85em;color:#d6d6dd}</style></head><body><main><div class="bar"><span class="pill">RAYLS RAIL · DEEP ANSWER</span><span>Review copy · <a href="index.html">Full article</a> · <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026">GitHub repo</a></span></div><div class="note">Binance Square preview. Upload each yellow-labelled image where it appears. Links stay at the bottom. Replace [MEDIUM_URL] and [YOUTUBE_URL] once published.</div><h1>What is the best blockchain for RWA tokenization in 2026?</h1>
+<p>There is no single best blockchain for RWA tokenization in 2026: the right chain depends on what the issuer needs most. Ethereum is the default for liquidity, Stellar for fund distribution, Canton and private bank ledgers for bank-to-bank workflows, and Rayls for regulated assets that need contract-level compliance on a public EVM chain plus a private ledger for each bank.</p>
+<span class="slot">IMAGE 1 · cover-binance-square.png (1200×628)</span><p><img alt="Cover" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/cover-binance-square.png" /></p>
+<p>I ran the same live, read-only compliance test on six RWA tokens across Ethereum, Avalanche, Rayls and Stellar on December 17, 2026. All 54 checks passed, and every raw output is SHA-256 hashed.</p>
+<p><strong>The 5 checks a compliance officer cares about</strong></p>
+<ol>
+<li>Is the supply real?</li>
+<li>Can a brand-new wallet receive the token? (a real transfer simulated with eth_call, plus a passing control)</li>
+<li>Can the issuer freeze it?</li>
+<li>Can the issuer move it or claw it back?</li>
+<li>Can the issuer pause it, and what do finality and a transfer cost?</li>
+</ol>
+<span class="slot">IMAGE 2 · scorecard.png</span><p><img alt="Scorecard" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/scorecard.png" /></p>
+<p><strong>What the live test found</strong></p>
+<ul>
+<li>BlackRock BUIDL on Ethereum and Avalanche refused a fresh wallet: "Wallet not in registry service".</li>
+<li>Ondo OUSG refused it too: the receiver must be KYC'd.</li>
+<li>Franklin Templeton's BENJI issuer on Stellar has auth_required, auth_revocable and clawback switched on, and the issuer account has 15 signers.</li>
+<li>On Rayls, TokenOne's NF01 debenture refused the fresh wallet with CannotTransfer, and an approved transfer passed. NF01, NF02 and NF03 add up to exactly 35,000,000, matching the R$35M the issuer published.</li>
+<li>The TokenOne contracts on Rayls are not upgradeable proxies. BUIDL and OUSG are.</li>
+</ul>
+<span class="slot">IMAGE 3 · terminal-pass.png (real screenshot)</span><p><img alt="Real terminal run" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-pass.png" /></p>
+<p><strong>Finality and cost, measured live</strong></p>
+<ul>
+<li>Rayls: 1.29-second blocks, finalized block = latest block, about $0.003 for an NF01 transfer in dollar-priced USDr gas</li>
+<li>Avalanche: 0.87-second blocks, finalized head 6 seconds behind</li>
+<li>Stellar: 5-second ledgers, final on close</li>
+<li>Ethereum: 12-second blocks, finalized head about 13 minutes behind, about $0.33 for a BUIDL transfer</li>
+</ul>
+<span class="slot">IMAGE 4 · chart-fee-finality.png</span><p><img alt="Fee and finality" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-fee-finality.png" /></p>
+<p><strong>Where Rayls fits</strong></p>
+<p>Capitare, which Rayls calls Brazil's largest white-label capital markets platform, is moving its receivables financing onto Rayls: invoice verified with licensed registrars, tokenised on Rayls, funded from a tokenised fund. Núclea has tokenised close to R$1 billion of receivables on a Rayls Private Network since June 2024. On Rayls, each bank's private ledger is shielded from the public, not from the auditor. Enygma Public is a testnet pilot.</p>
+<span class="slot">IMAGE 5 · deal-flow.png</span><p><img alt="Deal flow" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/deal-flow.png" /></p>
+<p><strong>Pick by the job</strong></p>
+<ul>
+<li>Deepest liquidity: Ethereum</li>
+<li>Fund distribution to many wallets: Stellar</li>
+<li>Bank-to-bank repo with sub-transaction privacy: Canton</li>
+<li>Regulated securities with transfer rules in the token on a public EVM, plus private bank ledgers: Rayls</li>
+</ul>
+<p>Check it yourself: python3 verify.py (read-only, about 45 seconds).</p>
+<p>Full Deep Answer on Medium: [MEDIUM_URL]
+Live narrated walkthrough: [YOUTUBE_URL]
+Verifier repo and raw data: https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026</p></main></body></html>

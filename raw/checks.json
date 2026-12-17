@@ -1,0 +1,333 @@
+{
+  "checks": [
+    {
+      "desc": "RPC answers as chain 1",
+      "id": "ethereum.chain_id",
+      "observed": "block 12.12s | finalized lag 804s | fee $0.00398",
+      "pass": true
+    },
+    {
+      "desc": "RPC answers as chain 43114",
+      "id": "avalanche.chain_id",
+      "observed": "block 0.87s | finalized lag 6s | fee $0.00094",
+      "pass": true
+    },
+    {
+      "desc": "RPC answers as chain 72957",
+      "id": "rayls.chain_id",
+      "observed": "block 1.29s | finalized lag 0s | fee $0.00101",
+      "pass": true
+    },
+    {
+      "desc": "Horizon mainnet ledgers closing",
+      "id": "stellar.ledgers",
+      "observed": "ledger 5.0s | final on close | fee $0.000001",
+      "pass": true
+    },
+    {
+      "desc": "Rayls finalized block == latest block",
+      "id": "rayls.deterministic",
+      "observed": "lag 0 blocks",
+      "pass": true
+    },
+    {
+      "desc": "Ethereum finalized head trails latest",
+      "id": "ethereum.finality_gap",
+      "observed": "lag 67 blocks",
+      "pass": true
+    },
+    {
+      "desc": "supply read at issuer-published address",
+      "id": "NF01.1.supply",
+      "observed": "10,000,000.00 NF01",
+      "pass": true
+    },
+    {
+      "desc": "transfer holder -> fresh wallet REVERTS",
+      "id": "NF01.2.gate_fresh",
+      "observed": "CannotTransfer(address,address,uint256,uint256)",
+      "pass": true
+    },
+    {
+      "desc": "passing control: approved transfer simulates OK",
+      "id": "NF01.2.control",
+      "observed": "gas 61788",
+      "pass": true
+    },
+    {
+      "desc": "per-wallet freeze readable (getFrozenTokens)",
+      "id": "NF01.3.freeze",
+      "observed": "frozen(holder, id 0)=0",
+      "pass": true
+    },
+    {
+      "desc": "forcedTransfer in deployed bytecode",
+      "id": "NF01.4.forced",
+      "observed": "selector present",
+      "pass": true
+    },
+    {
+      "desc": "admin/issuer/enforcer/pauser roles on one account",
+      "id": "NF01.admin",
+      "observed": "0x14f918B1 (EOA)",
+      "pass": true
+    },
+    {
+      "desc": "pause control readable, currently unpaused",
+      "id": "NF01.5.pause",
+      "observed": "paused=False",
+      "pass": true
+    },
+    {
+      "desc": "supply read at issuer-published address",
+      "id": "NF02.1.supply",
+      "observed": "20,000,000.00 NF02",
+      "pass": true
+    },
+    {
+      "desc": "no module attached (0x0): fresh transfer simulates OK",
+      "id": "NF02.2.gate",
+      "observed": "issuer can attach one via setCompliance",
+      "pass": true
+    },
+    {
+      "desc": "passing control: approved transfer simulates OK",
+      "id": "NF02.2.control",
+      "observed": "gas 37214",
+      "pass": true
+    },
+    {
+      "desc": "per-wallet freeze readable (getFrozenTokens)",
+      "id": "NF02.3.freeze",
+      "observed": "frozen(holder, id 0)=0",
+      "pass": true
+    },
+    {
+      "desc": "forcedTransfer in deployed bytecode",
+      "id": "NF02.4.forced",
+      "observed": "selector present",
+      "pass": true
+    },
+    {
+      "desc": "admin/issuer/enforcer/pauser roles on one account",
+      "id": "NF02.admin",
+      "observed": "0x14f918B1 (EOA)",
+      "pass": true
+    },
+    {
+      "desc": "pause control readable, currently unpaused",
+      "id": "NF02.5.pause",
+      "observed": "paused=False",
+      "pass": true
+    },
+    {
+      "desc": "supply read at issuer-published address",
+      "id": "NF03.1.supply",
+      "observed": "5,000,000.00 NF03",
+      "pass": true
+    },
+    {
+      "desc": "no module attached (0x0): fresh transfer simulates OK",
+      "id": "NF03.2.gate",
+      "observed": "issuer can attach one via setCompliance",
+      "pass": true
+    },
+    {
+      "desc": "passing control: approved transfer simulates OK",
+      "id": "NF03.2.control",
+      "observed": "gas 37214",
+      "pass": true
+    },
+    {
+      "desc": "per-wallet freeze readable (getFrozenTokens)",
+      "id": "NF03.3.freeze",
+      "observed": "frozen(holder, id 0)=0",
+      "pass": true
+    },
+    {
+      "desc": "forcedTransfer in deployed bytecode",
+      "id": "NF03.4.forced",
+      "observed": "selector present",
+      "pass": true
+    },
+    {
+      "desc": "admin/issuer/enforcer/pauser roles on one account",
+      "id": "NF03.admin",
+      "observed": "0x14f918B1 (EOA)",
+      "pass": true
+    },
+    {
+      "desc": "pause control readable, currently unpaused",
+      "id": "NF03.5.pause",
+      "observed": "paused=False",
+      "pass": true
+    },
+    {
+      "desc": "supply read at issuer-published address",
+      "id": "BUIDL-ETH.1.supply",
+      "observed": "160,536,472.03 BUIDL",
+      "pass": true
+    },
+    {
+      "desc": "transfer holder -> fresh wallet REVERTS",
+      "id": "BUIDL-ETH.2.gate_fresh",
+      "observed": "Error(\"Wallet not in registry service\")",
+      "pass": true
+    },
+    {
+      "desc": "passing control: approved transfer simulates OK",
+      "id": "BUIDL-ETH.2.control",
+      "observed": "gas 1713775",
+      "pass": true
+    },
+    {
+      "desc": "investor lock (lockInvestor in lock manager)",
+      "id": "BUIDL-ETH.3.freeze",
+      "observed": "lock manager 0x0a65a40a",
+      "pass": true
+    },
+    {
+      "desc": "seize() in implementation bytecode",
+      "id": "BUIDL-ETH.4.forced",
+      "observed": "selector present",
+      "pass": true
+    },
+    {
+      "desc": "upgradeable proxy; owner key type read on-chain",
+      "id": "BUIDL-ETH.admin",
+      "observed": "owner 0xe01605f6 (EOA)",
+      "pass": true
+    },
+    {
+      "desc": "pause control readable, currently unpaused",
+      "id": "BUIDL-ETH.5.pause",
+      "observed": "paused=False",
+      "pass": true
+    },
+    {
+      "desc": "supply read at issuer-published address",
+      "id": "BUIDL-AVAX.1.supply",
+      "observed": "319,435,166.76 BUIDL",
+      "pass": true
+    },
+    {
+      "desc": "transfer holder -> fresh wallet REVERTS",
+      "id": "BUIDL-AVAX.2.gate_fresh",
+      "observed": "Error(\"Wallet not in registry service\")",
+      "pass": true
+    },
+    {
+      "desc": "passing control: approved transfer simulates OK",
+      "id": "BUIDL-AVAX.2.control",
+      "observed": "gas 619570",
+      "pass": true
+    },
+    {
+      "desc": "investor lock (lockInvestor in lock manager)",
+      "id": "BUIDL-AVAX.3.freeze",
+      "observed": "lock manager 0x4ba71e52",
+      "pass": true
+    },
+    {
+      "desc": "seize() in implementation bytecode",
+      "id": "BUIDL-AVAX.4.forced",
+      "observed": "selector present",
+      "pass": true
+    },
+    {
+      "desc": "upgradeable proxy; owner key type read on-chain",
+      "id": "BUIDL-AVAX.admin",
+      "observed": "owner 0xe01605f6 (EOA)",
+      "pass": true
+    },
+    {
+      "desc": "pause control readable, currently unpaused",
+      "id": "BUIDL-AVAX.5.pause",
+      "observed": "paused=False",
+      "pass": true
+    },
+    {
+      "desc": "supply read at issuer-published address",
+      "id": "OUSG-ETH.1.supply",
+      "observed": "1,089,987.80 OUSG",
+      "pass": true
+    },
+    {
+      "desc": "transfer holder -> fresh wallet REVERTS",
+      "id": "OUSG-ETH.2.gate_fresh",
+      "observed": "Error(\"CashKYCSenderReceiver: `to` address must be KYC'd to receive tokens\")",
+      "pass": true
+    },
+    {
+      "desc": "passing control: approved transfer simulates OK",
+      "id": "OUSG-ETH.2.control",
+      "observed": "gas 79823",
+      "pass": true
+    },
+    {
+      "desc": "no token-level freeze; KYC registry gates holders",
+      "id": "OUSG-ETH.3.freeze",
+      "observed": "kyc(fresh)=False",
+      "pass": true
+    },
+    {
+      "desc": "admin burn(address,uint256), no forced transfer",
+      "id": "OUSG-ETH.4.forced",
+      "observed": "BURNER_ROLE members: 0",
+      "pass": true
+    },
+    {
+      "desc": "EIP-1967 proxy, admin slot set",
+      "id": "OUSG-ETH.admin",
+      "observed": "admin contract",
+      "pass": true
+    },
+    {
+      "desc": "pause control readable, currently unpaused",
+      "id": "OUSG-ETH.5.pause",
+      "observed": "paused=False",
+      "pass": true
+    },
+    {
+      "desc": "NF01+NF02+NF03 == issuer-stated R$35M",
+      "id": "TokenOne.reconcile",
+      "observed": "35,000,000",
+      "pass": true
+    },
+    {
+      "desc": "issuer home_domain = franklintempleton.com",
+      "id": "BENJI.home_domain",
+      "observed": "www.franklintempleton.com",
+      "pass": true
+    },
+    {
+      "desc": "auth_required: holders must be authorised",
+      "id": "BENJI.auth_required",
+      "observed": "True",
+      "pass": true
+    },
+    {
+      "desc": "auth_revocable: issuer can freeze a holder",
+      "id": "BENJI.auth_revocable",
+      "observed": "True",
+      "pass": true
+    },
+    {
+      "desc": "auth_clawback_enabled: issuer can claw back",
+      "id": "BENJI.clawback",
+      "observed": "True",
+      "pass": true
+    },
+    {
+      "desc": "issuer account is multi-signer",
+      "id": "BENJI.multisig",
+      "observed": "15 signers, high threshold 6",
+      "pass": true
+    }
+  ],
+  "checks_passed": 54,
+  "checks_total": 54,
+  "fresh_wallet": "0x7a8eaf322315cfcf10938f063bfcd173f4a9b7c4",
+  "generated_utc": "2026-12-17T12:27:33Z",
+  "seconds": 44.4
+}
