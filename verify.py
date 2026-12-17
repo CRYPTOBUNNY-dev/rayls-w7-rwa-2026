@@ -41,6 +41,7 @@ def check(cid, desc, ok, observed):
     print(f"  {G+'PASS'+X if ok else Y+'FAIL'+X}  {cid:<22} {desc}  {D}{observed}{X}", flush=True)
 def now(): return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 def save(name, obj):
+    os.makedirs(RAW, exist_ok=True)
     with open(os.path.join(RAW, name), "w") as f: json.dump(obj, f, indent=2, sort_keys=True)
 
 ERRS = {}
