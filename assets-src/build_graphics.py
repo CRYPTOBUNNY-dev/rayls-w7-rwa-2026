@@ -118,12 +118,12 @@ h1{position:absolute;left:60px;top:110px;font-size:48px;font-weight:800;letter-s
 .vis{position:absolute;left:60px;right:60px;top:508px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .vc{background:#1a1a1e;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px;height:220px}
 .vt{font-size:24px;font-weight:700}.vd{font-size:18px;color:#d6d6dd;margin-top:10px;line-height:1.35}
-.foot{position:absolute;left:60px;right:60px;bottom:30px;display:flex;justify-content:space-between;font-size:19px;color:#c9c9d1}
+.foot{position:absolute;left:60px;right:60px;bottom:30px;display:flex;justify-content:space-between;gap:24px;font-size:17px;color:#c9c9d1;white-space:nowrap}
 .foot b{color:#ecfb3e}""")+deco(1600,900)+f"""<div class="top">{logo(140)}<span class="pill">REGULATED RWA DEAL FLOW</span></div>
 <h1>Capitare receivables on <em>Rayls</em></h1><div class="sub">Announced Dec 15, 2026 by Rayls · Núclea has tokenised receivables on a Rayls Private Network since June 2024</div>
 <div class="flow">{sh}</div>
 <div class="vt0">WHO SEES WHAT ON RAYLS</div><div class="vis">{vh}</div>
-<div class="foot"><span><b>Shielded from the public, not from the auditor.</b> Enygma Public is a testnet pilot.</span><span>docs.rayls.com · Private Networks</span></div></body></html>""")
+<div class="foot"><span><b>Internal activity on Sovereign chains; cross-chain traffic readable by the network operator via Auditor Explorer (docs).</b> Enygma Public is a testnet pilot.</span><span>docs.rayls.com · Private Networks</span></div></body></html>""")
 
 order=["Rayls","Solana","Stellar","Avalanche","Ethereum"]
 def lw(v,lo,hi): return 36+(math.log10(max(v,lo))-math.log10(lo))/(math.log10(hi)-math.log10(lo))*390

@@ -140,15 +140,15 @@ Núclea has tokenized close to R$1B of Brazilian receivables on a Rayls Private 
 | The most tokenized RWA value and DeFi reach | Ethereum | $10.90B of tokenized RWAs; BUIDL and OUSG gates enforced; 24/7 USDC swap route for BUIDL (trade-off: 984-second RPC-based time-to-finality estimate, public balances) |
 | Fund shares across many retail/institutional wallets with account-level issuer flags | Stellar | BENJI issuer: `auth_required`, `auth_revocable`, `auth_clawback_enabled` under 15-signer multisig; 5.0s final ledgers; $0.0000012 fee (trade-off: public balances) |
 | High-throughput non-EVM settlement with protocol-level token extensions | Solana | BUIDL-SOL (365.86M supply) uses Token-2022 `transferHook`, `freezeAuthority`, `permanentDelegate` under a program-owned PDA; 2.17s finality; $0.0003 fee (trade-off: public balances) |
-| Fast EVM transfers with BUIDL's registry gate | Avalanche | BUIDL live (319.50M supply) with the same registry gate; 8.0s public RPC finalized-head lag; $0.0288 compliant transfer (trade-off: AVAX gas, public balances) |
+| Fast EVM transfers with BUIDL's registry gate | Avalanche | BUIDL live (319.50M supply) with the same registry gate; 7.0s finalized-head lag; 8.0s total (public RPC); $0.0288 compliant transfer (trade-off: AVAX gas, public balances) |
 | Bank-to-bank repo and collateral with sub-transaction privacy | Canton | $397B average daily repo on Broadridge DLR in November 2026; per-party encrypted views (trade-off: non-EVM, permissioned network) |
 | EVM compatibility, 1.29s RPC-reported finality in my Rayls test, dollar-priced gas, and private ledgers for banks (docs). | Rayls | RPC-reported finality (1.29s, 0s finalized-head lag); $0.0010–$0.0030 USDr gas; NF01 `CannotTransfer`, `setFrozenTokens`, `forcedTransfer`; Private ledger per bank (docs); Enygma DvP (docs; Enygma Public is a testnet pilot as of December 19, 2026); Núclea (close to R$1B, as of the December 11, 2025 AMA recap) is a Rayls production deployment; Capitare's receivables workflow was announced December 15, 2026 |
 
-**Table 4. The four-requirement gap, split by what was tested live and what comes from docs**
+**Table 4. Does Rayls meet all four requirements? Split by what was tested live and what comes from docs**
 
 | Requirement | Ethereum | Avalanche | Stellar | Solana | Canton (docs only) | Rayls Public Chain (tested live) | Rayls Private Networks (docs only) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sub-2s finality | No (972s lag, 984s total) | Not shown by RPC lag (8.0s finalized-head lag; docs say sub-second consensus finality) | No (5.0s) | Close (2.17s) | From docs, not tested | 0s RPC finalized-head lag (measured, 1.29s) | From docs, not tested |
+| Sub-2s finality | No (972s lag, 984s total) | Not shown by RPC lag (7.0s finalized-head lag; 8.0s total; docs say sub-second consensus finality) | No (5.0s) | Close (2.17s) | From docs, not tested | 0s RPC finalized-head lag (measured, 1.29s) | From docs, not tested |
 | EVM smart-contract compatibility | Yes | Yes | No | No | No | Yes | From docs, not tested |
 | Dollar-priced gas (USDr, $0.0010–$0.0030 at test time) | No (ETH) | No (AVAX) | No (XLM) | No (SOL) | Fee model: from docs, not tested | Yes (USDr, pegged 1:1 to USD) | From docs, not tested |
 | Confidential balances | No (public) | No (public) | No (public) | No (public) | Yes (from docs, not tested) | Public (open to read) | Internal activity on each bank's Sovereign chain; cross-chain traffic readable by the network operator via Auditor Explorer (docs) |
