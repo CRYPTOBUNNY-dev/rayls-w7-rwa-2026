@@ -1,14 +1,14 @@
 # What is the best blockchain for RWA tokenization in 2026?
 
-No chain won every check in my test. Ethereum holds the most value ($10.90B of the $22.38B on the RWAWeekly board, as of December 17, 2026).
+In my Compliance Officer's RWA Test on December 19, 2026, no chain won every check. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026).
 
-In the Compliance Officer's RWA Test on December 19, 2026, Rayls Public Chain's public RPC reported the fastest finality of five chains (1.29s).
+Rayls Public Chain's public RPC reported the shortest time to finality of five chains (1.29s; Avalanche's own docs describe sub-second consensus finality). Which chain fits depends on the issuer: see the Deep Answer.
 
 Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.
 
 ![Cover](assets/cover-binance-square.png)
 
-On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a read-only Python script with zero API keys, across 8 live RWA token deployments on 5 chains and 3 VMs (Ethereum, Avalanche, Rayls, Stellar, and Solana). All 68 of 68 checks ran, and 5/5 SHA-256 hashes verified. A PASS means the live read-only check ran and recorded the on-chain state, not a compliance grade.
+On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a read-only Python script with zero API keys, across 8 live RWA token deployments on 5 chains across 3 execution environments (EVM: Ethereum, Avalanche and Rayls; Stellar native assets; Solana SVM). All 68 of 68 checks ran, and 5/5 SHA-256 hashes verified. A PASS means the live read-only check ran and recorded the on-chain state, not a compliance grade.
 
 ## 1. Who may transact?
 
@@ -22,9 +22,7 @@ On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a r
 
 ## 2. Who may read?
 
-The live-tested primary RWA token on each of the five public chains gates who may transact. None of the five public chains hides holder balances from a public RPC read. Rayls offers Private Networks for that (docs.rayls.com). The wallet-by-wallet balances are in the scorecard and the Deep Answer.
-
-The dollar values of the BUIDL and BENJI balances assume $1 per token (par value).
+The live-tested primary RWA token on each of the five public chains gates who may transact. None of the five public chains hides holder balances from a public RPC read. Rayls offers Private Networks for that (docs.rayls.com). One large holder per token is shown in the scorecard and the Deep Answer.
 
 ![Real terminal run](assets/terminal-pass.png)
 

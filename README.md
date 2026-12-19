@@ -2,7 +2,7 @@
 
 Live, read-only verification behind the Deep Answer **"What is the best blockchain for RWA tokenization in 2026?"** (Rayls Rail, December 2026 Week 3).
 
-The script asks **eight live RWA token deployments across five chains and three virtual-machine architectures** (EVM: Ethereum, Avalanche, Rayls; Stellar; and Solana) the same compliance and privacy questions, writes every raw response to `raw/`, and hashes it.
+The script asks **eight live RWA token deployments across five chains and three execution environments** (EVM: Ethereum, Avalanche, Rayls; Stellar native assets; and Solana SVM) the same compliance and privacy questions, writes every raw response to `raw/`, and hashes it.
 
 ```
 python3 verify.py          # standard library only, no keys, no transactions, ~60-75 s
@@ -44,7 +44,7 @@ PASS means the live read-only check ran and recorded the on-chain state. It is n
 | NF01 | reverts `CannotTransfer` | OK, 61,788 gas | `setFrozenTokens` | `forcedTransfer` | not upgradeable | Public read: 10,000,000 NF01 |
 | BUIDL (ETH) | reverts "Wallet not in registry service" | OK, 1,719,524 gas | investor lock | `seize` | upgradeable proxy; `owner()` returns an EOA | Public read: 55,269,639.12 BUIDL |
 | BUIDL (AVAX) | reverts "Wallet not in registry service" | OK, 625,180 gas | investor lock | `seize` | ERC-1967 proxy; `owner()` returns an EOA | Public read: 272,014,216.25 BUIDL |
-| BUIDL (SOL) | Token-2022 `transferHook` (`FsE8mCJy..`) | protocol hook | `freezeAuthority` | `permanentDelegate` | Token-2022; program-owned PDA (`7tXjmbkZ..`) | Public read: 133,027,426.06 BUIDL |
+| BUIDL (SOL) | Token-2022 `transferHook` (`FsE8mCJy..`) | protocol hook | `freezeAuthority` | `permanentDelegate` | Token-2022; authority is the program-owned PDA `APm3MWbX..`, owned by program `7tXjmbkZ..` (full addresses in `raw/solana_buidl.json`) | Public read: 133,027,426.06 BUIDL |
 | OUSG (ETH) | reverts "`to` address must be KYC'd" | OK, 79,823 gas | via KYC registry | admin burn | EIP-1967 proxy; contract admin | Public read: 336,339.56 OUSG |
 | BENJI (Stellar) | `auth_required` (1,413 auth / 1,191 not) | n/a | `auth_revocable` | `auth_clawback_enabled` | 15 signers, high threshold 6 | Public read: 310,269,213.22 BENJI |
 
@@ -58,7 +58,7 @@ PASS means the live read-only check ran and recorded the on-chain state. It is n
 
 Pinned values of the committed run: Rayls block 16,762,125, Ethereum block 26,662,598, Avalanche block 103,523,006 (`raw/bench.json`, `raw/evm_tokens.json`); Solana BUIDL mint read at slot 483,301,563 (`raw/solana_buidl.json`), slot-time benchmark at processed slot 483,301,299; Stellar benchmark at ledger 66,074,024 (`raw/bench.json`).
 
-USD conversion: Chainlink ETH/USD, AVAX/USD and SOL/USD on-chain feeds (read on Ethereum), USDr on Rayls, Stellar DEX XLM/USDC order book.
+USD conversion (committed run, finished 2026-12-19 06:25:55 UTC, rates in `raw/bench.json`): Chainlink ETH/USD `0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419` ($1,561.08), AVAX/USD `0xFF3EEb22B5E3dE6e705b44749C2559d704923FD7` ($6.147) and SOL/USD `0x4ffC43a60e009B551865A93d232E33Fce9f01507` ($59.86), all on-chain feeds read on Ethereum; USDr at $1 on Rayls; Stellar DEX XLM/USDC order book mid (0.1209).
 
 ## Files
 
