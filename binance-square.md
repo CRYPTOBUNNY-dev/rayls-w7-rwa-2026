@@ -4,13 +4,13 @@ There is no single best blockchain for RWA tokenization in 2026. Ethereum leads 
 
 ![Cover](assets/cover-binance-square.png)
 
-On December 19, 2026, I ran **The Compliance Officer's RWA Test** — one read-only Python command with zero API keys — across **8 live RWA token deployments on 5 chains and 3 VMs** (Ethereum, Avalanche, Rayls, Stellar, and Solana). All **68/68 live checks passed**, with 5/5 SHA-256 hashes verified.
+On December 19, 2026, I ran The Compliance Officer's RWA Test, one read-only Python command with zero API keys, across 8 live RWA token deployments on 5 chains and 3 VMs (Ethereum, Avalanche, Rayls, Stellar, and Solana). All 68/68 live checks passed, with 5/5 SHA-256 hashes verified.
 
 ## 1. Who may transact? (All 4 issuer families enforce gates)
 
 - **TokenOne NF01 (Rayls):** rejects a brand-new wallet with `CannotTransfer`; approved transfer passes in 61,788 gas ($0.0030 in USDr). NF01+NF02+NF03 reconcile to the exact R$35M issued.
 - **BlackRock BUIDL (Ethereum & Avalanche):** rejects a fresh wallet with `"Wallet not in registry service"`; owner is an EOA on both chains; Ethereum compliant transfer took 1,719,524 gas ($0.1870).
-- **BlackRock BUIDL (Solana, 365.86M supply):** uses `spl-token-2022` with `transferHook`, `freezeAuthority`, and `permanentDelegate`, anchored to a **program-owned PDA** rather than a plain keypair.
+- **BlackRock BUIDL (Solana, 365.86M supply):** uses `spl-token-2022` with `transferHook`, `freezeAuthority`, and `permanentDelegate`, anchored to a program-owned PDA rather than a plain keypair.
 - **Ondo OUSG (Ethereum):** rejects un-KYC'd wallets via its KYC registry; admin burn only, EIP-1967 contract admin.
 - **Franklin Templeton BENJI (Stellar):** `auth_required`, `auth_revocable`, and `auth_clawback_enabled` all on under a 15-signer multisig (threshold 6).
 
@@ -18,12 +18,12 @@ On December 19, 2026, I ran **The Compliance Officer's RWA Test** — one read-o
 
 ## 2. Who may read? (All 5 public chains expose institutional balances)
 
-The live `public_read` test proved that while all five public chains enforce who may transact, **zero of the five protect who may read**. With zero credentials, public RPC and Horizon returned:
-- **310.3M BENJI** in one Stellar account
-- **272.0M BUIDL** in one Avalanche wallet
-- **133.0M BUIDL** in one Solana wallet
-- **55.3M BUIDL** in one Ethereum wallet
-- **10.0M–20.0M NF01/NF02** on Rayls Public Chain
+The live `public_read` test proved that while all five public chains enforce who may transact, zero of the five protect who may read. With zero credentials, public RPC and Horizon returned:
+- 310.3M BENJI in one Stellar account
+- 272.0M BUIDL in one Avalanche wallet
+- 133.0M BUIDL in one Solana wallet
+- 55.3M BUIDL in one Ethereum wallet
+- 10.0M–20.0M NF01/NF02 on Rayls Public Chain
 
 ![Real terminal run](assets/terminal-pass.png)
 
@@ -39,7 +39,7 @@ The live `public_read` test proved that while all five public chains enforce who
 
 ## 4. Bottom line: why Rayls fills the institutional gap
 
-If you need maximum liquidity today, Ethereum still leads ($10.90B). If a regulated bank or credit originator needs **sub-2s EVM finality, predictable dollar-priced gas, contract-level compliance, AND private institutional balances** (Rayls Private Networks + Enygma DvP, already live with Núclea near R$1B and Capitare receivables announced Dec 15, 2026), Rayls is the only architecture in this 5-chain test that delivers all four in one stack.
+If you need maximum liquidity today, Ethereum still leads ($10.90B). If a regulated bank or credit originator needs sub-2s EVM finality, predictable dollar-priced gas, contract-level compliance, and private institutional balances (Rayls Private Networks + Enygma DvP, already live with Núclea near R$1B and Capitare receivables announced Dec 15, 2026), Rayls is the only architecture in this 5-chain test that delivers all four in one stack.
 
 ![Deal flow](assets/deal-flow.png)
 

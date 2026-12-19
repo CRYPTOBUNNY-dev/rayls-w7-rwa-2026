@@ -1,13 +1,13 @@
 1. RWAWeekly, Tokenized RWAs by blockchain: https://rwaweekly.io/chains/
 2. RWAWeekly, Which blockchain holds the most tokenised RWAs: https://rwaweekly.io/compare/tokenised-rwas-by-blockchain/
 3. Memeburn, BlackRock's first blockchain report: https://memeburn.com/blackrocks-first-blockchain-report-ranks-7-networks/
-4. Rayls Transparency Portal: https://dapp.rayls.com/transparency
-5. Rayls blog, TokenOne on the Rayls Public Chain: https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain
+4. Rayls Transparency Portal: https://dapp.rayls.com/transparency?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+5. Rayls blog, TokenOne on the Rayls Public Chain: https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain?utm_source=medium&utm_medium=community&utm_campaign=the_rail
 6. Rayls on X, Capitare announcement (Dec 15, 2026): https://x.com/RaylsLabs/status/2132875148672065955
-7. Rayls blog, Núclea AMA recap: https://www.rayls.com/blog/nuclea-rayls-ama-recap
-8. Rayls docs, Rayls Private Networks: https://docs.rayls.com/docs/rayls-private-networks
-9. Rayls docs, Build for the Rayls Public Chain: https://docs.rayls.com/docs/public-chain-reference
-10. Rayls explorer, NF01: https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376
+7. Rayls blog, Núclea AMA recap: https://www.rayls.com/blog/nuclea-rayls-ama-recap?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+8. Rayls docs, Rayls Private Networks: https://docs.rayls.com/docs/rayls-private-networks?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+9. Rayls docs, Build for the Rayls Public Chain: https://docs.rayls.com/docs/public-chain-reference?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+10. Rayls explorer, NF01: https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376?utm_source=medium&utm_medium=community&utm_campaign=the_rail
 11. BlackRock, official token addresses: https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses
 12. Ondo docs, smart contract addresses: https://docs.ondo.finance/addresses
 13. Stellar Horizon, BENJI issuer account: https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5
