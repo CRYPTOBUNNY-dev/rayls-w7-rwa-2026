@@ -210,11 +210,11 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <p><img alt="Time to finality and USD cost per transfer across Rayls, Solana, Stellar, Avalanche and Ethereum" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-fee-finality.png" /></p>
 <h2>Can anyone read holder balances on a public RPC, and how do Canton and Rayls handle it?</h2>
 <p>Yes, on all five public chains with zero credentials. On these chains the issuer decides who may transact. Nobody decides who may read. None of them hides balances from a public RPC read: <code>verify.py</code> read one large holder balance on every one of the five chains (Table 2).</p>
-<p>Rayls separates two layers. The Public Chain is open to read. Rayls Private Networks keep bank balances off the public RPC and visible to the auditor (per docs.rayls.com).</p>
+<p>Rayls separates two layers. The Public Chain is open to read. Rayls Private Networks keep internal bank activity on each institution's Sovereign chain. The network operator can read cross-chain transactions through the Auditor Explorer (per docs.rayls.com).</p>
 <p>For open funds or transparent public credit, public readability is fine. A bank may not want client positions readable on a public RPC. Banks use two privacy models:</p>
 <ul>
 <li>Canton uses sub-transaction privacy: each participant sees only the parts of a transaction they are party to (<a href="https://docs.canton.network/overview/learn/privacy-model">Canton privacy docs</a>). Broadridge's Distributed Ledger Repo on Canton averaged $397B a day in November 2026 ($7.7T settled that month, <a href="https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html">Broadridge</a>).</li>
-<li>Rayls pairs a public EVM chain with Rayls Private Networks. Each institution runs its own Sovereign chain, so client balances stay local. Cross-bank delivery-versus-payment settles through the Private Network Hub using Enygma. Those transfers are private from the other members and visible to the auditor (per docs.rayls.com). The Auditor Explorer is a web interface for searching decrypted cross-chain transactions (<a href="https://docs.rayls.com/docs/rayls-private-networks">Rayls Private Networks docs</a>). Enygma Public, the public-chain version, is a testnet pilot (as of December 19, 2026, per docs.rayls.com).</li>
+<li>Rayls pairs a public EVM chain with Rayls Private Networks. Each institution runs its own Sovereign chain, so client balances stay local. Cross-bank delivery-versus-payment settles through the Private Network Hub using Enygma. Other members cannot see the private transfer amounts and receivers. The network operator can read cross-chain activity through the Auditor Explorer (per docs.rayls.com). The Auditor Explorer is a web interface for searching decrypted cross-chain transactions (<a href="https://docs.rayls.com/docs/rayls-private-networks">Rayls Private Networks docs</a>). Enygma Public, the public-chain version, is a testnet pilot (as of December 19, 2026, per docs.rayls.com).</li>
 </ul>
 <p><img alt="Capitare receivables deal flow on Rayls and who sees what across Public Chain, Sovereign chain, Hub and Auditor Explorer" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/deal-flow.png" /></p>
 <p>Núclea has tokenized close to R$1B of Brazilian receivables on a Rayls Private Network (as of the December 11, 2025 AMA recap), in production since June 2024 (<a href="https://www.rayls.com/blog/nuclea-rayls-ama-recap">Núclea AMA recap</a>), and on December 15, 2026 Rayls announced Capitare's WhatsApp-to-onchain invoice-advance workflow (<a href="https://x.com/RaylsLabs/status/2132875148672065955">Rayls on X</a>).</p>
@@ -232,7 +232,7 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <tr>
 <td>The most tokenized RWA value and DeFi reach</td>
 <td>Ethereum</td>
-<td>$10.90B of tokenized RWAs; BUIDL and OUSG gates enforced; 24/7 USDC swap route for BUIDL (trade-off: 16-minute finality lag, public balances)</td>
+<td>$10.90B of tokenized RWAs; BUIDL and OUSG gates enforced; 24/7 USDC swap route for BUIDL (trade-off: 984-second RPC-based time-to-finality estimate, public balances)</td>
 </tr>
 <tr>
 <td>Fund shares across many retail/institutional wallets with account-level issuer flags</td>
@@ -314,7 +314,7 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <td>No (public)</td>
 <td>Yes (from docs, not tested)</td>
 <td>Public (open to read)</td>
-<td>Private from the public and other members, visible to the auditor (per docs)</td>
+<td>Internal activity on each bank's Sovereign chain; cross-chain traffic readable by the network operator via Auditor Explorer (docs)</td>
 </tr>
 </tbody>
 </table></div>

@@ -120,12 +120,12 @@ USD conversion rates for the committed run, all recorded in [`raw/bench.json`](h
 
 Yes, on all five public chains with zero credentials. On these chains the issuer decides who may transact. Nobody decides who may read. None of them hides balances from a public RPC read: `verify.py` read one large holder balance on every one of the five chains (Table 2).
 
-Rayls separates two layers. The Public Chain is open to read. Rayls Private Networks keep bank balances off the public RPC and visible to the auditor (per docs.rayls.com).
+Rayls separates two layers. The Public Chain is open to read. Rayls Private Networks keep internal bank activity on each institution's Sovereign chain. The network operator can read cross-chain transactions through the Auditor Explorer (per docs.rayls.com).
 
 For open funds or transparent public credit, public readability is fine. A bank may not want client positions readable on a public RPC. Banks use two privacy models:
 
 - Canton uses sub-transaction privacy: each participant sees only the parts of a transaction they are party to ([Canton privacy docs](https://docs.canton.network/overview/learn/privacy-model)). Broadridge's Distributed Ledger Repo on Canton averaged $397B a day in November 2026 ($7.7T settled that month, [Broadridge](https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html)).
-- Rayls pairs a public EVM chain with Rayls Private Networks. Each institution runs its own Sovereign chain, so client balances stay local. Cross-bank delivery-versus-payment settles through the Private Network Hub using Enygma. Those transfers are private from the other members and visible to the auditor (per docs.rayls.com). The Auditor Explorer is a web interface for searching decrypted cross-chain transactions ([Rayls Private Networks docs](https://docs.rayls.com/docs/rayls-private-networks)). Enygma Public, the public-chain version, is a testnet pilot (as of December 19, 2026, per docs.rayls.com).
+- Rayls pairs a public EVM chain with Rayls Private Networks. Each institution runs its own Sovereign chain, so client balances stay local. Cross-bank delivery-versus-payment settles through the Private Network Hub using Enygma. Other members cannot see the private transfer amounts and receivers. The network operator can read cross-chain activity through the Auditor Explorer (per docs.rayls.com). The Auditor Explorer is a web interface for searching decrypted cross-chain transactions ([Rayls Private Networks docs](https://docs.rayls.com/docs/rayls-private-networks)). Enygma Public, the public-chain version, is a testnet pilot (as of December 19, 2026, per docs.rayls.com).
 
 ![Capitare receivables deal flow on Rayls and who sees what across Public Chain, Sovereign chain, Hub and Auditor Explorer](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/deal-flow.png)
 
@@ -137,7 +137,7 @@ Núclea has tokenized close to R$1B of Brazilian receivables on a Rayls Private 
 
 | If you need | Best fit | Evidence from this test and primary sources |
 | --- | --- | --- |
-| The most tokenized RWA value and DeFi reach | Ethereum | $10.90B of tokenized RWAs; BUIDL and OUSG gates enforced; 24/7 USDC swap route for BUIDL (trade-off: 16-minute finality lag, public balances) |
+| The most tokenized RWA value and DeFi reach | Ethereum | $10.90B of tokenized RWAs; BUIDL and OUSG gates enforced; 24/7 USDC swap route for BUIDL (trade-off: 984-second RPC-based time-to-finality estimate, public balances) |
 | Fund shares across many retail/institutional wallets with account-level issuer flags | Stellar | BENJI issuer: `auth_required`, `auth_revocable`, `auth_clawback_enabled` under 15-signer multisig; 5.0s final ledgers; $0.0000012 fee (trade-off: public balances) |
 | High-throughput non-EVM settlement with protocol-level token extensions | Solana | BUIDL-SOL (365.86M supply) uses Token-2022 `transferHook`, `freezeAuthority`, `permanentDelegate` under a program-owned PDA; 2.17s finality; $0.0003 fee (trade-off: public balances) |
 | Fast EVM transfers with BUIDL's registry gate | Avalanche | BUIDL live (319.50M supply) with the same registry gate; 8.0s public RPC finalized-head lag; $0.0288 compliant transfer (trade-off: AVAX gas, public balances) |
@@ -151,7 +151,7 @@ Núclea has tokenized close to R$1B of Brazilian receivables on a Rayls Private 
 | Sub-2s finality | No (972s lag, 984s total) | Not shown by RPC lag (8.0s finalized-head lag; docs say sub-second consensus finality) | No (5.0s) | Close (2.17s) | From docs, not tested | 0s RPC finalized-head lag (measured, 1.29s) | From docs, not tested |
 | EVM smart-contract compatibility | Yes | Yes | No | No | No | Yes | From docs, not tested |
 | Dollar-priced gas (USDr, $0.0010–$0.0030 at test time) | No (ETH) | No (AVAX) | No (XLM) | No (SOL) | Fee model: from docs, not tested | Yes (USDr, pegged 1:1 to USD) | From docs, not tested |
-| Confidential balances | No (public) | No (public) | No (public) | No (public) | Yes (from docs, not tested) | Public (open to read) | Private from the public and other members, visible to the auditor (per docs) |
+| Confidential balances | No (public) | No (public) | No (public) | No (public) | Yes (from docs, not tested) | Public (open to read) | Internal activity on each bank's Sovereign chain; cross-chain traffic readable by the network operator via Auditor Explorer (docs) |
 
 Rayls Public Chain met three of the four in live tests. The fourth, private balances, is covered by Rayls Private Networks (per docs.rayls.com, not tested).
 
