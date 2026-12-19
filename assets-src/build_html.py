@@ -18,7 +18,7 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 .note{background:#1a1a1f;border:1px dashed #b49aff;border-radius:12px;padding:12px 14px;font-size:.85em;color:#d6d6dd}"""
 def page(title, body, extra=""):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title><meta name="description" content="The Compliance Officer's RWA Test: 68 of 68 live checks across BUIDL, OUSG, BENJI and TokenOne's debentures on Ethereum, Avalanche, Stellar, Solana and Rayls.">
+<title>{html.escape(title)}</title><meta name="description" content="The Compliance Officer's RWA Test: 68 of 68 checks ran across BUIDL, OUSG, BENJI and TokenOne's debentures on Ethereum, Avalanche, Stellar, Solana and Rayls.">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:image" content="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/cover-medium.png"><meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style></head><body><main>{extra}{body}</main></body></html>"""
 md=open(W+'/article-medium.md').read()
