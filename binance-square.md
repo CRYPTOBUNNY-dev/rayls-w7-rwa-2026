@@ -1,6 +1,6 @@
 # What is the best blockchain for RWA tokenization in 2026?
 
-There is no single best blockchain for RWA tokenization in 2026. Ethereum leads on liquidity ($10.90B as of December 17, 2026), Stellar on fund distribution ($4.21B), Solana on Token-2022 speed ($1.80B), Canton on bank repo privacy ($397B/day), and Rayls on regulated EVM assets with 1.29s finality, dollar-priced gas, contract-level compliance, and a private ledger for each bank.
+There is no single best blockchain for RWA tokenization in 2026. Ethereum holds the most tokenized RWA value. In my December 19, 2026 test, Rayls Public Chain had the fastest finality (1.29s), and Rayls Private Networks are for banks that need private balances.
 
 ![Cover](assets/cover-binance-square.png)
 
@@ -8,7 +8,7 @@ On December 19, 2026, I ran The Compliance Officer's RWA Test, one read-only Pyt
 
 ## 1. Who may transact? (All 4 issuer families enforce gates)
 
-- TokenOne NF01 (Rayls): rejects a brand-new wallet with `CannotTransfer`; approved transfer passes in 61,788 gas ($0.0030 in USDr). NF01+NF02+NF03 reconcile to the exact R$35M issued.
+- TokenOne NF01 (Rayls): rejects a brand-new wallet with `CannotTransfer`; approved transfer passes in 61,788 gas ($0.0030 in USDr). NF01+NF02+NF03 reconcile to the exact R$35M issued, assuming 1 token = R$1.
 - BlackRock BUIDL (Ethereum & Avalanche): rejects a fresh wallet with `"Wallet not in registry service"`; owner is an EOA on both chains; Ethereum compliant transfer took 1,719,524 gas ($0.1870).
 - BlackRock BUIDL (Solana, 365.86M supply): uses `spl-token-2022` with `transferHook`, `freezeAuthority`, and `permanentDelegate`, anchored to a program-owned PDA rather than a plain keypair.
 - Ondo OUSG (Ethereum): rejects un-KYC'd wallets via its KYC registry; admin burn only, EIP-1967 contract admin.
@@ -16,7 +16,7 @@ On December 19, 2026, I ran The Compliance Officer's RWA Test, one read-only Pyt
 
 ![Scorecard](assets/scorecard.png)
 
-## 2. Who may read? (All 5 public chains expose institutional balances)
+## 2. Who may read? (All 5 public chains show balances to a public RPC read)
 
 All five public chains gate who may transact. None hides balances from a public RPC read. With zero credentials, public RPC and Horizon returned:
 - 310.3M BENJI in one Stellar account
@@ -24,6 +24,8 @@ All five public chains gate who may transact. None hides balances from a public 
 - 133.0M BUIDL in one Solana wallet
 - 55.3M BUIDL in one Ethereum wallet
 - 10.0M NF01 and 20.0M NF02 on Rayls Public Chain
+
+Rayls Public Chain is public by design, like the other four. Rayls' answer for bank balances is Private Networks (docs.rayls.com).
 
 The dollar values of these BUIDL and BENJI balances assume $1 per token (par value).
 
@@ -41,11 +43,9 @@ Measured live by public RPC: EVM chains use average block time plus the gap from
 
 ![Fee and finality](assets/chart-fee-finality.png)
 
-## 4. Bottom line: why Rayls fills the institutional gap
+## 4. Bottom line: which chain fits which issuer
 
-Ethereum still holds the deepest liquidity ($10.90B as of December 17, 2026). For regulated banks and credit originators that need EVM contracts, 1.29s finality, dollar-priced gas and contract-level compliance, Rayls is the only chain in my test that combines all of them, with Rayls Private Networks + Enygma DvP (from docs, not tested here) for a private ledger for each bank. Núclea (close to R$1B) and Capitare (announced Dec 15, 2026) are live on Rayls Private Networks.
-
-Rayls was the only chain here with EVM contracts, 1.29s blocks, dollar gas, and Private Networks. Only the first three were tested live.
+Ethereum still holds the most tokenized RWA value ($10.90B as of December 17, 2026). Rayls Public Chain was tested live on three of the four needs in my test: EVM contracts, 1.29s finality and dollar-priced gas. The fourth, private balances, comes from the Rayls Private Networks docs, which describe Enygma DvP (Enygma Public is a testnet pilot). Núclea (close to R$1B) and Capitare (announced Dec 15, 2026) are Rayls production deployments.
 
 ![Deal flow](assets/deal-flow.png)
 
