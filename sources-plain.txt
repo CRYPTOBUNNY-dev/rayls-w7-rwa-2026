@@ -30,3 +30,7 @@ Sources (as of December 19, 2026)
 28. Avalanche docs, Snowman consensus: https://build.avax.network/docs/primary-network/avalanche-consensus
 29. Chainlink data feeds: https://data.chain.link/
 30. Verifier repo: https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026
+31. Etherscan, Ondo USDY on Ethereum: https://etherscan.io/token/0x96F6eF951840721AdBF46Ac996b59E0235CB985C
+32. Rayls blog, What are crypto vaults? (TokenOne pilot vault): https://www.rayls.com/blog/what-are-crypto-vaults
+33. Rayls explorer, TokenOne vault share token RLSTKONE02: https://explorer.rayls.com/token/0x1811630B90e6966573e809270a5e9316A25DE6fe
+34. Rayls explorer, TokenOne vault claim transaction (logs): https://explorer.rayls.com/tx/0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21?tab=logs

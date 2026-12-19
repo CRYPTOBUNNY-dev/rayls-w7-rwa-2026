@@ -1,0 +1,895 @@
+{
+ "description": "Supplemental read-only checks run after the 06:25:55 UTC committed run; the five original raw files are unchanged.",
+ "tokenone_vault_rayls": {
+  "asset": "0xa069d3798feab32994ac5d98a9f011da6024f334",
+  "asset_symbol": "BRL1.p",
+  "calldata_controllers": [
+   "0x1569a4bb96f22b00eb07fb4d556bc1ee8e06b8ba",
+   "0x4dee3358da4537a6b4428a551feb95c9a54c8fdc",
+   "0x9f939b630510d1d92ad7bdb40ce2348c31860603"
+  ],
+  "claim_tx": "0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21",
+  "deliveries": [
+   {
+    "deposit_owner_matches_recipient": true,
+    "deposit_shares_match_transfer": true,
+    "from": "0x1811630b90e6966573e809270a5e9316a25de6fe",
+    "paired_deposit": {
+     "assets_raw": 5271478990000000000000,
+     "log_index": 2,
+     "owner": "0x1569a4bb96f22b00eb07fb4d556bc1ee8e06b8ba",
+     "shares_raw": 5268185091112729857583
+    },
+    "recipient": "0x1569a4bb96f22b00eb07fb4d556bc1ee8e06b8ba",
+    "recipient_balance_at_pinned_block_raw": 5268185091112729857583,
+    "recipient_balance_equals_delivered": true,
+    "recipient_in_calldata": true,
+    "shares": 5268.185091112729,
+    "shares_raw": 5268185091112729857583,
+    "transfer_log_index": 1
+   },
+   {
+    "deposit_owner_matches_recipient": true,
+    "deposit_shares_match_transfer": true,
+    "from": "0x1811630b90e6966573e809270a5e9316a25de6fe",
+    "paired_deposit": {
+     "assets_raw": 50074120328000000000000,
+     "log_index": 4,
+     "owner": "0x4dee3358da4537a6b4428a551feb95c9a54c8fdc",
+     "shares_raw": 50042831369143800438671
+    },
+    "recipient": "0x4dee3358da4537a6b4428a551feb95c9a54c8fdc",
+    "recipient_balance_at_pinned_block_raw": 50042831369143800438671,
+    "recipient_balance_equals_delivered": true,
+    "recipient_in_calldata": true,
+    "shares": 50042.8313691438,
+    "shares_raw": 50042831369143800438671,
+    "transfer_log_index": 3
+   },
+   {
+    "deposit_owner_matches_recipient": true,
+    "deposit_shares_match_transfer": true,
+    "from": "0x1811630b90e6966573e809270a5e9316a25de6fe",
+    "paired_deposit": {
+     "assets_raw": 100000000000000000000000,
+     "log_index": 6,
+     "owner": "0x9f939b630510d1d92ad7bdb40ce2348c31860603",
+     "shares_raw": 99937514710890080917950
+    },
+    "recipient": "0x9f939b630510d1d92ad7bdb40ce2348c31860603",
+    "recipient_balance_at_pinned_block_raw": 99937514710890080917950,
+    "recipient_balance_equals_delivered": true,
+    "recipient_in_calldata": true,
+    "shares": 99937.51471089009,
+    "shares_raw": 99937514710890080917950,
+    "transfer_log_index": 5
+   }
+  ],
+  "delivery_count": 3,
+  "explorer_logs_api": "https://explorer.rayls.com/api/v2/transactions/0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21/logs",
+  "explorer_logs_raw": [
+   {
+    "address": {
+     "ens_domain_name": null,
+     "hash": "0x94bD10D7f58d02a4f01b9D45C52f1335df7A7892",
+     "implementations": [
+      {
+       "address_hash": "0x3E5c63644E683549055b9Be8653de26E0B4CD36E",
+       "name": null
+      }
+     ],
+     "is_contract": true,
+     "is_scam": false,
+     "is_verified": false,
+     "metadata": null,
+     "name": null,
+     "private_tags": [],
+     "proxy_type": "master_copy",
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "block_hash": "0x1925d76044d4ae3a8d6ba0032c946652f2b33acec8123fd0a6c0cc1388b7b666",
+    "block_number": 14870020,
+    "block_timestamp": "2026-11-20T15:12:30.000000Z",
+    "data": "0x0000000000000000000000004e4cd5f65bdbd4fc457e364e47f77997bcdf26ff0000000000000000000000001811630b90e6966573e809270a5e9316a25de6fe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a4f15be6f9000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000030000000000000000000000001569a4bb96f22b00eb07fb4d556bc1ee8e06b8ba0000000000000000000000004dee3358da4537a6b4428a551feb95c9a54c8fdc0000000000000000000000009f939b630510d1d92ad7bdb40ce2348c3186060300000000000000000000000000000000000000000000000000000000",
+    "decoded": null,
+    "index": 0,
+    "smart_contract": {
+     "ens_domain_name": null,
+     "hash": "0x4E4cd5f65bDBD4fC457e364e47F77997BCDF26Ff",
+     "implementations": [],
+     "is_contract": false,
+     "is_scam": false,
+     "is_verified": null,
+     "metadata": null,
+     "name": null,
+     "private_tags": [],
+     "proxy_type": null,
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "topics": [
+     "0xb648d3644f584ed1c2232d53c46d87e693586486ad0d1175f8656013110b714e",
+     null,
+     null,
+     null
+    ],
+    "transaction_hash": "0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21"
+   },
+   {
+    "address": {
+     "ens_domain_name": null,
+     "hash": "0x1811630B90e6966573e809270a5e9316A25DE6fe",
+     "implementations": [
+      {
+       "address_hash": "0xd04DeaBa7fD06634764CbFfe140011C69063aC77",
+       "name": "LagoonVault"
+      }
+     ],
+     "is_contract": true,
+     "is_scam": false,
+     "is_verified": false,
+     "metadata": null,
+     "name": "Rayls Token One 02",
+     "private_tags": [],
+     "proxy_type": "eip1967",
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "block_hash": "0x1925d76044d4ae3a8d6ba0032c946652f2b33acec8123fd0a6c0cc1388b7b666",
+    "block_number": 14870020,
+    "block_timestamp": "2026-11-20T15:12:30.000000Z",
+    "data": "0x00000000000000000000000000000000000000000000011d96c13c537f284e2f",
+    "decoded": {
+     "abi": {
+      "anonymous": false,
+      "inputs": [
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "from",
+        "type": "address"
+       },
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+       },
+       {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "value",
+        "type": "uint256"
+       }
+      ],
+      "name": "Transfer",
+      "type": "event"
+     },
+     "method_call": "Transfer(address indexed from, address indexed to, uint256 value)",
+     "method_id": "ddf252ad",
+     "parameters": [
+      {
+       "indexed": true,
+       "name": "from",
+       "type": "address",
+       "value": "0x1811630B90e6966573e809270a5e9316A25DE6fe"
+      },
+      {
+       "indexed": true,
+       "name": "to",
+       "type": "address",
+       "value": "0x1569A4bB96f22B00EB07Fb4D556BC1ee8e06B8bA"
+      },
+      {
+       "indexed": false,
+       "name": "value",
+       "type": "uint256",
+       "value": "5268185091112729857583"
+      }
+     ]
+    },
+    "index": 1,
+    "smart_contract": {
+     "ens_domain_name": null,
+     "hash": "0x4E4cd5f65bDBD4fC457e364e47F77997BCDF26Ff",
+     "implementations": [],
+     "is_contract": false,
+     "is_scam": false,
+     "is_verified": null,
+     "metadata": null,
+     "name": null,
+     "private_tags": [],
+     "proxy_type": null,
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "topics": [
+     "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+     "0x0000000000000000000000001811630b90e6966573e809270a5e9316a25de6fe",
+     "0x0000000000000000000000001569a4bb96f22b00eb07fb4d556bc1ee8e06b8ba",
+     null
+    ],
+    "transaction_hash": "0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21"
+   },
+   {
+    "address": {
+     "ens_domain_name": null,
+     "hash": "0x1811630B90e6966573e809270a5e9316A25DE6fe",
+     "implementations": [
+      {
+       "address_hash": "0xd04DeaBa7fD06634764CbFfe140011C69063aC77",
+       "name": "LagoonVault"
+      }
+     ],
+     "is_contract": true,
+     "is_scam": false,
+     "is_verified": false,
+     "metadata": null,
+     "name": "Rayls Token One 02",
+     "private_tags": [],
+     "proxy_type": "eip1967",
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "block_hash": "0x1925d76044d4ae3a8d6ba0032c946652f2b33acec8123fd0a6c0cc1388b7b666",
+    "block_number": 14870020,
+    "block_timestamp": "2026-11-20T15:12:30.000000Z",
+    "data": "0x00000000000000000000000000000000000000000000011dc47783e98cf2e00000000000000000000000000000000000000000000000011d96c13c537f284e2f",
+    "decoded": {
+     "abi": {
+      "anonymous": false,
+      "inputs": [
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+       },
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+       },
+       {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "assets",
+        "type": "uint256"
+       },
+       {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "shares",
+        "type": "uint256"
+       }
+      ],
+      "name": "Deposit",
+      "type": "event"
+     },
+     "method_call": "Deposit(address indexed sender, address indexed owner, uint256 assets, uint256 shares)",
+     "method_id": "dcbc1c05",
+     "parameters": [
+      {
+       "indexed": true,
+       "name": "sender",
+       "type": "address",
+       "value": "0x1569A4bB96f22B00EB07Fb4D556BC1ee8e06B8bA"
+      },
+      {
+       "indexed": true,
+       "name": "owner",
+       "type": "address",
+       "value": "0x1569A4bB96f22B00EB07Fb4D556BC1ee8e06B8bA"
+      },
+      {
+       "indexed": false,
+       "name": "assets",
+       "type": "uint256",
+       "value": "5271478990000000000000"
+      },
+      {
+       "indexed": false,
+       "name": "shares",
+       "type": "uint256",
+       "value": "5268185091112729857583"
+      }
+     ]
+    },
+    "index": 2,
+    "smart_contract": {
+     "ens_domain_name": null,
+     "hash": "0x4E4cd5f65bDBD4fC457e364e47F77997BCDF26Ff",
+     "implementations": [],
+     "is_contract": false,
+     "is_scam": false,
+     "is_verified": null,
+     "metadata": null,
+     "name": null,
+     "private_tags": [],
+     "proxy_type": null,
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "topics": [
+     "0xdcbc1c05240f31ff3ad067ef1ee35ce4997762752e3a095284754544f4c709d7",
+     "0x0000000000000000000000001569a4bb96f22b00eb07fb4d556bc1ee8e06b8ba",
+     "0x0000000000000000000000001569a4bb96f22b00eb07fb4d556bc1ee8e06b8ba",
+     null
+    ],
+    "transaction_hash": "0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21"
+   },
+   {
+    "address": {
+     "ens_domain_name": null,
+     "hash": "0x1811630B90e6966573e809270a5e9316A25DE6fe",
+     "implementations": [
+      {
+       "address_hash": "0xd04DeaBa7fD06634764CbFfe140011C69063aC77",
+       "name": "LagoonVault"
+      }
+     ],
+     "is_contract": true,
+     "is_scam": false,
+     "is_verified": false,
+     "metadata": null,
+     "name": "Rayls Token One 02",
+     "private_tags": [],
+     "proxy_type": "eip1967",
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "block_hash": "0x1925d76044d4ae3a8d6ba0032c946652f2b33acec8123fd0a6c0cc1388b7b666",
+    "block_number": 14870020,
+    "block_timestamp": "2026-11-20T15:12:30.000000Z",
+    "data": "0x000000000000000000000000000000000000000000000a98d3cb87f3cf1a1f8f",
+    "decoded": {
+     "abi": {
+      "anonymous": false,
+      "inputs": [
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "from",
+        "type": "address"
+       },
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+       },
+       {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "value",
+        "type": "uint256"
+       }
+      ],
+      "name": "Transfer",
+      "type": "event"
+     },
+     "method_call": "Transfer(address indexed from, address indexed to, uint256 value)",
+     "method_id": "ddf252ad",
+     "parameters": [
+      {
+       "indexed": true,
+       "name": "from",
+       "type": "address",
+       "value": "0x1811630B90e6966573e809270a5e9316A25DE6fe"
+      },
+      {
+       "indexed": true,
+       "name": "to",
+       "type": "address",
+       "value": "0x4DEE3358da4537a6B4428A551feb95C9A54C8FDC"
+      },
+      {
+       "indexed": false,
+       "name": "value",
+       "type": "uint256",
+       "value": "50042831369143800438671"
+      }
+     ]
+    },
+    "index": 3,
+    "smart_contract": {
+     "ens_domain_name": null,
+     "hash": "0x4E4cd5f65bDBD4fC457e364e47F77997BCDF26Ff",
+     "implementations": [],
+     "is_contract": false,
+     "is_scam": false,
+     "is_verified": null,
+     "metadata": null,
+     "name": null,
+     "private_tags": [],
+     "proxy_type": null,
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "topics": [
+     "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+     "0x0000000000000000000000001811630b90e6966573e809270a5e9316a25de6fe",
+     "0x0000000000000000000000004dee3358da4537a6b4428a551feb95c9a54c8fdc",
+     null
+    ],
+    "transaction_hash": "0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21"
+   },
+   {
+    "address": {
+     "ens_domain_name": null,
+     "hash": "0x1811630B90e6966573e809270a5e9316A25DE6fe",
+     "implementations": [
+      {
+       "address_hash": "0xd04DeaBa7fD06634764CbFfe140011C69063aC77",
+       "name": "LagoonVault"
+      }
+     ],
+     "is_contract": true,
+     "is_scam": false,
+     "is_verified": false,
+     "metadata": null,
+     "name": "Rayls Token One 02",
+     "private_tags": [],
+     "proxy_type": "eip1967",
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "block_hash": "0x1925d76044d4ae3a8d6ba0032c946652f2b33acec8123fd0a6c0cc1388b7b666",
+    "block_number": 14870020,
+    "block_timestamp": "2026-11-20T15:12:30.000000Z",
+    "data": "0x000000000000000000000000000000000000000000000a9a86043e418eb08000000000000000000000000000000000000000000000000a98d3cb87f3cf1a1f8f",
+    "decoded": {
+     "abi": {
+      "anonymous": false,
+      "inputs": [
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+       },
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+       },
+       {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "assets",
+        "type": "uint256"
+       },
+       {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "shares",
+        "type": "uint256"
+       }
+      ],
+      "name": "Deposit",
+      "type": "event"
+     },
+     "method_call": "Deposit(address indexed sender, address indexed owner, uint256 assets, uint256 shares)",
+     "method_id": "dcbc1c05",
+     "parameters": [
+      {
+       "indexed": true,
+       "name": "sender",
+       "type": "address",
+       "value": "0x4DEE3358da4537a6B4428A551feb95C9A54C8FDC"
+      },
+      {
+       "indexed": true,
+       "name": "owner",
+       "type": "address",
+       "value": "0x4DEE3358da4537a6B4428A551feb95C9A54C8FDC"
+      },
+      {
+       "indexed": false,
+       "name": "assets",
+       "type": "uint256",
+       "value": "50074120328000000000000"
+      },
+      {
+       "indexed": false,
+       "name": "shares",
+       "type": "uint256",
+       "value": "50042831369143800438671"
+      }
+     ]
+    },
+    "index": 4,
+    "smart_contract": {
+     "ens_domain_name": null,
+     "hash": "0x4E4cd5f65bDBD4fC457e364e47F77997BCDF26Ff",
+     "implementations": [],
+     "is_contract": false,
+     "is_scam": false,
+     "is_verified": null,
+     "metadata": null,
+     "name": null,
+     "private_tags": [],
+     "proxy_type": null,
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "topics": [
+     "0xdcbc1c05240f31ff3ad067ef1ee35ce4997762752e3a095284754544f4c709d7",
+     "0x0000000000000000000000004dee3358da4537a6b4428a551feb95c9a54c8fdc",
+     "0x0000000000000000000000004dee3358da4537a6b4428a551feb95c9a54c8fdc",
+     null
+    ],
+    "transaction_hash": "0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21"
+   },
+   {
+    "address": {
+     "ens_domain_name": null,
+     "hash": "0x1811630B90e6966573e809270a5e9316A25DE6fe",
+     "implementations": [
+      {
+       "address_hash": "0xd04DeaBa7fD06634764CbFfe140011C69063aC77",
+       "name": "LagoonVault"
+      }
+     ],
+     "is_contract": true,
+     "is_scam": false,
+     "is_verified": false,
+     "metadata": null,
+     "name": "Rayls Token One 02",
+     "private_tags": [],
+     "proxy_type": "eip1967",
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "block_hash": "0x1925d76044d4ae3a8d6ba0032c946652f2b33acec8123fd0a6c0cc1388b7b666",
+    "block_number": 14870020,
+    "block_timestamp": "2026-11-20T15:12:30.000000Z",
+    "data": "0x0000000000000000000000000000000000000000000015299f9f89e89a3059be",
+    "decoded": {
+     "abi": {
+      "anonymous": false,
+      "inputs": [
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "from",
+        "type": "address"
+       },
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+       },
+       {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "value",
+        "type": "uint256"
+       }
+      ],
+      "name": "Transfer",
+      "type": "event"
+     },
+     "method_call": "Transfer(address indexed from, address indexed to, uint256 value)",
+     "method_id": "ddf252ad",
+     "parameters": [
+      {
+       "indexed": true,
+       "name": "from",
+       "type": "address",
+       "value": "0x1811630B90e6966573e809270a5e9316A25DE6fe"
+      },
+      {
+       "indexed": true,
+       "name": "to",
+       "type": "address",
+       "value": "0x9F939b630510D1d92Ad7BDb40cE2348c31860603"
+      },
+      {
+       "indexed": false,
+       "name": "value",
+       "type": "uint256",
+       "value": "99937514710890080917950"
+      }
+     ]
+    },
+    "index": 5,
+    "smart_contract": {
+     "ens_domain_name": null,
+     "hash": "0x4E4cd5f65bDBD4fC457e364e47F77997BCDF26Ff",
+     "implementations": [],
+     "is_contract": false,
+     "is_scam": false,
+     "is_verified": null,
+     "metadata": null,
+     "name": null,
+     "private_tags": [],
+     "proxy_type": null,
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "topics": [
+     "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+     "0x0000000000000000000000001811630b90e6966573e809270a5e9316a25de6fe",
+     "0x0000000000000000000000009f939b630510d1d92ad7bdb40ce2348c31860603",
+     null
+    ],
+    "transaction_hash": "0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21"
+   },
+   {
+    "address": {
+     "ens_domain_name": null,
+     "hash": "0x1811630B90e6966573e809270a5e9316A25DE6fe",
+     "implementations": [
+      {
+       "address_hash": "0xd04DeaBa7fD06634764CbFfe140011C69063aC77",
+       "name": "LagoonVault"
+      }
+     ],
+     "is_contract": true,
+     "is_scam": false,
+     "is_verified": false,
+     "metadata": null,
+     "name": "Rayls Token One 02",
+     "private_tags": [],
+     "proxy_type": "eip1967",
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "block_hash": "0x1925d76044d4ae3a8d6ba0032c946652f2b33acec8123fd0a6c0cc1388b7b666",
+    "block_number": 14870020,
+    "block_timestamp": "2026-11-20T15:12:30.000000Z",
+    "data": "0x00000000000000000000000000000000000000000000152d02c7e14af68000000000000000000000000000000000000000000000000015299f9f89e89a3059be",
+    "decoded": {
+     "abi": {
+      "anonymous": false,
+      "inputs": [
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+       },
+       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+       },
+       {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "assets",
+        "type": "uint256"
+       },
+       {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "shares",
+        "type": "uint256"
+       }
+      ],
+      "name": "Deposit",
+      "type": "event"
+     },
+     "method_call": "Deposit(address indexed sender, address indexed owner, uint256 assets, uint256 shares)",
+     "method_id": "dcbc1c05",
+     "parameters": [
+      {
+       "indexed": true,
+       "name": "sender",
+       "type": "address",
+       "value": "0x9F939b630510D1d92Ad7BDb40cE2348c31860603"
+      },
+      {
+       "indexed": true,
+       "name": "owner",
+       "type": "address",
+       "value": "0x9F939b630510D1d92Ad7BDb40cE2348c31860603"
+      },
+      {
+       "indexed": false,
+       "name": "assets",
+       "type": "uint256",
+       "value": "100000000000000000000000"
+      },
+      {
+       "indexed": false,
+       "name": "shares",
+       "type": "uint256",
+       "value": "99937514710890080917950"
+      }
+     ]
+    },
+    "index": 6,
+    "smart_contract": {
+     "ens_domain_name": null,
+     "hash": "0x4E4cd5f65bDBD4fC457e364e47F77997BCDF26Ff",
+     "implementations": [],
+     "is_contract": false,
+     "is_scam": false,
+     "is_verified": null,
+     "metadata": null,
+     "name": null,
+     "private_tags": [],
+     "proxy_type": null,
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "topics": [
+     "0xdcbc1c05240f31ff3ad067ef1ee35ce4997762752e3a095284754544f4c709d7",
+     "0x0000000000000000000000009f939b630510d1d92ad7bdb40ce2348c31860603",
+     "0x0000000000000000000000009f939b630510d1d92ad7bdb40ce2348c31860603",
+     null
+    ],
+    "transaction_hash": "0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21"
+   },
+   {
+    "address": {
+     "ens_domain_name": null,
+     "hash": "0x94bD10D7f58d02a4f01b9D45C52f1335df7A7892",
+     "implementations": [
+      {
+       "address_hash": "0x3E5c63644E683549055b9Be8653de26E0B4CD36E",
+       "name": null
+      }
+     ],
+     "is_contract": true,
+     "is_scam": false,
+     "is_verified": false,
+     "metadata": null,
+     "name": null,
+     "private_tags": [],
+     "proxy_type": "master_copy",
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "block_hash": "0x1925d76044d4ae3a8d6ba0032c946652f2b33acec8123fd0a6c0cc1388b7b666",
+    "block_number": 14870020,
+    "block_timestamp": "2026-11-20T15:12:30.000000Z",
+    "data": "0x",
+    "decoded": null,
+    "index": 7,
+    "smart_contract": {
+     "ens_domain_name": null,
+     "hash": "0x4E4cd5f65bDBD4fC457e364e47F77997BCDF26Ff",
+     "implementations": [],
+     "is_contract": false,
+     "is_scam": false,
+     "is_verified": null,
+     "metadata": null,
+     "name": null,
+     "private_tags": [],
+     "proxy_type": null,
+     "public_tags": [],
+     "reputation": "ok",
+     "watchlist_names": []
+    },
+    "topics": [
+     "0x6895c13664aa4f67288b25d7a21d7aaa34916e355fb9b6fae0a139a9085becb8",
+     "0x0000000000000000000000004e4cd5f65bdbd4fc457e364e47f77997bcdf26ff",
+     null,
+     null
+    ],
+    "transaction_hash": "0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21"
+   }
+  ],
+  "finished_utc": "2026-12-19T14:08:39Z",
+  "pinned_block": 16783645,
+  "pinned_block_time_utc": "2026-12-19T14:08:34Z",
+  "receipt_rpc": null,
+  "receipt_rpc_note": "public Rayls RPC returned null for this receipt (older receipts are pruned)",
+  "rpc": "https://mainnet-rpc.rayls.com/",
+  "selector": "0xf15be6f9",
+  "selector_matches_claimSharesOnBehalf_address_array": true,
+  "share_decimals": 18,
+  "share_name": "Rayls Token One 02",
+  "share_symbol": "RLSTKONE02",
+  "share_totalSupply": 255126.95403952186,
+  "started_utc": "2026-12-19T14:08:37Z",
+  "total_shares_delivered": 155248.5311711466,
+  "total_shares_delivered_raw": 155248531171146611214204,
+  "tx_block": 14870020,
+  "tx_block_time_utc": "2026-11-20T15:12:30Z",
+  "tx_rpc": {
+   "accessList": [],
+   "blockHash": "0x1925d76044d4ae3a8d6ba0032c946652f2b33acec8123fd0a6c0cc1388b7b666",
+   "blockNumber": "0xe2e604",
+   "chainId": "0x11cfd",
+   "from": "0x16b30247b09e7d0e519b79e1a71cf8bcecc139e1",
+   "gas": "0x6f638",
+   "gasPrice": "0xb2d05e000",
+   "hash": "0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21",
+   "input": "0xf15be6f9000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000030000000000000000000000001569a4bb96f22b00eb07fb4d556bc1ee8e06b8ba0000000000000000000000004dee3358da4537a6b4428a551feb95c9a54c8fdc0000000000000000000000009f939b630510d1d92ad7bdb40ce2348c31860603",
+   "maxFeePerGas": "0xd693a4000",
+   "maxPriorityFeePerGas": "0x0",
+   "nonce": "0xf",
+   "r": "0x93120a94b9e1416aa87c54eab0f221fa9ef969056f1c854cabfacd17d5c1867f",
+   "s": "0x86b8e366ee26a75235be026bb9b99666665033b2eaf638b05a578ca783ddb5e",
+   "to": "0x4e4cd5f65bdbd4fc457e364e47f77997bcdf26ff",
+   "transactionIndex": "0x0",
+   "type": "0x2",
+   "v": "0x1",
+   "value": "0x0",
+   "yParity": "0x1"
+  },
+  "tx_sender": "0x16b30247b09e7d0e519b79e1a71cf8bcecc139e1",
+  "vault_share_token": "0x1811630B90e6966573e809270a5e9316A25DE6fe"
+ },
+ "usdy_ethereum": {
+  "allowlist_code": "0x6080604052348015600f57600080fd5b506004361060285760003560e01c8063babcc53914602d575b600080fd5b603e60383660046052565b50600190565b604051901515815260200160405180910390f35b600060208284031215606357600080fd5b81356001600160a01b0381168114607957600080fd5b939250505056fea2646970667358221220b64f1790a864bc7dd23a9def9f3539bae0788313f0d8bb55c61549d63c72071a64736f6c63430008100033",
+  "allowlist_code_bytes": 182,
+  "control_receiver": "0x2fde45b2490aa34b71b80dae94c97e1c4b52d3ba",
+  "decimals": 18,
+  "finished_utc": "2026-12-19T14:08:37Z",
+  "fresh_wallet": {
+   "address": "0xfabd969be244862d882df202566eda04ef41c757",
+   "code_bytes": 0,
+   "nonce": 0
+  },
+  "fresh_wallet_list_checks": {
+   "allowlist": {
+    "call": "isAllowed(address)",
+    "contract": "0x5cd9e3a4c9933133b512da1b6ba4672160e0c665",
+    "raw_result": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "value": true
+   },
+   "blocklist": {
+    "call": "isBlocked(address)",
+    "contract": "0xd8c8174691d936e2c80114ec449037b13421b0a8",
+    "raw_result": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "value": false
+   },
+   "sanctionsList": {
+    "call": "isSanctioned(address)",
+    "contract": "0x40c57923924b5c5c5455c48d93317139addac8fb",
+    "raw_result": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "value": false
+   }
+  },
+  "holder": "0xa103f551cb208a26d4e16d15d10e22e22e4b615a",
+  "holder_balance": 6014709.397186539,
+  "lists": {
+   "allowlist": "0x5cd9e3a4c9933133b512da1b6ba4672160e0c665",
+   "blocklist": "0xd8c8174691d936e2c80114ec449037b13421b0a8",
+   "sanctionsList": "0x40c57923924b5c5c5455c48d93317139addac8fb"
+  },
+  "name": "Ondo U.S. Dollar Yield",
+  "pinned_block": 26664908,
+  "pinned_block_time_utc": "2026-12-19T14:08:23Z",
+  "rpc": "https://ethereum-rpc.publicnode.com",
+  "sim_control_holder_to_holder": {
+   "result": "0x0000000000000000000000000000000000000000000000000000000000000001",
+   "reverted": false
+  },
+  "sim_holder_to_fresh": {
+   "result": "0x0000000000000000000000000000000000000000000000000000000000000001",
+   "reverted": false
+  },
+  "started_utc": "2026-12-19T14:08:32Z",
+  "symbol": "USDY",
+  "token": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+  "token_source": "https://docs.ondo.finance/addresses",
+  "totalSupply": 1099326683.8323386,
+  "zero_address_isAllowed": true
+ }
+}

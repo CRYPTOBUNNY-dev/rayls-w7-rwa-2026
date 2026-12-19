@@ -80,11 +80,14 @@ The live-tested primary RWA token on each of the five public chains gates who ma
 
 NF01 is the primary Rayls token shown in the scorecard; TokenOne's other two debentures (NF02 and NF03) are covered in the supply findings.
 
+Ondo uses two different gates on Ethereum. In my supplemental run at Ethereum block 26,664,908 (December 19, 2026, 14:08 UTC), OUSG's sibling USDY ([Ondo docs](https://docs.ondo.finance/addresses)) returned `isAllowed = true` for a brand-new wallet, with `isBlocked` and `isSanctioned` both false, and a simulated transfer from a holder to that wallet went through. OUSG, by contrast, rejected a brand-new wallet because the `to` address must be KYC'd.
+
 Contracts: [NF01](https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376), [NF02](https://explorer.rayls.com/token/0x424CdECec00bfe64be85F2d53A3e49Ee28d05F05), [NF03](https://explorer.rayls.com/token/0x6A05c0A11AAe5366F0A2520695b516ff6372f26c), [BUIDL Ethereum](https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc), [BUIDL Avalanche](https://snowtrace.io/token/0x53FC82f14F009009b440a706e31c9021E1196A2F), [BUIDL Solana](https://solscan.io/token/GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr), [OUSG](https://etherscan.io/token/0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92), [BENJI issuer](https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5). Holder balances were read from one large holder per token; the exact holder addresses are in [`raw/evm_tokens.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/evm_tokens.json), [`raw/solana_buidl.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json) and [`raw/stellar_benji.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/stellar_benji.json), and can be reproduced with `verify.py`. Solana BUIDL's authority accounts are in [`raw/solana_buidl.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json). Addresses match [BlackRock's official list](https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses) and [Ondo's docs](https://docs.ondo.finance/addresses).
 
 Findings:
 
 - TokenOne's supply reconciles exactly. NF01, NF02 and NF03 add up to 35,000,000, matching the R$35M Rayls published for the three debentures, assuming 1 token = R$1.
+- Alongside the NF01, NF02 and NF03 debentures, the TokenOne pilot vault on Rayls Public Chain issues its own share token, RLSTKONE02. In one `claimSharesOnBehalf` transaction at Rayls block 14,870,020 (November 20, 2026, 15:12 UTC), the calldata listed three addresses, and the vault sent RLSTKONE02 shares to each of them in Transfer logs 1, 3 and 5, each matched by the Deposit log right after it ([supplemental checks](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/main/raw/supplemental_checks.json)).
 - On NF01 the rule lives in the token's compliance module. NF01's `ComplianceModuleV2` is verified, with KYC, allowlist and attestation functions. A brand-new wallet gets `canReceive = false`, and the transfer reverts with `CannotTransfer`, while the passing control to an approved wallet succeeds.
 - On Solana, BUIDL's controls sit under a program-owned PDA. BUIDL on Solana (`GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr`, 365.86M supply) runs on `spl-token-2022`. Its `transferHook` program is `FsE8mCJyvgMzqJbfHbJQm3iuf3cRZC6n2vZi1Q8rQCy2`. Its mint, freeze and permanent delegate authority is the PDA `APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ`, an account owned by program `7tXjmbkZVY3Gmg9kDBebcNXT1yC5pyoxxXVLwdbv9tvP` rather than a plain keypair ([`raw/solana_buidl.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json)).
 - The token contracts on Rayls are not upgradeable proxies (the EIP-1967 implementation slot is empty). Their `setFrozenTokens` and `forcedTransfer` functions are the same class of regulated-asset controls that BUIDL, BENJI and OUSG have (investor lock and `seize`, Stellar `auth_revocable` and `auth_clawback_enabled`, and admin burn). BUIDL and OUSG use upgradeable proxies (allowing contract logic updates), while NF01 is not a proxy (role holders not checked here).
@@ -165,11 +168,12 @@ cd rayls-w7-rwa-2026
 python3 verify.py
 python3 show_proof.py
 sha256sum -c hashes.sha256
+python3 verify_supplemental.py
 ```
 
 For Rayls, you can also check by hand: open the [Rayls Transparency Portal](https://dapp.rayls.com/transparency), then the [NF01 token page](https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376) on the explorer, then call `totalSupply()` and `canReceive(address)` on `https://mainnet-rpc.rayls.com` (chain ID 72957, [Rayls docs](https://docs.rayls.com/docs/public-chain-reference)).
 
-The SHA-256 hashes of this run's five raw files:
+The SHA-256 hashes of this run's five raw files, plus the supplemental checks file:
 
 ```
 b6d624b8fbcd3d18bdf4fae6165edd0005ef32e1d3a7d75d5c88e346fb5f251a  raw/bench.json
@@ -177,6 +181,7 @@ b6d624b8fbcd3d18bdf4fae6165edd0005ef32e1d3a7d75d5c88e346fb5f251a  raw/bench.json
 a84399fabd1452a7559d7c5b2f14266a83be98e95a5fbbdf443e3eb252b4f2bb  raw/evm_tokens.json
 55089dad2dfc4483b54441de85230fed30643482ebec97699ccc7501b6ec12f4  raw/solana_buidl.json
 e5a4fc022a8ada6a872f9d3a9c0c76612ee4bf17c0707b9496641efc247c75b8  raw/stellar_benji.json
+4f73144bab4b98530229b8bc0557ea88b4c451a75f053e492c8cadf6712440f4  raw/supplemental_checks.json
 ```
 
 ## What are the limits of this test?
@@ -221,3 +226,7 @@ It shows what each contract, mint, or issuer account enforces at one pinned bloc
 28. Avalanche docs, Snowman consensus: https://build.avax.network/docs/primary-network/avalanche-consensus
 29. Chainlink data feeds: https://data.chain.link/
 30. Verifier repo: https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026
+31. Etherscan, Ondo USDY on Ethereum: https://etherscan.io/token/0x96F6eF951840721AdBF46Ac996b59E0235CB985C
+32. Rayls blog, What are crypto vaults? (TokenOne pilot vault): https://www.rayls.com/blog/what-are-crypto-vaults
+33. Rayls explorer, TokenOne vault share token RLSTKONE02: https://explorer.rayls.com/token/0x1811630B90e6966573e809270a5e9316A25DE6fe
+34. Rayls explorer, TokenOne vault claim transaction (logs): https://explorer.rayls.com/tx/0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21?tab=logs

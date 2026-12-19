@@ -1,12 +1,15 @@
 # The Compliance Officer's RWA Test
 
+[![Verify proof](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/actions/workflows/verify.yml/badge.svg)](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/actions/workflows/verify.yml)
+
 Live, read-only verification behind the Deep Answer **"What is the best blockchain for RWA tokenization in 2026?"** (Rayls Rail, December 2026 Week 3).
 
 The script asks **eight live RWA token deployments across five chains and three execution environments** (EVM: Ethereum, Avalanche, Rayls; Stellar native assets; and Solana SVM) the same compliance and privacy questions, writes every raw response to `raw/`, and hashes it.
 
 ```
 python3 verify.py          # standard library only, no keys, no transactions, ~60-75 s
-sha256sum -c hashes.sha256 # re-check all 5 raw JSON files
+sha256sum -c hashes.sha256 # re-check all 6 raw JSON files (5 from the committed run + supplemental)
+python3 verify_supplemental.py  # cross-platform: re-checks all 6 hashes and the supplemental USDY and TokenOne vault checks
 python3 show_proof.py      # print EVM reverts, Solana Token-2022 extensions, and 5-chain public balance exposure
 ```
 
@@ -63,7 +66,10 @@ USD conversion (committed run, finished 2026-12-19 06:25:55 UTC, rates in `raw/b
 ## Files
 
 - `verify.py`, `lib/`: the verifier (Python standard library)
-- `raw/*.json`, `hashes.sha256`: committed run and its 5-file SHA-256 manifest
+- `raw/*.json`, `hashes.sha256`: committed run plus `raw/supplemental_checks.json`, with a 6-file SHA-256 manifest
+- `supplemental_checks.py`: live read-only supplemental checks (Ondo USDY on Ethereum; TokenOne vault RLSTKONE02 share delivery on Rayls Public Chain), writes `raw/supplemental_checks.json`
+- `verify_supplemental.py`: offline, cross-platform check of all 6 hashes and the supplemental results
+- `.github/workflows/verify.yml`: GitHub Actions run of `show_proof.py` and `verify_supplemental.py` on ubuntu-latest and windows-latest
 - `show_proof.py`: prints EVM reverts, Solana Token-2022 extensions, and 5-chain public balance exposure
 - `assets/`: graphics, real terminal screenshots, narrated walkthrough (`walkthrough.mp4`)
 - `article-medium.md`, `sources-plain.txt`, `binance-square.md`: the write-ups
