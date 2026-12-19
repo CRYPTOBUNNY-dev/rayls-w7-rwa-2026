@@ -1,8 +1,6 @@
 # What is the best blockchain for RWA tokenization in 2026?
 
-In my Compliance Officer's RWA Test on December 19, 2026, no chain won every check. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026).
-
-Rayls Public Chain's public RPC reported the shortest time to finality of five chains (1.29s; Avalanche's own docs describe sub-second consensus finality). Which chain fits depends on the issuer: see Table 3.
+No single chain is best for every RWA issuer. I tested eight live RWA token deployments on five chains on December 19, 2026, and which chain fits depends on the issuer. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026). Rayls Public Chain had the shortest time to finality of the five chains, as reported by the public RPC (1.29s, 0s lag; Avalanche's own docs describe sub-second consensus finality).
 
 Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.
 
@@ -19,18 +17,17 @@ Key takeaways
 - NF01 (a TokenOne debenture on Rayls Public Chain), BUIDL (Ethereum and Avalanche), and OUSG reject a brand-new wallet in live `eth_call` simulations.
 - BENJI enforces `auth_required` on Stellar, and BUIDL on Solana uses Token-2022's `transferHook` and `permanentDelegate`.
 - None of the five public chains hides holder balances from a public RPC read. Rayls offers Private Networks for that ([docs.rayls.com](https://docs.rayls.com/docs/rayls-private-networks)). One large holder per token is shown in Table 2.
-- On Rayls, the finalized block was the latest block (0s lag); with 1.29s blocks, that is the shortest time to finality of the five public RPCs I tested.
 - An NF01 transfer on Rayls cost $0.0030 in USDr dollar-priced gas.
 
 ## Which blockchains hold the most tokenized RWAs in 2026?
 
-Ethereum leads by a wide margin, Stellar is second, and the rest of the market is spread across more than a dozen chains.
+Ethereum leads. Stellar is second.
 
 As of December 17, 2026, RWAWeekly's chain ranking tracks 17 chains with at least $1M in tokenized RWAs: Ethereum $10.90B, Stellar $4.21B, BNB Chain $3.41B, Solana $1.80B, Arbitrum $877.8M and Avalanche $588.4M ([RWAWeekly chains](https://rwaweekly.io/chains/)). BlackRock's first blockchain report, released December 2, 2026, puts Ethereum at about 51% of tokenized real-world assets ([Memeburn on the BlackRock report](https://memeburn.com/blackrocks-first-blockchain-report-ranks-7-networks/)). RWAWeekly's roughly 49% (December 17, 2026) and BlackRock's roughly 51% (December 2, 2026) come from different dates and methods, and I did not reconcile them.
 
 Rayls Public Chain went live April 30, 2026 ([Rayls blog, mainnet launch](https://www.rayls.com/blog/rayls-public-chain-mainnet-launches)). Its Transparency Portal shows $6.1M of tokenized RWAs (as of December 17, 2026), including TokenOne's three debentures (R$35M at issue, assuming 1 token = R$1) ([Rayls Transparency Portal](https://dapp.rayls.com/transparency), [Rayls blog, TokenOne](https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain)).
 
-RWAWeekly does not list Rayls yet (as of December 19, 2026).
+Rayls' $6.1M is from its own Transparency Portal, as of December 17, 2026. RWAWeekly's ranking does not include Rayls yet.
 
 ![Where tokenized RWAs live today: RWAWeekly top 8 chains, plus the Rayls Transparency Portal as a separate source](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-rwa-market.png)
 
@@ -64,7 +61,7 @@ The Compliance Officer's RWA Test asks every token the same questions, live acro
 
 The committed run (December 19, 2026, 06:25 UTC) is pinned to Rayls block 16,762,125, Ethereum block 26,662,598 and Avalanche block 103,523,006. On Solana, the BUIDL mint was read at slot 483,301,563, and the slot-time benchmark used processed slot 483,301,299. On Stellar, the benchmark used ledger 66,074,024. These values are in [`raw/bench.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/bench.json), [`raw/evm_tokens.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/evm_tokens.json) and [`raw/solana_buidl.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json).
 
-## What did the live test find?
+## Which compliance controls do live RWA tokens enforce?
 
 ![The Compliance Officer's RWA Test scorecard: 68 of 68 checks ran across 8 live token deployments on 5 chains and 3 VMs](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/scorecard.png)
 
@@ -77,7 +74,7 @@ The live-tested primary RWA token on each of the five public chains gates who ma
 | NF01 (Rayls) | 10,000,000 | Reverts: `CannotTransfer` | OK, 61,788 gas | `setFrozenTokens` | `forcedTransfer` | Not upgradeable (role holders for `setFrozenTokens` and `forcedTransfer` not checked here) | Public read: 10,000,000 NF01 in one wallet (holder identity not verified) |
 | BUIDL (Ethereum) | 160,568,860.08 | Reverts: "Wallet not in registry service" | OK, 1,719,524 gas | Investor lock | `seize` | Upgradeable DS proxy; `owner()` returns an EOA | Public read: 55,269,639.12 BUIDL |
 | BUIDL (Avalanche) | 319,504,867.48 | Reverts: "Wallet not in registry service" | OK, 625,180 gas | Investor lock | `seize` | ERC-1967 proxy; `owner()` returns the same EOA | Public read: 272,014,216.25 BUIDL |
-| BUIDL (Solana) | 365,859,989.80 | Token-2022 `transferHook` (`FsE8mCJy..`, program `FsE8mCJyvgMzqJbfHbJQm3iuf3cRZC6n2vZi1Q8rQCy2`) | Protocol-level hook | `freezeAuthority` | `permanentDelegate` | Token-2022 mint; mint, freeze and permanent delegate authority is the program-owned PDA `APm3MWbX..` (`APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ`), owned by program `7tXjmbkZ..` (`7tXjmbkZVY3Gmg9kDBebcNXT1yC5pyoxxXVLwdbv9tvP`) | Public read: 133,027,426.06 BUIDL |
+| BUIDL (Solana) | 365,859,989.80 | Token-2022 `transferHook` (full address in Findings below) | Protocol-level hook | `freezeAuthority` | `permanentDelegate` | Token-2022 mint; PDA authority + transfer hook (full addresses below & in `raw/solana_buidl.json`) | Public read: 133,027,426.06 BUIDL |
 | OUSG (Ethereum) | 1,089,154.83 | Reverts: "`to` address must be KYC'd to receive tokens" | OK, 79,823 gas | Via KYC registry, not on token | Admin burn only | EIP-1967 proxy; admin is a contract | Public read: 336,339.56 OUSG |
 | BENJI (Stellar) | 1,030,029,236.56 authorized | `auth_required`: 1,413 authorized, 1,191 unauthorized | n/a | `auth_revocable` | `auth_clawback_enabled` | Issuer account with 15 signers, high threshold 6 | Public read: 310,269,213.22 BENJI |
 
@@ -90,7 +87,7 @@ Findings:
 - On Solana, BUIDL's controls sit under a program-owned PDA. BUIDL on Solana (`GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr`, 365.86M supply) runs on `spl-token-2022`. Its `transferHook` program is `FsE8mCJyvgMzqJbfHbJQm3iuf3cRZC6n2vZi1Q8rQCy2`. Its mint, freeze and permanent delegate authority is the PDA `APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ`, an account owned by program `7tXjmbkZVY3Gmg9kDBebcNXT1yC5pyoxxXVLwdbv9tvP` rather than a plain keypair ([`raw/solana_buidl.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json)).
 - On Ethereum and Avalanche, BUIDL's `owner()` returns an EOA, `0xe01605f6b6dc593b7d2917f4a0940db2a625b09e` on both chains ([`raw/evm_tokens.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/evm_tokens.json), [Ethereum](https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc), [Avalanche](https://snowtrace.io/token/0x53FC82f14F009009b440a706e31c9021E1196A2F)).
 - The token contracts on Rayls are not upgradeable proxies (the EIP-1967 implementation slot is empty). Their `setFrozenTokens` and `forcedTransfer` functions are the same class of regulated-asset controls that BUIDL, BENJI and OUSG have (investor lock and `seize`, Stellar `auth_revocable` and `auth_clawback_enabled`, and admin burn). BUIDL (EVM) and OUSG use upgradeable proxies ([BUIDL on Etherscan](https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc), [OUSG on Etherscan](https://etherscan.io/token/0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92)), which lets their issuers change the logic later.
-- BENJI does it at the account level. Stellar's issuer flags make every holder need authorization, let the issuer freeze a holder, and let it claw back, controlled by a 15-signer multisig (high threshold 6) on the [BENJI issuer account](https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5).
+- BENJI gates transfers at the account level. Stellar's issuer flags make every holder need authorization, let the issuer freeze a holder, and let it claw back, controlled by a 15-signer multisig (high threshold 6) on the [BENJI issuer account](https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5).
 - Gas for the passing transfer in this test: BUIDL needed 1,719,524 gas on Ethereum ($0.1870) and 625,180 gas on Avalanche ($0.0288). The NF01 transfer on Rayls needed 61,788 gas ($0.0030).
 
 ![Real terminal: python3 verify.py, 68 of 68 checks ran across 5 chains and 5 of 5 SHA-256 hashes verified](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-pass.png)
@@ -103,11 +100,11 @@ Narrated walkthrough: [watch the live run](https://cryptobunny-dev.github.io/ray
 
 I measured each figure live through public RPC on December 19, 2026. On Ethereum, Avalanche and Rayls, time to finality is the average block time plus the gap between the latest block and the block the RPC marks `finalized`. On Solana, it is the average slot time plus the gap between the processed slot and the finalized slot. On Stellar, a closed ledger is final, so the figure is the ledger close time.
 
-On Rayls the finalized block was the latest block (0s lag). With 1.29s blocks, that is the shortest time to finality of the five public RPCs I tested. Solana followed at 2.17s, Stellar closed a final ledger every 5.00s, Avalanche's public RPC finalized head trailed by 5 blocks (8.00s total), and Ethereum's finalized head trailed the latest block by 16 minutes. A basic transfer costs under a cent on all five chains. The BUIDL transfer on Ethereum cost $0.1870.
+On Rayls the finalized block was the latest block (0s lag). With 1.29s blocks, that is the shortest time to finality of the five chains, as reported by the public RPC. Solana followed at 2.17s, Stellar closed a final ledger every 5.00s, Avalanche's public RPC finalized head trailed by 5 blocks (8.00s total), and Ethereum's finalized head trailed the latest block by 16 minutes. A basic transfer costs under a cent on all five chains. The BUIDL transfer on Ethereum cost $0.1870.
 
 Measured live on December 19, 2026:
 
-- Rayls: 1.29-second blocks, and the finalized block was the latest block (0-second lag). Gas is paid in USDr. Per docs.rayls.com, $USDr is the native gas token of the Rayls Public Chain, and is pegged 1:1 to the US dollar and backed by USDC bridged from Ethereum, so that every $USDr in circulation has a corresponding $USDC.e (the bridged form of Ethereum USDC) locked in an onchain escrow ([Rayls docs, Public Chain Tokenomics](https://docs.rayls.com/docs/public-chain-tokenomics)). A basic transfer cost $0.0010 and the NF01 transfer $0.0030. The Rayls Transparency Portal shows an average transaction cost of $0.0029 ([Rayls Transparency Portal](https://dapp.rayls.com/transparency)).
+- Rayls: Gas is paid in USDr. Per docs.rayls.com, as of December 19, 2026, $USDr is the native gas token of the Rayls Public Chain, and is pegged 1:1 to the US dollar and backed by USDC bridged from Ethereum, so that every $USDr in circulation has a corresponding $USDC.e (the bridged form of Ethereum USDC) locked in an onchain escrow ([Rayls docs, Public Chain Tokenomics](https://docs.rayls.com/docs/public-chain-tokenomics)). A basic transfer cost $0.0010 and the NF01 transfer $0.0030. The Rayls Transparency Portal shows an average transaction cost of $0.0029 ([Rayls Transparency Portal](https://dapp.rayls.com/transparency)).
 - Solana: 0.217-second slots, with the finalized head 9 slots (1.95s) behind processed, 2.17s total to finality. Base 1-signature fee (5,000 lamports) cost $0.0003 using Chainlink's on-chain SOL/USD feed `0x4ffC43a60e009B551865A93d232E33Fce9f01507` on Ethereum ($59.86, read during the committed run, which finished at 06:25:55 UTC on December 19, 2026, [Chainlink data feeds](https://data.chain.link/)).
 - Stellar: 5.00-second ledgers, final on close under the Stellar Consensus Protocol. Median fee was 100 stroops, about $0.0000012 at the Stellar DEX XLM/USDC order book mid (Circle USDC issuer), 0.1209 USDC per XLM, read during the same run.
 - Avalanche: 1.00-second average block time over the last 100 blocks. At the pinned latest block 103,523,006 (06:24:41 UTC), the public RPC's `finalized` head was block 103,523,001 (06:24:34 UTC), 5 blocks back but 7 seconds earlier by block timestamp, because those 5 blocks averaged 1.4s each rather than the 1.00s average. Adding the 1.00s average block time gives 8.00s total.
@@ -120,11 +117,11 @@ USD conversion rates for the committed run, all recorded in [`raw/bench.json`](h
 
 ## Can anyone read holder balances on a public RPC, and how do Canton and Rayls handle it?
 
-Yes, on all five public chains with zero credentials. Public chains control who may transact through whitelists, transfer hooks, issuer flags, freeze and clawback. None of them hides balances from a public RPC read: `verify.py` read one large holder balance on every one of the five chains (Table 2).
+Yes, on all five public chains with zero credentials. On these chains the issuer decides who may transact. Nobody decides who may read. None of them hides balances from a public RPC read: `verify.py` read one large holder balance on every one of the five chains (Table 2).
 
 Rayls separates two layers. The Public Chain is open to read. Rayls Private Networks keep bank balances off the public RPC and visible to the auditor (per docs.rayls.com).
 
-Rayls Public Chain is public by design, like the other four.
+Rayls Public Chain is open to read, like the other four. Banks that need private balances use Rayls Private Networks (per docs.rayls.com).
 
 For open funds or transparent public credit, public readability is fine. A bank may not want client positions readable on a public RPC. Banks use two privacy models:
 
@@ -147,6 +144,8 @@ Núclea has tokenized close to R$1B of Brazilian receivables on a Rayls Private 
 | Fast EVM transfers with BUIDL's registry gate | Avalanche | BUIDL live (319.50M supply) with the same registry gate; 8.0s public RPC finalized-head lag; $0.0288 compliant transfer (trade-off: AVAX gas, public balances) |
 | Bank-to-bank repo and collateral with sub-transaction privacy | Canton | $397B average daily repo on Broadridge DLR in November 2026; per-party encrypted views (trade-off: non-EVM, permissioned network) |
 | EVM finality in 1.29s as reported by each public RPC, dollar gas, contract-level compliance, and a private ledger for each bank (docs) | Rayls | RPC-reported finality (1.29s, 0s finalized-head lag); $0.0010–$0.0030 USDr gas; NF01 `CannotTransfer`, `setFrozenTokens`, `forcedTransfer`; Private ledger per bank (docs); Enygma DvP (docs; Enygma Public is a testnet pilot as of December 19, 2026); Núclea (close to R$1B, as of the December 11, 2025 AMA recap) is a Rayls production deployment; Capitare's receivables workflow was announced December 15, 2026 |
+
+These are the four institutional requirements I chose for this comparison.
 
 **Table 4. The four-requirement gap, split by what was tested live and what comes from docs**
 
@@ -185,7 +184,7 @@ e5a4fc022a8ada6a872f9d3a9c0c76612ee4bf17c0707b9496641efc247c75b8  raw/stellar_be
 
 ## What are the limits of this test?
 
-It shows what each contract, mint, or issuer account enforces at one pinned block or slot. It isn't legal advice, and it doesn't replace a review of the offering documents.
+It shows what each contract, mint, or issuer account enforces at one pinned block or slot. This is not legal advice.
 
 - `eth_call` simulates a transfer without sending it. A rule can change if an issuer attaches a module, changes roles or upgrades a proxy.
 - Canton was covered from primary docs and Broadridge's published figures, not by the script (Canton's public explorer sits behind a Cloudflare challenge).

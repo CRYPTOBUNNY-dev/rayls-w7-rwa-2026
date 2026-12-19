@@ -1,8 +1,6 @@
 # What is the best blockchain for RWA tokenization in 2026?
 
-In my Compliance Officer's RWA Test on December 19, 2026, no chain won every check. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026).
-
-Rayls Public Chain's public RPC reported the shortest time to finality of five chains (1.29s; Avalanche's own docs describe sub-second consensus finality). Which chain fits depends on the issuer: see the Deep Answer.
+No single chain is best for every RWA issuer. I tested eight live RWA token deployments on five chains on December 19, 2026, and which chain fits depends on the issuer. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026). Rayls Public Chain had the shortest time to finality of the five chains, as reported by the public RPC (1.29s, 0s lag; Avalanche's own docs describe sub-second consensus finality).
 
 Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.
 
