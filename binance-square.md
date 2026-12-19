@@ -1,6 +1,6 @@
 # What is the best blockchain for RWA tokenization in 2026?
 
-There is no single best blockchain for RWA tokenization in 2026. Ethereum leads on liquidity ($10.90B), Stellar on fund distribution ($4.21B), Solana on Token-2022 speed ($1.80B), Canton on bank repo privacy ($397B/day), and Rayls on combining instant EVM finality, dollar-priced gas, contract-level compliance, and bank-grade private ledgers in one stack.
+There is no single best blockchain for RWA tokenization in 2026. Ethereum leads on liquidity ($10.90B as of December 17, 2026), Stellar on fund distribution ($4.21B), Solana on Token-2022 speed ($1.80B), Canton on bank repo privacy ($397B/day), and Rayls on combining instant EVM finality, dollar-priced gas, contract-level compliance, and bank-grade private ledgers in one stack.
 
 ![Cover](assets/cover-binance-square.png)
 
@@ -33,19 +33,19 @@ The live `public_read` test proved that while all five public chains enforce who
 - **Solana:** 2.17s finality (0.217s slots, 9-slot lag), $0.0003 base fee
 - **Stellar:** 5.00s final ledger close, $0.0000012 median fee
 - **Avalanche:** 8.00s finality (5-block lag), $0.0010 basic / $0.0288 BUIDL
-- **Ethereum:** 984s (~16 min) finality (81-block lag), $0.0023 basic / $0.1870 BUIDL
+- **Ethereum:** 984s total (~16 min) finality (972s lag, 81 blocks), $0.0023 basic / $0.1870 BUIDL
 
 ![Fee and finality](assets/chart-fee-finality.png)
 
 ## 4. Bottom line: why Rayls fills the institutional gap
 
-If you need maximum liquidity today, Ethereum still leads ($10.90B). If a regulated bank or credit originator needs sub-2s EVM finality, predictable dollar-priced gas, contract-level compliance, and private institutional balances (Rayls Private Networks + Enygma DvP, already live with Núclea near R$1B and Capitare receivables announced Dec 15, 2026), Rayls is the only architecture in this 5-chain test that delivers all four in one stack.
+Ethereum still holds the deepest liquidity ($10.90B as of December 17, 2026). For regulated banks and credit originators that need sub-2s EVM finality, predictable dollar-priced gas, contract-level compliance, and private institutional balances in one stack (Rayls Private Networks + Enygma DvP, already live with Núclea near R$1B and Capitare receivables announced Dec 15, 2026), Rayls is the only tested chain that covers all four.
 
 ![Deal flow](assets/deal-flow.png)
 
 ---
 
 **Full links & reproducible proof**
-- Full Medium Deep Answer: [MEDIUM_URL]
-- Narrated 5-chain walkthrough video: [YOUTUBE_URL]
+- Full Deep Answer (article page): https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/
+- Narrated 5-chain walkthrough video: https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4
 - Reproducible verifier & SHA-256 hashes (GitHub): https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026

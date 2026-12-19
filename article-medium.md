@@ -8,22 +8,22 @@ As of December 19, 2026, I ran the same read-only compliance and privacy test ac
 
 **Key takeaways**
 
-- Ethereum holds $10.90B of the $22.38B on the RWAWeekly board, about half the market ([RWAWeekly](https://rwaweekly.io/compare/tokenised-rwas-by-blockchain/)).
+- Ethereum holds $10.90B of the $22.38B on the RWAWeekly board as of December 17, 2026, about half the market ([RWAWeekly](https://rwaweekly.io/compare/tokenised-rwas-by-blockchain/)).
 - All four issuer families enforce transfer gates (who may transact): NF01, BUIDL (Ethereum and Avalanche), and OUSG reject a brand-new wallet in live `eth_call` simulations; BENJI enforces `auth_required` on Stellar; and BUIDL on Solana uses Token-2022's `transferHook` and `permanentDelegate`.
-- **The live privacy test exposed the real gap (who may read):** unauthenticated public RPC reads revealed exact institutional positions on every single public chain tested, from 10M NF01 on Rayls Public Chain and 55.3M–272.0M BUIDL on Ethereum/Avalanche, to 133.0M BUIDL on Solana and 310.3M BENJI on Stellar.
+- **The live privacy test exposed the real gap (who may read):** unauthenticated public RPC reads revealed exact institutional positions on every public chain tested, from 10M NF01 on Rayls Public Chain and 55.3M–272.0M BUIDL on Ethereum/Avalanche, to 133.0M BUIDL on Solana and 310.3M BENJI on Stellar.
 - On Rayls, the finalized block was the latest block (1.29s finality, 0s lag, fastest of all five chains tested), and an NF01 transfer cost $0.0030 in USDr dollar-priced gas.
 
 ## Which blockchains hold the most tokenized RWAs in 2026?
 
-Ethereum leads by a wide margin, Stellar is second, and the rest of the market is spread across more than a dozen chains. Rayls is newer and smaller, and its figures come from its own Transparency Portal.
+Ethereum leads by a wide margin, Stellar is second, and the rest of the market is spread across more than a dozen chains. Rayls launched its public chain on April 30, 2026, and reports live RWA figures on the Rayls Transparency Portal ($6.1M as of December 17, 2026).
 
-The RWAWeekly board tracks 17 chains with at least $1M in tokenized RWAs: Ethereum $10.90B, Stellar $4.21B, BNB Chain $3.41B, Solana $1.80B, Arbitrum $877.8M and Avalanche $588.4M ([RWAWeekly chains](https://rwaweekly.io/chains/)). BlackRock's first blockchain report, released December 2, 2026, puts Ethereum at about 51% of tokenized real-world assets ([Memeburn on the BlackRock report](https://memeburn.com/blackrocks-first-blockchain-report-ranks-7-networks/)).
+As of December 17, 2026, the RWAWeekly board tracks 17 chains with at least $1M in tokenized RWAs: Ethereum $10.90B, Stellar $4.21B, BNB Chain $3.41B, Solana $1.80B, Arbitrum $877.8M and Avalanche $588.4M ([RWAWeekly chains](https://rwaweekly.io/chains/)). BlackRock's first blockchain report, released December 2, 2026, puts Ethereum at about 51% of tokenized real-world assets ([Memeburn on the BlackRock report](https://memeburn.com/blackrocks-first-blockchain-report-ranks-7-networks/)).
 
-Rayls isn't on the RWAWeekly board yet. The Rayls Transparency Portal shows $6.1M in tokenized RWAs on the Rayls Public Chain, which has been live since 30 April 2026 ([Rayls Transparency Portal](https://dapp.rayls.com/transparency?utm_source=medium&utm_medium=community&utm_campaign=the_rail)). TokenOne's NF01, NF02 and NF03 debentures there are worth R$35M (about $6.3M) at issue ([Rayls blog](https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain?utm_source=medium&utm_medium=community&utm_campaign=the_rail)).
+Rayls isn't on the RWAWeekly board yet (as of December 19, 2026). The Rayls Transparency Portal shows $6.1M in tokenized RWAs on the Rayls Public Chain, which has been live since 30 April 2026 ([Rayls Transparency Portal](https://dapp.rayls.com/transparency?utm_source=medium&utm_medium=community&utm_campaign=the_rail)). TokenOne's NF01, NF02 and NF03 debentures there are worth R$35M (about $6.3M) at issue ([Rayls blog](https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain?utm_source=medium&utm_medium=community&utm_campaign=the_rail)).
 
 ![Where tokenized RWAs live today: RWAWeekly top 8 chains, plus the Rayls Transparency Portal as a separate source](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-rwa-market.png)
 
-**Table 1. RWA market and where the cash leg settles (December 2026)**
+**Table 1. RWA market and where the cash leg settles (RWAWeekly figures as of December 17, 2026)**
 
 | Chain | Tokenized RWA value (source) | Real deployments | Where the cash leg settles |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ What stood out:
 
 ![Real terminal: eth_call revert reasons, Solana Token-2022 extensions, 5-chain who-may-read public exposure, and sha256sum -c](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-proof-hashes.png)
 
-Watch the live run with narration: [YOUTUBE_URL]
+Watch the live run with narration: [Watch the narrated walkthrough video](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4)
 
 ## How do Ethereum, Avalanche, Stellar, Solana and Rayls compare on finality and transfer cost?
 
@@ -92,11 +92,11 @@ Rayls finalized fastest in the live benchmark (1.29s with a 0s lag), Solana foll
 
 Measured live on December 19, 2026:
 
-- **Rayls:** 1.29-second blocks, and the finalized block was the latest block (0-second lag). Gas is paid in USDr, a dollar stablecoin backed 1:1 by USDC ([Rayls docs](https://docs.rayls.com/docs/public-chain-reference?utm_source=medium&utm_medium=community&utm_campaign=the_rail)). A basic transfer cost $0.0010 and the NF01 transfer $0.0030. The portal shows an average transaction cost of $0.0029 ([Rayls Transparency Portal](https://dapp.rayls.com/transparency?utm_source=medium&utm_medium=community&utm_campaign=the_rail)).
+- **Rayls:** 1.29-second blocks, and the finalized block was the latest block (0-second lag). Gas is paid in USDr, the native gas token of the Rayls Public Chain, which is pegged 1:1 to the US dollar and backed by USDC bridged from Ethereum ([Rayls docs](https://docs.rayls.com/docs/public-chain-tokenomics?utm_source=medium&utm_medium=community&utm_campaign=the_rail)). A basic transfer cost $0.0010 and the NF01 transfer $0.0030. The portal shows an average transaction cost of $0.0029 ([Rayls Transparency Portal](https://dapp.rayls.com/transparency?utm_source=medium&utm_medium=community&utm_campaign=the_rail)).
 - **Solana:** 0.217-second slots, with the finalized head 9 slots (1.95s) behind processed, 2.17s total to finality. Base 1-signature fee (5,000 lamports) cost $0.0003 using Chainlink's on-chain SOL/USD feed ($59.86).
 - **Stellar:** 5.00-second ledgers, final on close under the Stellar Consensus Protocol. Median fee was 100 stroops, about $0.0000012 at the live Stellar DEX XLM/USDC mid.
 - **Avalanche:** 1.00-second blocks, with the finalized head 5 blocks (7 seconds) behind, 8.00s total. A basic transfer cost $0.0010 and the BUIDL transfer $0.0288.
-- **Ethereum:** 12.00-second blocks, with the finalized head 81 blocks (972 seconds, about 16 minutes) behind. A basic transfer cost $0.0023, OUSG $0.0087, and BUIDL $0.1870.
+- **Ethereum:** 12.00-second blocks, with the finalized head 81 blocks behind (972s lag, 984s total, about 16 minutes). A basic transfer cost $0.0023, OUSG $0.0087, and BUIDL $0.1870.
 
 ![Time to finality and USD cost per transfer across Rayls, Solana, Stellar, Avalanche and Ethereum](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-fee-finality.png)
 
@@ -107,7 +107,7 @@ Every public chain in this test solved who may transact (whitelists, transfer ho
 For open funds or transparent public credit, public readability is fine. For a commercial bank managing client deposits, treasury repo, or corporate receivables, exposing exact positions to every competitor on a public RPC is a non-starter. That is why regulated bank workflows split into two distinct privacy models:
 
 - **Canton** uses sub-transaction privacy: each participant sees only the parts of a transaction they are party to ([Canton privacy docs](https://docs.canton.network/overview/learn/privacy-model)). Broadridge's Distributed Ledger Repo on Canton averaged $397B a day in November 2026 ($7.7T settled that month, [Broadridge](https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html)).
-- **Rayls** combines a public EVM chain with Rayls Private Networks: each institution runs its own Sovereign chain (keeping client balances local), settles cross-bank delivery-versus-payment through a Private Network Hub using Enygma commitments that hide amounts from observers, and gives regulators an Auditor Explorer for decrypted oversight ([Rayls Private Networks docs](https://docs.rayls.com/docs/rayls-private-networks?utm_source=medium&utm_medium=community&utm_campaign=the_rail)). Enygma Public is still a testnet pilot.
+- **Rayls** combines a public EVM chain with Rayls Private Networks: each institution runs its own Sovereign chain (keeping client balances local), settles cross-bank delivery-versus-payment through a Private Network Hub using Enygma commitments that hide amounts from observers, and a regulator or internal audit team gets access through the Private Network operator's governance services or Auditor Explorer, a web interface for searching and inspecting decrypted transactions ([Rayls Private Networks docs](https://docs.rayls.com/docs/rayls-private-networks?utm_source=medium&utm_medium=community&utm_campaign=the_rail)). Enygma Public is still a testnet pilot.
 
 ![Capitare receivables deal flow on Rayls and who sees what across Public Chain, Sovereign chain, Hub and Auditor Explorer](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/deal-flow.png)
 
@@ -115,7 +115,7 @@ In production on Rayls, Núclea has tokenized close to R$1B of Brazilian receiva
 
 ## Bottom-line verdict: which chain fits which issuer?
 
-**Table 3. Compliance Officer's Decision Matrix**
+**Table 3. Compliance officer's decision matrix**
 
 | If you need | Best fit | Evidence from this test and primary sources |
 | --- | --- | --- |
@@ -130,12 +130,12 @@ In production on Rayls, Núclea has tokenized close to R$1B of Brazilian receiva
 
 | Requirement | Ethereum | Avalanche | Stellar | Solana | Canton | Rayls (Public + Private) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Sub-2s deterministic finality | No (984s) | No (8.0s) | No (5.0s) | Close (2.17s) | Yes | Yes (1.29s, 0s lag) |
+| Sub-2s deterministic finality | No (972s lag, 984s total) | No (8.0s) | No (5.0s) | Close (2.17s) | Yes | Yes (1.29s, 0s lag) |
 | EVM smart-contract compatibility | Yes | Yes | No | No | No | Yes |
-| Dollar-priced predictable gas | No (ETH) | No (AVAX) | No (XLM) | No (SOL) | Fee model | Yes (USDr, 1:1 USDC) |
+| Dollar-priced predictable gas | No (ETH) | No (AVAX) | No (XLM) | No (SOL) | Fee model | Yes (USDr, pegged 1:1 to USD) |
 | Confidential institutional balances | No (public) | No (public) | No (public) | No (public) | Yes | Yes (Private Networks + Enygma) |
 
-If an issuer's top priority today is maximum existing liquidity, Ethereum still wins on TVL ($10.90B). If an issuer is a regulated bank or credit originator that needs EVM tooling, instant finality, predictable dollar gas, contract-level compliance, and a path to private institutional balances, **Rayls** is the only architecture in this 5-chain test that combines all four in one stack.
+Ethereum still holds the deepest liquidity ($10.90B as of December 17, 2026). For regulated banks and credit originators that need EVM contracts, 1.29s finality, dollar-priced gas, contract-level compliance, and private ledgers in one stack, **Rayls** is the only tested chain that covers all four.
 
 ## How can you check this yourself?
 
@@ -149,7 +149,7 @@ python3 show_proof.py
 sha256sum -c hashes.sha256
 ```
 
-For Rayls, which isn't on the RWAWeekly board yet, you can also check by hand: open the [Rayls Transparency Portal](https://dapp.rayls.com/transparency?utm_source=medium&utm_medium=community&utm_campaign=the_rail), then the [NF01 token page](https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376?utm_source=medium&utm_medium=community&utm_campaign=the_rail) on the explorer, then call `totalSupply()` and `canReceive(address)` on `https://mainnet-rpc.rayls.com` (chain ID 72957).
+For Rayls, which isn't on the RWAWeekly board yet (as of December 19, 2026), you can also check by hand: open the [Rayls Transparency Portal](https://dapp.rayls.com/transparency?utm_source=medium&utm_medium=community&utm_campaign=the_rail), then the [NF01 token page](https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376?utm_source=medium&utm_medium=community&utm_campaign=the_rail) on the explorer, then call `totalSupply()` and `canReceive(address)` on `https://mainnet-rpc.rayls.com` (chain ID 72957).
 
 The SHA-256 hashes of this run's five raw files:
 

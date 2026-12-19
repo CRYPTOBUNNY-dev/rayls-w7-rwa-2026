@@ -25,13 +25,13 @@ md=open(W+'/article-medium.md').read()
 b=markdown.markdown(md, extensions=['tables','fenced_code'])
 b=b.replace('<table>','<div class="tw"><table>').replace('</table>','</table></div>')
 vid='<video controls playsinline preload="metadata" poster="assets/terminal-pass.png" src="assets/walkthrough.mp4"></video>'
-b=b.replace('<p>Watch the live run with narration: [YOUTUBE_URL]</p>', '<p>Watch the live run with narration: [YOUTUBE_URL]</p>'+vid)
+b=b.replace('<p>Watch the live run with narration: <a href="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4">Watch the narrated walkthrough video</a></p>', '<p>Watch the live run with narration: <a href="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4">Watch the narrated walkthrough video</a></p>'+vid)
 bar='<div class="bar"><span class="pill">RAYLS RAIL · DEEP ANSWER</span><span>Review copy · <a href="binance-square.html">Binance Square preview</a> · <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026">GitHub repo</a></span></div>'
 open(W+'/index.html','w').write(page("What is the best blockchain for RWA tokenization in 2026?", b, bar))
 bs=open(W+'/binance-square.md').read()
 names={"Cover":"IMAGE 1 · cover-binance-square.png (1200×628)","Scorecard":"IMAGE 2 · scorecard.png","Real terminal run":"IMAGE 3 · terminal-pass.png (real screenshot)","Fee and finality":"IMAGE 4 · chart-fee-finality.png","Deal flow":"IMAGE 5 · deal-flow.png"}
 bb=markdown.markdown(bs, extensions=['tables'])
 for k,v in names.items(): bb=bb.replace(f'<p><img alt="{k}"', f'<span class="slot">{v}</span><p><img alt="{k}"')
-note='<div class="note">Binance Square preview. Upload each yellow-labelled image where it appears. Links stay at the bottom. Replace [MEDIUM_URL] and [YOUTUBE_URL] once published.</div>'
+note='<div class="note">Binance Square preview. Upload each yellow-labelled image where it appears. Links stay at the bottom. The links at the bottom point to the article page and the hosted walkthrough video; swap in the Medium and YouTube links once published if you want.</div>'
 open(W+'/binance-square.html','w').write(page("Binance Square preview: What is the best blockchain for RWA tokenization in 2026?", bb, bar.replace('Binance Square preview','Full article').replace('binance-square.html','index.html')+note))
 print("ok", len(b), len(bb))
