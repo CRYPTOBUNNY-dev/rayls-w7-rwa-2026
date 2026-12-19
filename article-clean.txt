@@ -1,12 +1,12 @@
 # What is the best blockchain for RWA tokenization in 2026?
 
-No single chain is best for every RWA issuer. I tested eight live RWA token deployments on five chains on December 19, 2026, and which chain fits depends on the issuer. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026). Rayls Public Chain had the shortest time to finality of the five chains, as reported by the public RPC (1.29s, 0s lag; Avalanche's own docs describe sub-second consensus finality).
+No single chain is best for every RWA issuer. I tested eight live RWA token deployments on five chains on December 19, 2026, and which chain fits depends on the issuer. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026). Rayls Public Chain's public RPC reported 1.29s to finality, with zero finalized-head lag in my test. This is an RPC measurement, not a direct comparison with Avalanche's consensus-finality figure.
 
 Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.
 
 ![What is the best blockchain for RWA tokenization in 2026? The Compliance Officer's RWA Test, 68 of 68 checks ran](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/cover-medium.png)
 
-As of December 19, 2026, I ran the Compliance Officer's RWA Test (`verify.py`, [GitHub repo](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026)). It asks the same read-only compliance and privacy questions of eight live RWA token deployments. Those deployments sit on five chains across three execution environments: EVM (Ethereum, Avalanche and Rayls), Stellar native assets/Soroban (Stellar), and Solana SVM (Solana). All 68 checks ran, and every raw output is SHA-256 hashed so anyone can rerun it with a few commands.
+As of December 19, 2026, I ran the Compliance Officer's RWA Test (`verify.py`, [GitHub repo](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026)). It asks the same read-only compliance and privacy questions of eight live RWA token deployments. Those deployments sit on five chains across three execution environments: EVM (Ethereum, Avalanche and Rayls), Stellar native assets/Soroban (Stellar), and Solana SVM (Solana). Canton is included as a documentation-based comparison, not as one of the five chains tested by my script. All 68 checks ran, and every raw output is SHA-256 hashed so anyone can rerun it with a few commands.
 
 A PASS here means the live read-only check ran and recorded the on-chain state. It is not a compliance grade for any token or chain. NF01 is TokenOne's debenture on Rayls Public Chain, and NF02 and NF03 are TokenOne's other two debentures there.
 
@@ -78,6 +78,8 @@ The live-tested primary RWA token on each of the five public chains gates who ma
 | OUSG (Ethereum) | 1,089,154.83 | Reverts: "`to` address must be KYC'd to receive tokens" | OK, 79,823 gas | Via KYC registry, not on token | Admin burn only | EIP-1967 proxy; admin is a contract | Public read: 336,339.56 OUSG |
 | BENJI (Stellar) | 1,030,029,236.56 authorized | `auth_required`: 1,413 authorized, 1,191 unauthorized | n/a | `auth_revocable` | `auth_clawback_enabled` | Issuer account with 15 signers, high threshold 6 | Public read: 310,269,213.22 BENJI |
 
+NF01 is the primary Rayls token shown in the scorecard; TokenOne's other two debentures (NF02 and NF03) are covered in the supply findings.
+
 Contracts: [NF01](https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376), [NF02](https://explorer.rayls.com/token/0x424CdECec00bfe64be85F2d53A3e49Ee28d05F05), [NF03](https://explorer.rayls.com/token/0x6A05c0A11AAe5366F0A2520695b516ff6372f26c), [BUIDL Ethereum](https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc), [BUIDL Avalanche](https://snowtrace.io/token/0x53FC82f14F009009b440a706e31c9021E1196A2F), [BUIDL Solana](https://solscan.io/token/GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr), [OUSG](https://etherscan.io/token/0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92), [BENJI issuer](https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5). Holder balances were read from one large holder per token; the exact holder addresses are in [`raw/evm_tokens.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/evm_tokens.json), [`raw/solana_buidl.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json) and [`raw/stellar_benji.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/stellar_benji.json), and can be reproduced with `verify.py`. Solana BUIDL's authority accounts are in [`raw/solana_buidl.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json). Addresses match [BlackRock's official list](https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses) and [Ondo's docs](https://docs.ondo.finance/addresses).
 
 Findings:
@@ -129,7 +131,7 @@ For open funds or transparent public credit, public readability is fine. A bank 
 
 Núclea has tokenized close to R$1B of Brazilian receivables on a Rayls Private Network (as of the December 11, 2025 AMA recap), in production since June 2024 ([Núclea AMA recap](https://www.rayls.com/blog/nuclea-rayls-ama-recap)), and on December 15, 2026 Rayls announced Capitare's WhatsApp-to-onchain invoice-advance workflow ([Rayls on X](https://x.com/RaylsLabs/status/2132875148672065955)).
 
-## Bottom-line verdict: which chain fits which issuer?
+## Which chain fits each issuer?
 
 **Table 3. Compliance officer's decision matrix**
 
@@ -140,9 +142,7 @@ Núclea has tokenized close to R$1B of Brazilian receivables on a Rayls Private 
 | High-throughput non-EVM settlement with protocol-level token extensions | Solana | BUIDL-SOL (365.86M supply) uses Token-2022 `transferHook`, `freezeAuthority`, `permanentDelegate` under a program-owned PDA; 2.17s finality; $0.0003 fee (trade-off: public balances) |
 | Fast EVM transfers with BUIDL's registry gate | Avalanche | BUIDL live (319.50M supply) with the same registry gate; 8.0s public RPC finalized-head lag; $0.0288 compliant transfer (trade-off: AVAX gas, public balances) |
 | Bank-to-bank repo and collateral with sub-transaction privacy | Canton | $397B average daily repo on Broadridge DLR in November 2026; per-party encrypted views (trade-off: non-EVM, permissioned network) |
-| EVM finality in 1.29s as reported by each public RPC, dollar gas, contract-level compliance, and a private ledger for each bank (docs) | Rayls | RPC-reported finality (1.29s, 0s finalized-head lag); $0.0010–$0.0030 USDr gas; NF01 `CannotTransfer`, `setFrozenTokens`, `forcedTransfer`; Private ledger per bank (docs); Enygma DvP (docs; Enygma Public is a testnet pilot as of December 19, 2026); Núclea (close to R$1B, as of the December 11, 2025 AMA recap) is a Rayls production deployment; Capitare's receivables workflow was announced December 15, 2026 |
-
-These are the four institutional requirements I chose for this comparison.
+| EVM compatibility, 1.29s RPC-reported finality in my Rayls test, dollar-priced gas, and private ledgers for banks (docs). | Rayls | RPC-reported finality (1.29s, 0s finalized-head lag); $0.0010–$0.0030 USDr gas; NF01 `CannotTransfer`, `setFrozenTokens`, `forcedTransfer`; Private ledger per bank (docs); Enygma DvP (docs; Enygma Public is a testnet pilot as of December 19, 2026); Núclea (close to R$1B, as of the December 11, 2025 AMA recap) is a Rayls production deployment; Capitare's receivables workflow was announced December 15, 2026 |
 
 **Table 4. The four-requirement gap, split by what was tested live and what comes from docs**
 
