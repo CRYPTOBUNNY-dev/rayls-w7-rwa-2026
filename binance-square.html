@@ -17,11 +17,11 @@ tr:nth-child(even) td{background:#16161a}
 video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 .slot{display:inline-block;background:#ecfb3e;color:#111113;font-weight:800;font-size:.75em;border-radius:6px;padding:2px 8px;margin-top:18px}
 .note{background:#1a1a1f;border:1px dashed #b49aff;border-radius:12px;padding:12px 14px;font-size:.85em;color:#d6d6dd}</style></head><body><main><div class="note">Binance Square preview. Upload each yellow-labelled image where it appears. Links stay at the bottom. The links at the bottom point to the article page and the hosted walkthrough video; swap in the Medium and YouTube links once published if you want.</div><h1>What is the best blockchain for RWA tokenization in 2026?</h1>
-<p>There is no single best blockchain for RWA tokenization in 2026, because the right chain depends on what the issuer needs most.</p>
-<p>Ethereum holds the most tokenized RWA value ($10.90B of the $22.38B on the RWAWeekly board, as of December 17, 2026).</p>
-<p>In my December 19, 2026 test, Rayls Public Chain finalized fastest of the five chains (1.29s). Per the Rayls docs, Rayls Private Networks are for banks that need private balances.</p>
+<p>No chain won every check in my test. Ethereum holds the most value ($10.90B of the $22.38B on the RWAWeekly board, as of December 17, 2026).</p>
+<p>In the Compliance Officer's RWA Test on December 19, 2026, Rayls Public Chain's public RPC reported the fastest finality of five chains (1.29s).</p>
+<p>Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.</p>
 <span class="slot">IMAGE 1 · cover-binance-square.png (1200×628)</span><p><img alt="Cover" src="assets/cover-binance-square.png" /></p>
-<p>On December 19, 2026, I ran The Compliance Officer's RWA Test (<code>verify.py</code>), one read-only Python command with zero API keys, across 8 live RWA token deployments on 5 chains and 3 VMs (Ethereum, Avalanche, Rayls, Stellar, and Solana). All 68 of 68 checks ran, and 5/5 SHA-256 hashes verified. A PASS means the live read-only check ran and recorded the on-chain state, not a compliance grade.</p>
+<p>On December 19, 2026, I ran The Compliance Officer's RWA Test (<code>verify.py</code>), a read-only Python script with zero API keys, across 8 live RWA token deployments on 5 chains and 3 VMs (Ethereum, Avalanche, Rayls, Stellar, and Solana). All 68 of 68 checks ran, and 5/5 SHA-256 hashes verified. A PASS means the live read-only check ran and recorded the on-chain state, not a compliance grade.</p>
 <h2>1. Who may transact?</h2>
 <ul>
 <li>TokenOne NF01 (Rayls Public Chain): rejects a brand-new wallet with <code>CannotTransfer</code>; the approved transfer passes in 61,788 gas ($0.0030 in USDr). NF01 + NF02 + NF03 add up to 35,000,000, matching the R$35M issued, assuming 1 token = R$1.</li>
@@ -46,7 +46,7 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 </ul>
 <span class="slot">IMAGE 4 · chart-fee-finality.png</span><p><img alt="Fee and finality" src="assets/chart-fee-finality.png" /></p>
 <h2>4. Bottom line: which chain fits which issuer</h2>
-<p>Ethereum still holds the most tokenized RWA value ($10.90B as of December 17, 2026). Rayls Public Chain was tested live on three of the four needs in my test: EVM contracts, 1.29s finality and dollar-priced gas. The fourth, private balances, comes from the Rayls Private Networks docs, which describe Enygma DvP (Enygma Public is a testnet pilot, as of December 19, 2026, per docs.rayls.com). Núclea (close to R$1B) is a Rayls production deployment, and Capitare's receivables workflow was announced December 15, 2026.</p>
+<p>Rayls Public Chain was tested live on three of the four needs in my test: EVM contracts, 1.29s finality as reported by each public RPC, and dollar-priced gas. The fourth, private balances, comes from the Rayls Private Networks docs, which describe Enygma DvP (Enygma Public is a testnet pilot, as of December 19, 2026, per docs.rayls.com). Núclea (close to R$1B, as of the December 11, 2025 AMA recap) is a Rayls production deployment, and Capitare's receivables workflow was announced December 15, 2026.</p>
 <span class="slot">IMAGE 5 · deal-flow.png</span><p><img alt="Deal flow" src="assets/deal-flow.png" /></p>
 <hr />
 <p>Full links and reproducible proof</p>

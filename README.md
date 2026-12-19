@@ -2,7 +2,7 @@
 
 Live, read-only verification behind the Deep Answer **"What is the best blockchain for RWA tokenization in 2026?"** (Rayls Rail, December 2026 Week 3).
 
-One command asks **eight live RWA token deployments across five chains and three virtual-machine architectures** (EVM: Ethereum, Avalanche, Rayls; Stellar; and Solana) the same compliance and privacy questions, writes every raw response to `raw/`, and hashes it.
+The script asks **eight live RWA token deployments across five chains and three virtual-machine architectures** (EVM: Ethereum, Avalanche, Rayls; Stellar; and Solana) the same compliance and privacy questions, writes every raw response to `raw/`, and hashes it.
 
 ```
 python3 verify.py          # standard library only, no keys, no transactions, ~60-75 s

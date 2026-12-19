@@ -1,14 +1,14 @@
 # What is the best blockchain for RWA tokenization in 2026?
 
-There is no single best blockchain for RWA tokenization in 2026, because the right chain depends on what the issuer needs most.
+No chain won every check in my test. Ethereum holds the most value ($10.90B of the $22.38B on the RWAWeekly board, as of December 17, 2026).
 
-Ethereum holds the most tokenized RWA value ($10.90B of the $22.38B on the RWAWeekly board, as of December 17, 2026).
+In the Compliance Officer's RWA Test on December 19, 2026, Rayls Public Chain's public RPC reported the fastest finality of five chains (1.29s).
 
-In my December 19, 2026 test, Rayls Public Chain finalized fastest of the five chains (1.29s). Per the Rayls docs, Rayls Private Networks are for banks that need private balances.
+Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.
 
 ![Cover](assets/cover-binance-square.png)
 
-On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), one read-only Python command with zero API keys, across 8 live RWA token deployments on 5 chains and 3 VMs (Ethereum, Avalanche, Rayls, Stellar, and Solana). All 68 of 68 checks ran, and 5/5 SHA-256 hashes verified. A PASS means the live read-only check ran and recorded the on-chain state, not a compliance grade.
+On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a read-only Python script with zero API keys, across 8 live RWA token deployments on 5 chains and 3 VMs (Ethereum, Avalanche, Rayls, Stellar, and Solana). All 68 of 68 checks ran, and 5/5 SHA-256 hashes verified. A PASS means the live read-only check ran and recorded the on-chain state, not a compliance grade.
 
 ## 1. Who may transact?
 
@@ -42,7 +42,7 @@ Measured live by public RPC: EVM chains use average block time plus the gap from
 
 ## 4. Bottom line: which chain fits which issuer
 
-Ethereum still holds the most tokenized RWA value ($10.90B as of December 17, 2026). Rayls Public Chain was tested live on three of the four needs in my test: EVM contracts, 1.29s finality and dollar-priced gas. The fourth, private balances, comes from the Rayls Private Networks docs, which describe Enygma DvP (Enygma Public is a testnet pilot, as of December 19, 2026, per docs.rayls.com). Núclea (close to R$1B) is a Rayls production deployment, and Capitare's receivables workflow was announced December 15, 2026.
+Rayls Public Chain was tested live on three of the four needs in my test: EVM contracts, 1.29s finality as reported by each public RPC, and dollar-priced gas. The fourth, private balances, comes from the Rayls Private Networks docs, which describe Enygma DvP (Enygma Public is a testnet pilot, as of December 19, 2026, per docs.rayls.com). Núclea (close to R$1B, as of the December 11, 2025 AMA recap) is a Rayls production deployment, and Capitare's receivables workflow was announced December 15, 2026.
 
 ![Deal flow](assets/deal-flow.png)
 

@@ -7,7 +7,7 @@ Sources (as of December 19, 2026)
 5. Rayls blog, TokenOne on the Rayls Public Chain: https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain
 6. Rayls blog, Public Chain mainnet launch on 30 April 2026: https://www.rayls.com/blog/rayls-public-chain-mainnet-launches
 7. Rayls on X, Capitare announcement (Dec 15, 2026): https://x.com/RaylsLabs/status/2132875148672065955
-8. Rayls blog, Núclea AMA recap: https://www.rayls.com/blog/nuclea-rayls-ama-recap
+8. Rayls blog, Núclea AMA recap (December 11, 2025): https://www.rayls.com/blog/nuclea-rayls-ama-recap
 9. Rayls docs, Rayls Private Networks: https://docs.rayls.com/docs/rayls-private-networks
 10. Rayls docs, Public Chain Tokenomics (USDr): https://docs.rayls.com/docs/public-chain-tokenomics
 11. Rayls docs, Build for the Rayls Public Chain (chain ID 72957): https://docs.rayls.com/docs/public-chain-reference
