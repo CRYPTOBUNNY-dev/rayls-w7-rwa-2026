@@ -42,8 +42,8 @@ PASS means the live read-only check ran and recorded the on-chain state. It is n
 | Token | Fresh wallet / gate | Passing control | Freeze | Forced move | Code / admin key | Who may read? (public RPC) |
 | --- | --- | --- | --- | --- | --- | --- |
 | NF01 | reverts `CannotTransfer` | OK, 61,788 gas | `setFrozenTokens` | `forcedTransfer` | not upgradeable | Public read: 10,000,000 NF01 |
-| BUIDL (ETH) | reverts "Wallet not in registry service" | OK, 1,719,524 gas | investor lock | `seize` | upgradeable proxy; `owner()` returns an EOA | Public read: 55,269,639.12 BUIDL |
-| BUIDL (AVAX) | reverts "Wallet not in registry service" | OK, 625,180 gas | investor lock | `seize` | ERC-1967 proxy; `owner()` returns an EOA | Public read: 272,014,216.25 BUIDL |
+| BUIDL (ETH) | reverts "Wallet not in registry service" | OK, 1,719,524 gas | investor lock | `seize` | upgradeable proxy | Public read: 55,269,639.12 BUIDL |
+| BUIDL (AVAX) | reverts "Wallet not in registry service" | OK, 625,180 gas | investor lock | `seize` | upgradeable proxy | Public read: 272,014,216.25 BUIDL |
 | BUIDL (SOL) | Token-2022 `transferHook` (`FsE8mCJy..`) | protocol hook | `freezeAuthority` | `permanentDelegate` | Token-2022; authority is the program-owned PDA `APm3MWbX..`, owned by program `7tXjmbkZ..` (full addresses in `raw/solana_buidl.json`) | Public read: 133,027,426.06 BUIDL |
 | OUSG (ETH) | reverts "`to` address must be KYC'd" | OK, 79,823 gas | via KYC registry | admin burn | EIP-1967 proxy; contract admin | Public read: 336,339.56 OUSG |
 | BENJI (Stellar) | `auth_required` (1,413 auth / 1,191 not) | n/a | `auth_revocable` | `auth_clawback_enabled` | 15 signers, high threshold 6 | Public read: 310,269,213.22 BENJI |

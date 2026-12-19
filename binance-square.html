@@ -24,7 +24,7 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <h2>1. Who may transact?</h2>
 <ul>
 <li>TokenOne NF01 (Rayls Public Chain): rejects a brand-new wallet with <code>CannotTransfer</code>; the approved transfer passes in 61,788 gas ($0.0030 in USDr). NF01 + NF02 + NF03 add up to 35,000,000, matching the R$35M issued, assuming 1 token = R$1.</li>
-<li>BlackRock BUIDL (Ethereum and Avalanche): rejects a fresh wallet with <code>"Wallet not in registry service"</code>; <code>owner()</code> returns an EOA on both chains (<a href="https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc">Etherscan</a>, <a href="https://snowtrace.io/token/0x53FC82f14F009009b440a706e31c9021E1196A2F">Snowtrace</a>); the Ethereum compliant transfer took 1,719,524 gas ($0.1870).</li>
+<li>BlackRock BUIDL (Ethereum and Avalanche): rejects a fresh wallet with <code>"Wallet not in registry service"</code>; the Ethereum compliant transfer took 1,719,524 gas ($0.1870).</li>
 <li>BlackRock BUIDL (Solana, 365.86M supply): uses <code>spl-token-2022</code> with <code>transferHook</code>, <code>freezeAuthority</code>, and <code>permanentDelegate</code>, anchored to a program-owned PDA rather than a plain keypair.</li>
 <li>Ondo OUSG (Ethereum): rejects un-KYC'd wallets via its KYC registry; admin burn only, EIP-1967 contract admin.</li>
 <li>Franklin Templeton BENJI (Stellar): <code>auth_required</code>, <code>auth_revocable</code>, and <code>auth_clawback_enabled</code> all on under a 15-signer multisig (threshold 6).</li>

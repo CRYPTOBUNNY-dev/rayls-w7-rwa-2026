@@ -135,7 +135,7 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <td>OK, 1,719,524 gas</td>
 <td>Investor lock</td>
 <td><code>seize</code></td>
-<td>Upgradeable DS proxy; <code>owner()</code> returns an EOA</td>
+<td>Upgradeable proxy</td>
 <td>Public read: 55,269,639.12 BUIDL</td>
 </tr>
 <tr>
@@ -145,7 +145,7 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <td>OK, 625,180 gas</td>
 <td>Investor lock</td>
 <td><code>seize</code></td>
-<td>ERC-1967 proxy; <code>owner()</code> returns the same EOA</td>
+<td>Upgradeable proxy</td>
 <td>Public read: 272,014,216.25 BUIDL</td>
 </tr>
 <tr>
@@ -186,8 +186,7 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <li>TokenOne's supply reconciles exactly. NF01, NF02 and NF03 add up to 35,000,000, matching the R$35M Rayls published for the three debentures, assuming 1 token = R$1.</li>
 <li>On NF01 the rule lives in the token's compliance module. NF01's <code>ComplianceModuleV2</code> is verified, with KYC, allowlist and attestation functions. A brand-new wallet gets <code>canReceive = false</code>, and the transfer reverts with <code>CannotTransfer</code>, while the passing control to an approved wallet succeeds.</li>
 <li>On Solana, BUIDL's controls sit under a program-owned PDA. BUIDL on Solana (<code>GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr</code>, 365.86M supply) runs on <code>spl-token-2022</code>. Its <code>transferHook</code> program is <code>FsE8mCJyvgMzqJbfHbJQm3iuf3cRZC6n2vZi1Q8rQCy2</code>. Its mint, freeze and permanent delegate authority is the PDA <code>APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ</code>, an account owned by program <code>7tXjmbkZVY3Gmg9kDBebcNXT1yC5pyoxxXVLwdbv9tvP</code> rather than a plain keypair (<a href="https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json"><code>raw/solana_buidl.json</code></a>).</li>
-<li>On Ethereum and Avalanche, BUIDL's <code>owner()</code> returns an EOA, <code>0xe01605f6b6dc593b7d2917f4a0940db2a625b09e</code> on both chains (<a href="https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/evm_tokens.json"><code>raw/evm_tokens.json</code></a>, <a href="https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc">Ethereum</a>, <a href="https://snowtrace.io/token/0x53FC82f14F009009b440a706e31c9021E1196A2F">Avalanche</a>).</li>
-<li>The token contracts on Rayls are not upgradeable proxies (the EIP-1967 implementation slot is empty). Their <code>setFrozenTokens</code> and <code>forcedTransfer</code> functions are the same class of regulated-asset controls that BUIDL, BENJI and OUSG have (investor lock and <code>seize</code>, Stellar <code>auth_revocable</code> and <code>auth_clawback_enabled</code>, and admin burn). BUIDL (EVM) and OUSG use upgradeable proxies (<a href="https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc">BUIDL on Etherscan</a>, <a href="https://etherscan.io/token/0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92">OUSG on Etherscan</a>), which lets their issuers change the logic later.</li>
+<li>The token contracts on Rayls are not upgradeable proxies (the EIP-1967 implementation slot is empty). Their <code>setFrozenTokens</code> and <code>forcedTransfer</code> functions are the same class of regulated-asset controls that BUIDL, BENJI and OUSG have (investor lock and <code>seize</code>, Stellar <code>auth_revocable</code> and <code>auth_clawback_enabled</code>, and admin burn). BUIDL and OUSG use upgradeable proxies (allowing contract logic updates), while NF01 is not a proxy (role holders not checked here).</li>
 <li>BENJI gates transfers at the account level. Stellar's issuer flags make every holder need authorization, let the issuer freeze a holder, and let it claw back, controlled by a 15-signer multisig (high threshold 6) on the <a href="https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5">BENJI issuer account</a>.</li>
 <li>Gas for the passing transfer in this test: BUIDL needed 1,719,524 gas on Ethereum ($0.1870) and 625,180 gas on Avalanche ($0.0288). The NF01 transfer on Rayls needed 61,788 gas ($0.0030).</li>
 </ul>
@@ -211,7 +210,6 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <h2>Can anyone read holder balances on a public RPC, and how do Canton and Rayls handle it?</h2>
 <p>Yes, on all five public chains with zero credentials. On these chains the issuer decides who may transact. Nobody decides who may read. None of them hides balances from a public RPC read: <code>verify.py</code> read one large holder balance on every one of the five chains (Table 2).</p>
 <p>Rayls separates two layers. The Public Chain is open to read. Rayls Private Networks keep bank balances off the public RPC and visible to the auditor (per docs.rayls.com).</p>
-<p>Rayls Public Chain is open to read, like the other four. Banks that need private balances use Rayls Private Networks (per docs.rayls.com).</p>
 <p>For open funds or transparent public credit, public readability is fine. A bank may not want client positions readable on a public RPC. Banks use two privacy models:</p>
 <ul>
 <li>Canton uses sub-transaction privacy: each participant sees only the parts of a transaction they are party to (<a href="https://docs.canton.network/overview/learn/privacy-model">Canton privacy docs</a>). Broadridge's Distributed Ledger Repo on Canton averaged $397B a day in November 2026 ($7.7T settled that month, <a href="https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html">Broadridge</a>).</li>
@@ -315,14 +313,14 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <td>No (public)</td>
 <td>No (public)</td>
 <td>Yes (from docs, not tested)</td>
-<td>Public by design</td>
+<td>Public (open to read)</td>
 <td>Private from the public and other members, visible to the auditor (per docs)</td>
 </tr>
 </tbody>
 </table></div>
-<p>No single column in Table 4 has all four. Rayls Public Chain was tested live on three. The fourth, private balances, comes from the Rayls Private Networks docs.</p>
+<p>Rayls Public Chain met three of the four in live tests. The fourth, private balances, is covered by Rayls Private Networks (per docs.rayls.com, not tested).</p>
 <h2>How can you check this yourself?</h2>
-<p>Run these four commands. The script is standard-library Python, read-only, uses no API keys, and finishes in about a minute.</p>
+<p>Run these commands. The script is standard-library Python, read-only, uses no API keys, and finishes in about a minute.</p>
 <pre><code>git clone https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026
 cd rayls-w7-rwa-2026
 python3 verify.py

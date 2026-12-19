@@ -72,8 +72,8 @@ The live-tested primary RWA token on each of the five public chains gates who ma
 | Token (chain) | Live supply | Who may transact? (fresh wallet) | Passing control | Freeze | Forced move | Code / admin key | Who may read? (unauthenticated public RPC) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | NF01 (Rayls) | 10,000,000 | Reverts: `CannotTransfer` | OK, 61,788 gas | `setFrozenTokens` | `forcedTransfer` | Not upgradeable (role holders for `setFrozenTokens` and `forcedTransfer` not checked here) | Public read: 10,000,000 NF01 in one wallet (holder identity not verified) |
-| BUIDL (Ethereum) | 160,568,860.08 | Reverts: "Wallet not in registry service" | OK, 1,719,524 gas | Investor lock | `seize` | Upgradeable DS proxy; `owner()` returns an EOA | Public read: 55,269,639.12 BUIDL |
-| BUIDL (Avalanche) | 319,504,867.48 | Reverts: "Wallet not in registry service" | OK, 625,180 gas | Investor lock | `seize` | ERC-1967 proxy; `owner()` returns the same EOA | Public read: 272,014,216.25 BUIDL |
+| BUIDL (Ethereum) | 160,568,860.08 | Reverts: "Wallet not in registry service" | OK, 1,719,524 gas | Investor lock | `seize` | Upgradeable proxy | Public read: 55,269,639.12 BUIDL |
+| BUIDL (Avalanche) | 319,504,867.48 | Reverts: "Wallet not in registry service" | OK, 625,180 gas | Investor lock | `seize` | Upgradeable proxy | Public read: 272,014,216.25 BUIDL |
 | BUIDL (Solana) | 365,859,989.80 | Token-2022 `transferHook` (full address in Findings below) | Protocol-level hook | `freezeAuthority` | `permanentDelegate` | Token-2022 mint; PDA authority + transfer hook (full addresses below & in `raw/solana_buidl.json`) | Public read: 133,027,426.06 BUIDL |
 | OUSG (Ethereum) | 1,089,154.83 | Reverts: "`to` address must be KYC'd to receive tokens" | OK, 79,823 gas | Via KYC registry, not on token | Admin burn only | EIP-1967 proxy; admin is a contract | Public read: 336,339.56 OUSG |
 | BENJI (Stellar) | 1,030,029,236.56 authorized | `auth_required`: 1,413 authorized, 1,191 unauthorized | n/a | `auth_revocable` | `auth_clawback_enabled` | Issuer account with 15 signers, high threshold 6 | Public read: 310,269,213.22 BENJI |
@@ -85,8 +85,7 @@ Findings:
 - TokenOne's supply reconciles exactly. NF01, NF02 and NF03 add up to 35,000,000, matching the R$35M Rayls published for the three debentures, assuming 1 token = R$1.
 - On NF01 the rule lives in the token's compliance module. NF01's `ComplianceModuleV2` is verified, with KYC, allowlist and attestation functions. A brand-new wallet gets `canReceive = false`, and the transfer reverts with `CannotTransfer`, while the passing control to an approved wallet succeeds.
 - On Solana, BUIDL's controls sit under a program-owned PDA. BUIDL on Solana (`GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr`, 365.86M supply) runs on `spl-token-2022`. Its `transferHook` program is `FsE8mCJyvgMzqJbfHbJQm3iuf3cRZC6n2vZi1Q8rQCy2`. Its mint, freeze and permanent delegate authority is the PDA `APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ`, an account owned by program `7tXjmbkZVY3Gmg9kDBebcNXT1yC5pyoxxXVLwdbv9tvP` rather than a plain keypair ([`raw/solana_buidl.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json)).
-- On Ethereum and Avalanche, BUIDL's `owner()` returns an EOA, `0xe01605f6b6dc593b7d2917f4a0940db2a625b09e` on both chains ([`raw/evm_tokens.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/evm_tokens.json), [Ethereum](https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc), [Avalanche](https://snowtrace.io/token/0x53FC82f14F009009b440a706e31c9021E1196A2F)).
-- The token contracts on Rayls are not upgradeable proxies (the EIP-1967 implementation slot is empty). Their `setFrozenTokens` and `forcedTransfer` functions are the same class of regulated-asset controls that BUIDL, BENJI and OUSG have (investor lock and `seize`, Stellar `auth_revocable` and `auth_clawback_enabled`, and admin burn). BUIDL (EVM) and OUSG use upgradeable proxies ([BUIDL on Etherscan](https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc), [OUSG on Etherscan](https://etherscan.io/token/0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92)), which lets their issuers change the logic later.
+- The token contracts on Rayls are not upgradeable proxies (the EIP-1967 implementation slot is empty). Their `setFrozenTokens` and `forcedTransfer` functions are the same class of regulated-asset controls that BUIDL, BENJI and OUSG have (investor lock and `seize`, Stellar `auth_revocable` and `auth_clawback_enabled`, and admin burn). BUIDL and OUSG use upgradeable proxies (allowing contract logic updates), while NF01 is not a proxy (role holders not checked here).
 - BENJI gates transfers at the account level. Stellar's issuer flags make every holder need authorization, let the issuer freeze a holder, and let it claw back, controlled by a 15-signer multisig (high threshold 6) on the [BENJI issuer account](https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5).
 - Gas for the passing transfer in this test: BUIDL needed 1,719,524 gas on Ethereum ($0.1870) and 625,180 gas on Avalanche ($0.0288). The NF01 transfer on Rayls needed 61,788 gas ($0.0030).
 
@@ -121,8 +120,6 @@ Yes, on all five public chains with zero credentials. On these chains the issuer
 
 Rayls separates two layers. The Public Chain is open to read. Rayls Private Networks keep bank balances off the public RPC and visible to the auditor (per docs.rayls.com).
 
-Rayls Public Chain is open to read, like the other four. Banks that need private balances use Rayls Private Networks (per docs.rayls.com).
-
 For open funds or transparent public credit, public readability is fine. A bank may not want client positions readable on a public RPC. Banks use two privacy models:
 
 - Canton uses sub-transaction privacy: each participant sees only the parts of a transaction they are party to ([Canton privacy docs](https://docs.canton.network/overview/learn/privacy-model)). Broadridge's Distributed Ledger Repo on Canton averaged $397B a day in November 2026 ($7.7T settled that month, [Broadridge](https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html)).
@@ -154,13 +151,13 @@ These are the four institutional requirements I chose for this comparison.
 | Sub-2s finality | No (972s lag, 984s total) | Not shown by RPC lag (8.0s finalized-head lag; docs say sub-second consensus finality) | No (5.0s) | Close (2.17s) | From docs, not tested | 0s RPC finalized-head lag (measured, 1.29s) | From docs, not tested |
 | EVM smart-contract compatibility | Yes | Yes | No | No | No | Yes | From docs, not tested |
 | Dollar-priced gas (USDr, $0.0010–$0.0030 at test time) | No (ETH) | No (AVAX) | No (XLM) | No (SOL) | Fee model: from docs, not tested | Yes (USDr, pegged 1:1 to USD) | From docs, not tested |
-| Confidential balances | No (public) | No (public) | No (public) | No (public) | Yes (from docs, not tested) | Public by design | Private from the public and other members, visible to the auditor (per docs) |
+| Confidential balances | No (public) | No (public) | No (public) | No (public) | Yes (from docs, not tested) | Public (open to read) | Private from the public and other members, visible to the auditor (per docs) |
 
-No single column in Table 4 has all four. Rayls Public Chain was tested live on three. The fourth, private balances, comes from the Rayls Private Networks docs.
+Rayls Public Chain met three of the four in live tests. The fourth, private balances, is covered by Rayls Private Networks (per docs.rayls.com, not tested).
 
 ## How can you check this yourself?
 
-Run these four commands. The script is standard-library Python, read-only, uses no API keys, and finishes in about a minute.
+Run these commands. The script is standard-library Python, read-only, uses no API keys, and finishes in about a minute.
 
 ```
 git clone https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026

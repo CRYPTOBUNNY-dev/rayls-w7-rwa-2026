@@ -11,7 +11,7 @@ On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a r
 ## 1. Who may transact?
 
 - TokenOne NF01 (Rayls Public Chain): rejects a brand-new wallet with `CannotTransfer`; the approved transfer passes in 61,788 gas ($0.0030 in USDr). NF01 + NF02 + NF03 add up to 35,000,000, matching the R$35M issued, assuming 1 token = R$1.
-- BlackRock BUIDL (Ethereum and Avalanche): rejects a fresh wallet with `"Wallet not in registry service"`; `owner()` returns an EOA on both chains ([Etherscan](https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc), [Snowtrace](https://snowtrace.io/token/0x53FC82f14F009009b440a706e31c9021E1196A2F)); the Ethereum compliant transfer took 1,719,524 gas ($0.1870).
+- BlackRock BUIDL (Ethereum and Avalanche): rejects a fresh wallet with `"Wallet not in registry service"`; the Ethereum compliant transfer took 1,719,524 gas ($0.1870).
 - BlackRock BUIDL (Solana, 365.86M supply): uses `spl-token-2022` with `transferHook`, `freezeAuthority`, and `permanentDelegate`, anchored to a program-owned PDA rather than a plain keypair.
 - Ondo OUSG (Ethereum): rejects un-KYC'd wallets via its KYC registry; admin burn only, EIP-1967 contract admin.
 - Franklin Templeton BENJI (Stellar): `auth_required`, `auth_revocable`, and `auth_clawback_enabled` all on under a 15-signer multisig (threshold 6).
