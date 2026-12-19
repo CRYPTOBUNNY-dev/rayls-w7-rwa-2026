@@ -1,0 +1,46 @@
+{
+  "authority_account": {
+    "address": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+    "owner_program": "7tXjmbkZVY3Gmg9kDBebcNXT1yC5pyoxxXVLwdbv9tvP",
+    "program_owned_pda": true,
+    "space": 73
+  },
+  "chain": "solana",
+  "decimals": 6,
+  "extensions": {
+    "metadataPointer": {
+      "authority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+      "metadataAddress": "GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr"
+    },
+    "mintCloseAuthority": {
+      "closeAuthority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ"
+    },
+    "permanentDelegate": {
+      "delegate": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ"
+    },
+    "tokenMetadata": {
+      "additionalMetadata": [],
+      "mint": "GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr",
+      "name": "BlackRock USD Institutional Digital Liquidity Fund",
+      "symbol": "BUIDL",
+      "updateAuthority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+      "uri": "https://metadata.securitize.io/buidl.json"
+    },
+    "transferHook": {
+      "authority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+      "programId": "FsE8mCJyvgMzqJbfHbJQm3iuf3cRZC6n2vZi1Q8rQCy2"
+    }
+  },
+  "freezeAuthority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+  "issuer_source": "https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses",
+  "mint": "GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr",
+  "mintAuthority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+  "owner_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+  "pinned_slot": 483301563,
+  "program": "spl-token-2022",
+  "public_read_exposed": true,
+  "public_read_sample_balance": 133027426.06,
+  "public_read_sample_owner": "HYP6YSsagbnNtENSXbvNE95a6SUM83fLXiFYQMqLM9sz",
+  "public_read_sample_token_account": "7KQnuxzeuZ4gYqWeMp5VPL6YWtuQ4rwgzFFnMSqUhXDb",
+  "totalSupply": 365859989.8
+}

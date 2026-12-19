@@ -3,13 +3,13 @@
     {
       "desc": "RPC answers as chain 1",
       "id": "ethereum.chain_id",
-      "observed": "block 12.12s | finalized lag 804s | fee $0.00398",
+      "observed": "block 12.0s | finalized lag 972s | fee $0.00228",
       "pass": true
     },
     {
       "desc": "RPC answers as chain 43114",
       "id": "avalanche.chain_id",
-      "observed": "block 0.87s | finalized lag 6s | fee $0.00094",
+      "observed": "block 1.0s | finalized lag 7s | fee $0.00097",
       "pass": true
     },
     {
@@ -25,6 +25,12 @@
       "pass": true
     },
     {
+      "desc": "Solana mainnet RPC slots advancing",
+      "id": "solana.slots",
+      "observed": "slot 0.217s | fin lag 9 slots (1.95s) | fee $0.000299",
+      "pass": true
+    },
+    {
       "desc": "Rayls finalized block == latest block",
       "id": "rayls.deterministic",
       "observed": "lag 0 blocks",
@@ -33,7 +39,7 @@
     {
       "desc": "Ethereum finalized head trails latest",
       "id": "ethereum.finality_gap",
-      "observed": "lag 67 blocks",
+      "observed": "lag 81 blocks",
       "pass": true
     },
     {
@@ -79,6 +85,12 @@
       "pass": true
     },
     {
+      "desc": "who-may-read: unauthenticated balanceOf exposes holder",
+      "id": "NF01.6.public_read",
+      "observed": "0x9B170C46.. holds 10,000,000.00 NF01",
+      "pass": true
+    },
+    {
       "desc": "supply read at issuer-published address",
       "id": "NF02.1.supply",
       "observed": "20,000,000.00 NF02",
@@ -118,6 +130,12 @@
       "desc": "pause control readable, currently unpaused",
       "id": "NF02.5.pause",
       "observed": "paused=False",
+      "pass": true
+    },
+    {
+      "desc": "who-may-read: unauthenticated balanceOf exposes holder",
+      "id": "NF02.6.public_read",
+      "observed": "0x9B170C46.. holds 20,000,000.00 NF02",
       "pass": true
     },
     {
@@ -163,9 +181,15 @@
       "pass": true
     },
     {
+      "desc": "who-may-read: unauthenticated balanceOf exposes holder",
+      "id": "NF03.6.public_read",
+      "observed": "0x8b6878e9.. holds 5,000,000.00 NF03",
+      "pass": true
+    },
+    {
       "desc": "supply read at issuer-published address",
       "id": "BUIDL-ETH.1.supply",
-      "observed": "160,536,472.03 BUIDL",
+      "observed": "160,568,860.08 BUIDL",
       "pass": true
     },
     {
@@ -177,7 +201,7 @@
     {
       "desc": "passing control: approved transfer simulates OK",
       "id": "BUIDL-ETH.2.control",
-      "observed": "gas 1713775",
+      "observed": "gas 1719524",
       "pass": true
     },
     {
@@ -205,9 +229,15 @@
       "pass": true
     },
     {
+      "desc": "who-may-read: unauthenticated balanceOf exposes holder",
+      "id": "BUIDL-ETH.6.public_read",
+      "observed": "0xed71aa0d.. holds 55,269,639.12 BUIDL",
+      "pass": true
+    },
+    {
       "desc": "supply read at issuer-published address",
       "id": "BUIDL-AVAX.1.supply",
-      "observed": "319,435,166.76 BUIDL",
+      "observed": "319,504,867.48 BUIDL",
       "pass": true
     },
     {
@@ -219,7 +249,7 @@
     {
       "desc": "passing control: approved transfer simulates OK",
       "id": "BUIDL-AVAX.2.control",
-      "observed": "gas 619570",
+      "observed": "gas 625180",
       "pass": true
     },
     {
@@ -247,9 +277,15 @@
       "pass": true
     },
     {
+      "desc": "who-may-read: unauthenticated balanceOf exposes holder",
+      "id": "BUIDL-AVAX.6.public_read",
+      "observed": "0x76a38a6a.. holds 272,014,216.25 BUIDL",
+      "pass": true
+    },
+    {
       "desc": "supply read at issuer-published address",
       "id": "OUSG-ETH.1.supply",
-      "observed": "1,089,987.80 OUSG",
+      "observed": "1,089,154.83 OUSG",
       "pass": true
     },
     {
@@ -289,6 +325,12 @@
       "pass": true
     },
     {
+      "desc": "who-may-read: unauthenticated balanceOf exposes holder",
+      "id": "OUSG-ETH.6.public_read",
+      "observed": "0x1dD7950c.. holds 336,339.56 OUSG",
+      "pass": true
+    },
+    {
       "desc": "NF01+NF02+NF03 == issuer-stated R$35M",
       "id": "TokenOne.reconcile",
       "observed": "35,000,000",
@@ -323,11 +365,53 @@
       "id": "BENJI.multisig",
       "observed": "15 signers, high threshold 6",
       "pass": true
+    },
+    {
+      "desc": "who-may-read: unauthenticated Horizon exposes holder",
+      "id": "BENJI.6.public_read",
+      "observed": "GAHPQ5V26V.. holds 310,269,213.22 BENJI",
+      "pass": true
+    },
+    {
+      "desc": "supply read at BlackRock-published mint (Token-2022)",
+      "id": "BUIDL-SOL.1.supply",
+      "observed": "365,859,989.80 BUIDL (spl-token-2022)",
+      "pass": true
+    },
+    {
+      "desc": "Token-2022 transferHook enforces transfer gate",
+      "id": "BUIDL-SOL.2.gate",
+      "observed": "hook FsE8mCJyvgMz..",
+      "pass": true
+    },
+    {
+      "desc": "freezeAuthority set on mint",
+      "id": "BUIDL-SOL.3.freeze",
+      "observed": "auth APm3MWbXfMMK..",
+      "pass": true
+    },
+    {
+      "desc": "permanentDelegate enables forced transfer / recovery",
+      "id": "BUIDL-SOL.4.forced",
+      "observed": "delegate APm3MWbXfMMK..",
+      "pass": true
+    },
+    {
+      "desc": "authority is program-owned PDA (not a plain keypair)",
+      "id": "BUIDL-SOL.admin",
+      "observed": "owner prog 7tXjmbkZVY3G..",
+      "pass": true
+    },
+    {
+      "desc": "who-may-read: unauthenticated RPC exposes holder",
+      "id": "BUIDL-SOL.6.public_read",
+      "observed": "HYP6YSsagb.. holds 133,027,426.06 BUIDL",
+      "pass": true
     }
   ],
-  "checks_passed": 54,
-  "checks_total": 54,
-  "fresh_wallet": "0x7a8eaf322315cfcf10938f063bfcd173f4a9b7c4",
-  "generated_utc": "2026-12-17T12:27:33Z",
-  "seconds": 44.4
+  "checks_passed": 68,
+  "checks_total": 68,
+  "fresh_wallet": "0x684db52d578f53c88489931915518216b21354c2",
+  "generated_utc": "2026-12-19T06:25:55Z",
+  "seconds": 73.3
 }

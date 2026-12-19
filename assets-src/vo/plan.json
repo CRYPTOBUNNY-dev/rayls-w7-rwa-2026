@@ -2,49 +2,55 @@
  {
   "i": 0,
   "start": 0.3,
-  "dur": 5.37,
-  "text": "The Compliance Officer's RWA Test, running live. One command, read only, no keys."
+  "dur": 7.59,
+  "text": "The Compliance Officer's RWA Test, running live across five chains and three virtual machines. One command, read only, no keys."
  },
  {
   "i": 1,
-  "start": 6.8,
-  "dur": 4.12,
-  "text": "Four live chains first. On Rayls, the finalized block is the latest block."
+  "start": 8.14,
+  "dur": 9.66,
+  "text": "First, five live mainnets: Ethereum, Avalanche, Rayls, Stellar and Solana. On Rayls, the finalized block is the latest block, at one point two nine seconds."
  },
  {
   "i": 2,
-  "start": 13.4,
-  "dur": 7.74,
-  "text": "On Rayls mainnet, a transfer of TokenOne's NF01 to a brand-new wallet reverts with CannotTransfer. The approved transfer passes."
+  "start": 18.04,
+  "dur": 13.76,
+  "text": "On Rayls mainnet, TokenOne's NF01 reverts with CannotTransfer for a brand-new wallet, while the approved transfer passes. NF02 and NF03 have no module attached yet, and all three reconcile to thirty five million reais."
  },
  {
   "i": 3,
-  "start": 22.4,
-  "dur": 6.39,
-  "text": "NF02 and NF03 have no module attached yet. All three add up to the issuer's thirty five million reais."
+  "start": 32.05,
+  "dur": 10.69,
+  "text": "BlackRock's BUIDL rejects the fresh wallet on Ethereum and Avalanche, while registered holders pass. And the who-may-read check proves anyone with zero credentials can read two hundred seventy two million BUIDL in one wallet."
  },
  {
   "i": 4,
-  "start": 31.0,
-  "dur": 4.86,
-  "text": "BlackRock's BUIDL rejects the fresh wallet on Ethereum and Avalanche. Registered holders pass."
+  "start": 43.0,
+  "dur": 5.46,
+  "text": "Ondo's OUSG reverts unless the receiver is KYC'd, and its public holder balance is exposed too."
  },
  {
   "i": 5,
-  "start": 38.6,
-  "dur": 2.8,
-  "text": "Ondo's OUSG only lets a KYC'd wallet receive."
+  "start": 48.7,
+  "dur": 9.25,
+  "text": "On Stellar, Franklin Templeton's BENJI has auth required, revocable and clawback enabled under fifteen signers, yet Horizon still exposes a three hundred ten million BENJI holder."
  },
  {
   "i": 6,
-  "start": 42.2,
-  "dur": 4.67,
-  "text": "On Stellar, Franklin Templeton's BENJI issuer has auth required, revocable and clawback on."
+  "start": 59.5,
+  "dur": 8.83,
+  "text": "On Solana, BlackRock's BUIDL uses Token twenty twenty two with a transfer hook, freeze authority, permanent delegate, and a program owned authority rather than a plain keypair."
  },
  {
   "i": 7,
-  "start": 47.6,
-  "dur": 5.11,
-  "text": "Fifty four of fifty four checks pass, and every raw file matches its SHA-256 hash."
+  "start": 71.0,
+  "dur": 8.25,
+  "text": "All five public chains enforce transfer rules, yet all five expose institutional balances. That is why regulated banks need Rayls Private Networks and Enygma."
+ },
+ {
+  "i": 8,
+  "start": 79.5,
+  "dur": 5.48,
+  "text": "Sixty eight of sixty eight checks pass, and all five raw files match their SHA-256 hashes."
  }
 ]
