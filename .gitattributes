@@ -1,0 +1,3 @@
+# Keep hashed proof files byte-identical on every OS (Windows runners default to core.autocrlf=true)
+raw/*.json text eol=lf
+hashes.sha256 text eol=lf
