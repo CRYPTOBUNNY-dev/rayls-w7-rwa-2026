@@ -18,15 +18,17 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 .note{background:#1a1a1f;border:1px dashed #b49aff;border-radius:12px;padding:12px 14px;font-size:.85em;color:#d6d6dd}"""
 def page(title, body, extra=""):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title><meta name="description" content="Live, read-only compliance test of BUIDL, OUSG, BENJI and TokenOne's debentures on Ethereum, Avalanche, Stellar and Rayls: 54 of 54 checks pass.">
+<title>{html.escape(title)}</title><meta name="description" content="The Compliance Officer's RWA Test: 68 of 68 live checks across BUIDL, OUSG, BENJI and TokenOne's debentures on Ethereum, Avalanche, Stellar, Solana and Rayls.">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:image" content="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/cover-medium.png"><meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style></head><body><main>{extra}{body}</main></body></html>"""
 md=open(W+'/article-medium.md').read()
 b=markdown.markdown(md, extensions=['tables','fenced_code'])
 b=b.replace('<table>','<div class="tw"><table>').replace('</table>','</table></div>')
 vid='<video controls playsinline preload="metadata" poster="assets/terminal-pass.png" src="assets/walkthrough.mp4"></video>'
-b=b.replace('<p>Watch the live run with narration: <a href="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4">Watch the narrated walkthrough video</a></p>', '<p>Watch the live run with narration: <a href="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4">Watch the narrated walkthrough video</a></p>'+vid)
-bar='<div class="bar"><span class="pill">RAYLS RAIL · DEEP ANSWER</span><span>Review copy · <a href="binance-square.html">Binance Square preview</a> · <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026">GitHub repo</a></span></div>'
+vl='<p>Narrated walkthrough: <a href="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4">watch the live run</a></p>'
+assert b.count(vl)==1, 'video line'
+b=b.replace(vl, vl+vid)
+bar=''
 open(W+'/index.html','w').write(page("What is the best blockchain for RWA tokenization in 2026?", b, bar))
 bs=open(W+'/binance-square.md').read()
 names={"Cover":"IMAGE 1 · cover-binance-square.png (1200×628)","Scorecard":"IMAGE 2 · scorecard.png","Real terminal run":"IMAGE 3 · terminal-pass.png (real screenshot)","Fee and finality":"IMAGE 4 · chart-fee-finality.png","Deal flow":"IMAGE 5 · deal-flow.png"}

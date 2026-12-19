@@ -3,20 +3,28 @@
 3. Memeburn, BlackRock's first blockchain report: https://memeburn.com/blackrocks-first-blockchain-report-ranks-7-networks/
 4. Rayls Transparency Portal: https://dapp.rayls.com/transparency?utm_source=medium&utm_medium=community&utm_campaign=the_rail
 5. Rayls blog, TokenOne on the Rayls Public Chain: https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain?utm_source=medium&utm_medium=community&utm_campaign=the_rail
-6. Rayls on X, Capitare announcement (Dec 15, 2026): https://x.com/RaylsLabs/status/2132875148672065955
-7. Rayls blog, Núclea AMA recap: https://www.rayls.com/blog/nuclea-rayls-ama-recap?utm_source=medium&utm_medium=community&utm_campaign=the_rail
-8. Rayls docs, Rayls Private Networks: https://docs.rayls.com/docs/rayls-private-networks?utm_source=medium&utm_medium=community&utm_campaign=the_rail
-9. Rayls docs, Build for the Rayls Public Chain: https://docs.rayls.com/docs/public-chain-reference?utm_source=medium&utm_medium=community&utm_campaign=the_rail
-10. Rayls explorer, NF01: https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376?utm_source=medium&utm_medium=community&utm_campaign=the_rail
-11. BlackRock, official token addresses: https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses
-12. Ondo docs, smart contract addresses: https://docs.ondo.finance/addresses
-13. Stellar Horizon, BENJI issuer account: https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5
-14. Solscan, BlackRock BUIDL on Solana (Token-2022): https://solscan.io/token/GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr
-15. Solana docs, Token-2022 Extensions: https://solana.com/docs/tokens/extensions
-16. Circle, USDC smart contract for BUIDL investors: https://www.circle.com/pressroom/circle-announces-usdc-smart-contract-for-transfers-by-blackrocks-buidl-fund-investors
-17. EIB, first digital bond on a public blockchain: https://www.eib.org/en/press/all/2021-141-european-investment-bank-eib-issues-its-first-ever-digital-bond-on-a-public-blockchain
-18. Alea Research, Benji on Stellar: https://alearesearch.io/newsletters/benji-first-tokenized-treasuries
-19. Broadridge, Distributed Ledger Repo November 2026 volume: https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html
-20. Canton docs, Privacy model: https://docs.canton.network/overview/learn/privacy-model
-21. Chainlink data feeds: https://data.chain.link/
-22. Verifier repo: https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026
+6. Rayls blog, Public Chain mainnet launch on 30 April 2026: https://www.rayls.com/blog/rayls-public-chain-mainnet-launches?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+7. Rayls on X, Capitare announcement (Dec 15, 2026): https://x.com/RaylsLabs/status/2132875148672065955
+8. Rayls blog, Núclea AMA recap: https://www.rayls.com/blog/nuclea-rayls-ama-recap?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+9. Rayls docs, Rayls Private Networks: https://docs.rayls.com/docs/rayls-private-networks?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+10. Rayls docs, Public Chain Tokenomics (USDr): https://docs.rayls.com/docs/public-chain-tokenomics?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+11. Rayls docs, Build for the Rayls Public Chain (chain ID 72957): https://docs.rayls.com/docs/public-chain-reference?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+12. Rayls explorer, NF01: https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+13. Rayls explorer, NF02: https://explorer.rayls.com/token/0x424CdECec00bfe64be85F2d53A3e49Ee28d05F05?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+14. Rayls explorer, NF03: https://explorer.rayls.com/token/0x6A05c0A11AAe5366F0A2520695b516ff6372f26c?utm_source=medium&utm_medium=community&utm_campaign=the_rail
+15. BlackRock, official token addresses: https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses
+16. Etherscan, BUIDL on Ethereum: https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc
+17. Snowtrace, BUIDL on Avalanche: https://snowtrace.io/token/0x53FC82f14F009009b440a706e31c9021E1196A2F
+18. Etherscan, OUSG: https://etherscan.io/token/0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92
+19. Ondo docs, smart contract addresses: https://docs.ondo.finance/addresses
+20. Stellar Horizon, BENJI issuer account: https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5
+21. Solscan, BlackRock BUIDL on Solana (Token-2022): https://solscan.io/token/GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr
+22. Solana docs, Token-2022 Extensions: https://solana.com/docs/tokens/extensions
+23. Circle, USDC smart contract for BUIDL investors: https://www.circle.com/pressroom/circle-announces-usdc-smart-contract-for-transfers-by-blackrocks-buidl-fund-investors
+24. EIB, first digital bond on a public blockchain: https://www.eib.org/en/press/all/2021-141-european-investment-bank-eib-issues-its-first-ever-digital-bond-on-a-public-blockchain
+25. Alea Research, Benji on Stellar: https://alearesearch.io/newsletters/benji-first-tokenized-treasuries
+26. Broadridge, Distributed Ledger Repo November 2026 volume: https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html
+27. Canton docs, Privacy model: https://docs.canton.network/overview/learn/privacy-model
+28. Avalanche docs, Snowman consensus: https://build.avax.network/docs/primary-network/avalanche-consensus
+29. Chainlink data feeds: https://data.chain.link/
+30. Verifier repo: https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026

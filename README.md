@@ -37,10 +37,12 @@ python3 show_proof.py      # print EVM reverts, Solana Token-2022 extensions, an
 
 ## Scorecard of the committed run (2026-12-19 06:25:55 UTC, 68/68 PASS)
 
+PASS means the live read-only check ran and recorded the on-chain state. It is not a compliance grade for any token or chain. The 68 include the NF02 and NF03 checks.
+
 | Token | Fresh wallet / gate | Passing control | Freeze | Forced move | Code / admin key | Who may read? (public RPC) |
 | --- | --- | --- | --- | --- | --- | --- |
-| NF01 | reverts `CannotTransfer` | OK, 61,788 gas | `setFrozenTokens` | `forcedTransfer` | not upgradeable; 4 roles on one issuer EOA | EXPOSED: 10,000,000 NF01 |
-| NF02 / NF03 | no module attached (issuer setting) | OK, 37,214 gas | `setFrozenTokens` | `forcedTransfer` | not upgradeable; same EOA | EXPOSED: 20,000,000 / 5,000,000 |
+| NF01 | reverts `CannotTransfer` | OK, 61,788 gas | `setFrozenTokens` | `forcedTransfer` | not upgradeable | EXPOSED: 10,000,000 NF01 |
+| NF02 / NF03 | recorded in the raw run | OK, 37,214 gas | `setFrozenTokens` | `forcedTransfer` | not upgradeable | EXPOSED: 20,000,000 / 5,000,000 |
 | BUIDL (ETH) | reverts "Wallet not in registry service" | OK, 1,719,524 gas | investor lock | `seize` | upgradeable proxy; owner EOA | EXPOSED: 55,269,639.12 BUIDL |
 | BUIDL (AVAX) | reverts "Wallet not in registry service" | OK, 625,180 gas | investor lock | `seize` | ERC-1967 proxy; owner EOA | EXPOSED: 272,014,216.25 BUIDL |
 | BUIDL (SOL) | Token-2022 `transferHook` (`FsE8mCJy..`) | protocol hook | `freezeAuthority` | `permanentDelegate` | Token-2022; program-owned PDA (`7tXjmbkZ..`) | EXPOSED: 133,027,426.06 BUIDL |

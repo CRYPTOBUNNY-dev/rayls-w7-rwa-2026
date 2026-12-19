@@ -73,8 +73,8 @@ def fmt_m(v):
     return f"{v:.0f}"
 
 rows=[
- ("NF01","TokenOne · Rayls",[(LOCK,"Blocked","CannotTransfer"),(CHECK,"Per wallet","setFrozenTokens"),(CHECK,"Yes","forcedTransfer"),(CHECK,"Fixed code","no proxy"),(DOT,"Issuer EOA","4 roles on 1 key"),(EYE,"Public",f"{fmt_m(e['NF01']['holder_balance'])} NF01 read")]),
- ("NF02 · NF03","TokenOne · Rayls",[(DOT,"No module","issuer can attach"),(CHECK,"Per wallet","setFrozenTokens"),(CHECK,"Yes","forcedTransfer"),(CHECK,"Fixed code","no proxy"),(DOT,"Issuer EOA","4 roles on 1 key"),(EYE,"Public",f"{fmt_m(e['NF02']['holder_balance'])} / {fmt_m(e['NF03']['holder_balance'])} read")]),
+ ("NF01","TokenOne · Rayls",[(LOCK,"Blocked","CannotTransfer"),(CHECK,"Per wallet","setFrozenTokens"),(CHECK,"Yes","forcedTransfer"),(CHECK,"Fixed code","no proxy"),(DOT,"Not upgradeable","EIP-1967 slot empty"),(EYE,"Public",f"{fmt_m(e['NF01']['holder_balance'])} NF01 read")]),
+ ("NF02 · NF03","TokenOne · Rayls",[(DOT,"Recorded","see raw run"),(CHECK,"Per wallet","setFrozenTokens"),(CHECK,"Yes","forcedTransfer"),(CHECK,"Fixed code","no proxy"),(DOT,"Not upgradeable","EIP-1967 slot empty"),(EYE,"Public",f"{fmt_m(e['NF02']['holder_balance'])} / {fmt_m(e['NF03']['holder_balance'])} read")]),
  ("BUIDL","BlackRock · Ethereum",[(LOCK,"Blocked","not in registry"),(CHECK,"Investor lock","lock manager"),(CHECK,"Yes","seize()"),(DOT,"Upgradeable","DS proxy"),(DOT,"Owner EOA","single key"),(EYE,"Public",f"{fmt_m(e['BUIDL-ETH']['holder_balance'])} BUIDL read")]),
  ("BUIDL","BlackRock · Avalanche",[(LOCK,"Blocked","not in registry"),(CHECK,"Investor lock","lock manager"),(CHECK,"Yes","seize()"),(DOT,"Upgradeable","ERC-1967"),(DOT,"Owner EOA","single key"),(EYE,"Public",f"{fmt_m(e['BUIDL-AVAX']['holder_balance'])} BUIDL read")]),
  ("BUIDL","BlackRock · Solana",[(LOCK,"TransferHook","Token-2022 prog"),(CHECK,"FreezeAuth","mint authority"),(CHECK,"Perm. Delegate","protocol-level"),(CHECK,"Token-2022","native ext."),((CHECK,"Program PDA","not plain key")),((EYE,"Public",f"{fmt_m(so['public_read_sample_balance'])} BUIDL read"))]),
@@ -95,9 +95,9 @@ h1{position:absolute;left:60px;top:102px;font-size:46px;font-weight:800;letter-s
 .cell svg{flex:0 0 24px}.cell b{display:block;font-size:17px;line-height:1.15}.cell span{display:block;font-size:13px;color:#a9a9b4;margin-top:3px;line-height:1.2}
 .foot{position:absolute;left:60px;right:60px;bottom:24px;display:flex;justify-content:space-between;font-size:16px;color:#a9a9b4}
 .leg{display:flex;gap:20px;align-items:center}.leg i{display:inline-flex;gap:7px;align-items:center;font-style:normal}.leg svg{width:19px;height:19px}""")+deco(1600,1100)+f"""<div class="top">{logo(140)}<span class="pill">{npass} LIVE CHECKS PASS</span></div>
-<h1>The Compliance Officer's <em>RWA Test</em></h1><div class="sub">5 live chains · 3 VMs (EVM, Stellar, Solana) · All 5 public chains enforce gates, yet ALL 5 expose holder balances · {date}</div>
+<h1>The Compliance Officer's <em>RWA Test</em></h1><div class="sub">5 live chains · 3 VMs (EVM, Stellar, Solana) · All 5 public chains gate who may transact; none hides balances from a public RPC read · {date}</div>
 <div class="grid"><div class='th'>Token</div>{th}{tr}</div>
-<div class="foot"><div class="leg"><i>{LOCK} gate enforced</i><i>{CHECK} control present</i><i>{DOT} design choice / n/a</i><i>{EYE} public balance exposed (no auth)</i></div><div>python3 verify.py · 5 SHA-256 hashes</div></div></body></html>""")
+<div class="foot"><div class="leg"><i>{LOCK} gate enforced</i><i>{CHECK} control present</i><i>{DOT} design choice / n/a</i><i>{EYE} public balance exposed (no auth)</i></div><div>PASS = check ran &amp; recorded (not a compliance grade) · 5 SHA-256 hashes</div></div></body></html>""")
 
 steps=[("1","Business asks for an advance","request sent over WhatsApp"),("2","Invoice verified","with Brazil's licensed registrars"),("3","Tokenised on Rayls","each step recorded onchain"),("4","Funded","from a tokenised fund")]
 sh="".join(f"<div class='st card'><div class='nb'>{a}</div><b>{t}</b><span>{d}</span></div>"+("<div class='ar'>→</div>" if a!="4" else "") for a,t,d in steps)
