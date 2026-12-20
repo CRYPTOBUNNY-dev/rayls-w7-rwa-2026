@@ -37,3 +37,4 @@ Sources (as of December 19, 2026)
 35. Arbiscan, BlackRock BUIDL on Arbitrum One: https://arbiscan.io/token/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872
 36. ZKsync docs, Prividium architecture overview: https://docs.zksync.io/zk-stack/prividium/overview
 37. Prividium docs, Data published to L1: https://docs.prividium.com/getting-started/introduction/data-on-l1
+38. YouTube, narrated walkthrough: https://youtu.be/vKROCpZUgUQ

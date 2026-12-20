@@ -25,7 +25,7 @@ md=open(W+'/article-medium.md').read()
 b=markdown.markdown(md, extensions=['tables','fenced_code'])
 b=b.replace('<table>','<div class="tw"><table>').replace('</table>','</table></div>')
 vid='<video controls playsinline preload="metadata" poster="assets/terminal-pass.png" src="assets/walkthrough.mp4"></video>'
-vl='<p>Narrated walkthrough: <a href="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4">watch the live run</a></p>'
+vl='<p>Narrated walkthrough on YouTube: <a href="https://youtu.be/vKROCpZUgUQ">watch the live run</a></p>\n<p><a href="https://youtu.be/vKROCpZUgUQ">https://youtu.be/vKROCpZUgUQ</a></p>'
 assert b.count(vl)==1, 'video line'
 b=b.replace(vl, vl+vid)
 bar=''

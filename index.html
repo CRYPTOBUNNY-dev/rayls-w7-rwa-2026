@@ -196,7 +196,8 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 </ul>
 <p><img alt="Real terminal: python3 show_proof.py and sha256sum -c, 68 of 68 read-only checks ran and 6 of 6 SHA-256 hashes OK" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-pass.png?v=e76f089" /></p>
 <p><img alt="Real terminal: python3 verify_supplemental.py, 6 of 6 SHA-256 hashes and all supplemental checks for Ondo USDY, the TokenOne vault and BUIDL on Arbitrum One passed" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-proof-hashes.png?v=e76f089" /></p>
-<p>Narrated walkthrough: <a href="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4">watch the live run</a></p><video controls playsinline preload="metadata" poster="assets/terminal-pass.png" src="assets/walkthrough.mp4"></video>
+<p>Narrated walkthrough on YouTube: <a href="https://youtu.be/vKROCpZUgUQ">watch the live run</a></p>
+<p><a href="https://youtu.be/vKROCpZUgUQ">https://youtu.be/vKROCpZUgUQ</a></p><video controls playsinline preload="metadata" poster="assets/terminal-pass.png" src="assets/walkthrough.mp4"></video>
 <h2>How do Ethereum, Avalanche, Stellar, Solana and Rayls compare on finality and transfer cost?</h2>
 <p>I measured each figure live through public RPC on December 19, 2026. On Ethereum, Avalanche and Rayls, time to finality is the average block time plus the gap between the latest block and the block the RPC marks <code>finalized</code>. On Solana, it is the average slot time plus the gap between the processed slot and the finalized slot. On Stellar, a closed ledger is final, so the figure is the ledger close time.</p>
 <p>On Rayls the finalized block was the latest block (0s lag). With 1.29s blocks, that is the shortest time to finality of the five chains, as reported by the public RPC. Solana followed at 2.17s, Stellar closed a final ledger every 5.00s, Avalanche's public RPC finalized head trailed by 5 blocks (8.00s total), and Ethereum's finalized head trailed the latest block by 16 minutes. A basic transfer costs under a cent on all five chains. The BUIDL transfer on Ethereum cost $0.1870.</p>
@@ -390,4 +391,5 @@ e5a4fc022a8ada6a872f9d3a9c0c76612ee4bf17c0707b9496641efc247c75b8  raw/stellar_be
 <li>Arbiscan, BlackRock BUIDL on Arbitrum One: https://arbiscan.io/token/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872</li>
 <li>ZKsync docs, Prividium architecture overview: https://docs.zksync.io/zk-stack/prividium/overview</li>
 <li>Prividium docs, Data published to L1: https://docs.prividium.com/getting-started/introduction/data-on-l1</li>
+<li>YouTube, narrated walkthrough: https://youtu.be/vKROCpZUgUQ</li>
 </ol></main></body></html>

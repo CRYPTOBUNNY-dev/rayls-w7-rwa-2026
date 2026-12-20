@@ -72,6 +72,7 @@ USD conversion (committed run, finished 2026-12-19 06:25:55 UTC, rates in `raw/b
 - `.github/workflows/verify.yml`: GitHub Actions run of `show_proof.py` and `verify_supplemental.py` on ubuntu-latest and windows-latest
 - `show_proof.py`: prints EVM reverts, Solana Token-2022 extensions, and 5-chain public balance exposure
 - `assets/`: graphics, real terminal screenshots, narrated walkthrough (`walkthrough.mp4`)
+- Narrated walkthrough on YouTube: https://youtu.be/vKROCpZUgUQ
 - `article-medium.md`, `sources-plain.txt`, `binance-square.md`: the write-ups
 - `index.html`, `binance-square.html`: web versions
 

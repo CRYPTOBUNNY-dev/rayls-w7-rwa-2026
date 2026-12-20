@@ -100,7 +100,9 @@ Findings:
 
 ![Real terminal: python3 verify_supplemental.py, 6 of 6 SHA-256 hashes and all supplemental checks for Ondo USDY, the TokenOne vault and BUIDL on Arbitrum One passed](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-proof-hashes.png?v=e76f089)
 
-Narrated walkthrough: [watch the live run](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4)
+Narrated walkthrough on YouTube: [watch the live run](https://youtu.be/vKROCpZUgUQ)
+
+<https://youtu.be/vKROCpZUgUQ>
 
 ## How do Ethereum, Avalanche, Stellar, Solana and Rayls compare on finality and transfer cost?
 
@@ -237,3 +239,4 @@ It shows what each contract, mint, or issuer account enforces at one pinned bloc
 35. Arbiscan, BlackRock BUIDL on Arbitrum One: https://arbiscan.io/token/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872
 36. ZKsync docs, Prividium architecture overview: https://docs.zksync.io/zk-stack/prividium/overview
 37. Prividium docs, Data published to L1: https://docs.prividium.com/getting-started/introduction/data-on-l1
+38. YouTube, narrated walkthrough: https://youtu.be/vKROCpZUgUQ

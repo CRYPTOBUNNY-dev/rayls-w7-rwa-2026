@@ -50,5 +50,5 @@ Rayls Public Chain was tested live on three of the four needs in my test: EVM co
 Full links and reproducible proof
 
 - Full Deep Answer (article page): https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/
-- Narrated walkthrough video: https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4
+- Narrated walkthrough video (YouTube): https://youtu.be/vKROCpZUgUQ
 - Reproducible verifier and SHA-256 hashes (GitHub): https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026
