@@ -63,7 +63,7 @@ The committed run (December 19, 2026, 06:25 UTC) is pinned to Rayls block 16,762
 
 ## Which compliance controls do live RWA tokens enforce?
 
-![The Compliance Officer's RWA Test scorecard: 68 of 68 checks ran across 8 live token deployments on 5 chains and 3 VMs](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/scorecard.png)
+![The Compliance Officer's RWA Test scorecard: 68 of 68 checks ran on the December 19 committed run, plus supplemental checks on BUIDL on Arbitrum One (6th live chain), Ondo USDY and the TokenOne vault; 6 live chains and 3 VMs](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/scorecard.png)
 
 The live-tested primary RWA token on each of the five public chains gates who may transact. None of the five hides holder balances from a public RPC read.
 
@@ -96,9 +96,9 @@ Findings:
 - BENJI gates transfers at the account level. Stellar's issuer flags make every holder need authorization, let the issuer freeze a holder, and let it claw back, controlled by a 15-signer multisig (high threshold 6) on the [BENJI issuer account](https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5).
 - Gas for the passing transfer in this test: BUIDL needed 1,719,524 gas on Ethereum ($0.1870) and 625,180 gas on Avalanche ($0.0288). The NF01 transfer on Rayls needed 61,788 gas ($0.0030).
 
-![Real terminal: python3 verify.py, 68 of 68 checks ran across 5 chains and 5 of 5 SHA-256 hashes verified](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-pass.png)
+![Real terminal: python3 show_proof.py and sha256sum -c, 68 of 68 read-only checks ran and 6 of 6 SHA-256 hashes OK](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-pass.png)
 
-![Real terminal: eth_call revert reasons, Solana Token-2022 extensions, 5-chain who-may-read public exposure, and sha256sum -c](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-proof-hashes.png)
+![Real terminal: python3 verify_supplemental.py, 6 of 6 SHA-256 hashes and all supplemental checks for Ondo USDY, the TokenOne vault and BUIDL on Arbitrum One passed](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-proof-hashes.png)
 
 Narrated walkthrough: [watch the live run](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4)
 
