@@ -3,6 +3,7 @@
 1. Every file listed in hashes.sha256 matches its SHA-256.
 2. USDY: the saved list results and transfer simulations are internally consistent.
 3. TokenOne vault: re-decodes the saved claim calldata and explorer logs and re-checks every delivery match.
+4. BUIDL on Arbitrum One: re-decodes the saved revert data, preTransferCheck result, passing control and gas cost.
 Usage: python3 verify_supplemental.py"""
 import hashlib, json, os, sys
 H = os.path.dirname(os.path.abspath(__file__))
@@ -73,6 +74,39 @@ for (ti, di, to, amt, good), saved in zip(pairs, v["deliveries"]):
 tot = sum(p[3] for p in pairs)
 ok(tot == v["total_shares_delivered_raw"], f"total shares delivered {tot / 10**v['share_decimals']:,.6f} RLSTKONE02")
 print(f"      vault balances pinned at Rayls block {v['pinned_block']} ({v['pinned_block_time_utc']})")
+
+# 4. BUIDL on Arbitrum One (supplemental, December 20, 2026)
+def _reason(err):
+    data = (err or {}).get("data")
+    if isinstance(data, dict): data = data.get("data")
+    if isinstance(data, str) and data.startswith("0x08c379a0"):
+        b = bytes.fromhex(data[10:]); ln = int.from_bytes(b[32:64], "big")
+        return b[64:64+ln].decode("utf-8", "replace")
+    return None
+
+a = d.get("buidl_arbitrum")
+ok(a is not None, "Arbitrum BUIDL section present in raw/supplemental_checks.json")
+if a is not None:
+    ok(a["token"].lower() == "0xa6525ae43edcd03dc08e775774dcabd3bb925872" and a["symbol"] == "BUIDL" and a["chain_id"] == 42161,
+       "Arbitrum BUIDL token address (BlackRock official list), symbol and chain id 42161")
+    fw = a["fresh_wallet"]
+    ok(fw["nonce"] == 0 and fw["code_bytes"] == 0 and fw["balanceOf_raw"] == 0, "Arbitrum fresh wallet has nonce 0, no code and 0 BUIDL")
+    for k, label in [("sim_sender_to_fresh", "holder"), ("sim_largest_holder_to_fresh", "largest holder")]:
+        s_ = a[k]
+        ok(s_["reverted"] is True and _reason(s_.get("raw_error")) == "Wallet not in registry service" and s_.get("reason") == "Wallet not in registry service",
+           f"Arbitrum BUIDL simulated transfer {label} -> fresh wallet reverts: Wallet not in registry service")
+    ctl = a["sim_control_sender_to_registered"]
+    ok(bool(ctl) and ctl["reverted"] is False and int(ctl["result"], 16) == 1, "Arbitrum BUIDL passing control holder -> registered wallet succeeds")
+    ok(a["control_receiver"].lower() != fw["address"].lower() and a["sender"].lower() != a["control_receiver"].lower(), "Arbitrum control receiver is a different registered wallet")
+    bal = dec_bal = None
+    seen = {x["address"].lower(): x for x in a["addresses_seen"]}
+    h = seen.get(a["public_read_holder"].lower())
+    ok(h is not None and h["balance"] == a["public_read_holder_balance"] and a["public_read_holder_balance"] > 0 and a["public_read_unauthenticated"] is True,
+       f"Arbitrum who-may-read: unauthenticated balanceOf on a holder returned {a['public_read_holder_balance']:,.2f} BUIDL")
+    g, gp, px = a["control_transfer_gas_estimate"], a["gas_price_wei"], a["eth_usd"]["price"]
+    ok(abs(a["cost_usd_buidl_transfer"] - g * gp / 1e18 * px) < 1e-12 and abs(a["cost_usd_basic_transfer_21000_gas"] - 21000 * gp / 1e18 * px) < 1e-12,
+       f"Arbitrum gas cost recomputes: {g:,} gas x {gp / 1e9:.6f} gwei x ${px:,.2f} ETH = ${a['cost_usd_buidl_transfer']:.4f} BUIDL transfer, ${a['cost_usd_basic_transfer_21000_gas']:.6f} basic transfer")
+    print(f"      Arbitrum BUIDL pinned at block {a['pinned_block']} ({a['pinned_block_time_utc']}), totalSupply {a['totalSupply']:,.2f}")
 
 print()
 if fails:

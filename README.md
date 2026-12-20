@@ -9,7 +9,7 @@ The script asks **eight live RWA token deployments across five chains and three 
 ```
 python3 verify.py          # standard library only, no keys, no transactions, ~60-75 s
 sha256sum -c hashes.sha256 # re-check all 6 raw JSON files (5 from the committed run + supplemental)
-python3 verify_supplemental.py  # cross-platform: re-checks all 6 hashes and the supplemental USDY and TokenOne vault checks
+python3 verify_supplemental.py  # cross-platform: re-checks all 6 hashes and the supplemental USDY, TokenOne vault and Arbitrum BUIDL checks
 python3 show_proof.py      # print EVM reverts, Solana Token-2022 extensions, and 5-chain public balance exposure
 ```
 
@@ -67,7 +67,7 @@ USD conversion (committed run, finished 2026-12-19 06:25:55 UTC, rates in `raw/b
 
 - `verify.py`, `lib/`: the verifier (Python standard library)
 - `raw/*.json`, `hashes.sha256`: committed run plus `raw/supplemental_checks.json`, with a 6-file SHA-256 manifest
-- `supplemental_checks.py`: live read-only supplemental checks (Ondo USDY on Ethereum; TokenOne vault RLSTKONE02 share delivery on Rayls Public Chain), writes `raw/supplemental_checks.json`
+- `supplemental_checks.py`: live read-only supplemental checks (Ondo USDY on Ethereum; TokenOne vault RLSTKONE02 share delivery on Rayls Public Chain; BlackRock BUIDL on Arbitrum One), writes `raw/supplemental_checks.json`. The December 19 USDY and vault records are kept as committed; only the Arbitrum section is refreshed on a rerun
 - `verify_supplemental.py`: offline, cross-platform check of all 6 hashes and the supplemental results
 - `.github/workflows/verify.yml`: GitHub Actions run of `show_proof.py` and `verify_supplemental.py` on ubuntu-latest and windows-latest
 - `show_proof.py`: prints EVM reverts, Solana Token-2022 extensions, and 5-chain public balance exposure
@@ -75,6 +75,26 @@ USD conversion (committed run, finished 2026-12-19 06:25:55 UTC, rates in `raw/b
 - `article-medium.md`, `sources-plain.txt`, `binance-square.md`: the write-ups
 - `index.html`, `binance-square.html`: web versions
 
+
+## Supplemental: BlackRock BUIDL on Arbitrum One (December 20, 2026, read-only)
+
+A supplemental run added Arbitrum One as the sixth live chain (still 3 VMs). Results are in `raw/supplemental_checks.json` under `buidl_arbitrum` and are re-checked offline by `verify_supplemental.py`.
+
+| Item | Result |
+| --- | --- |
+| Token | [`0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872`](https://arbiscan.io/token/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872), from [BlackRock's official token addresses](https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses) |
+| RPC / chain id | `https://arb1.arbitrum.io/rpc` / 42161 |
+| Pinned block | 534,994,729 (2026-12-20T06:45:42Z) |
+| Name / symbol / decimals | BlackRock USD Institutional Digital Liquidity Fund / BUIDL / 6 |
+| `totalSupply` | 12,677,029.38 BUIDL |
+| Fresh wallet | `0xf695884c1f5da84b542cf6907cb5989c2b4617b3`, nonce 0, no code |
+| Holder -> fresh wallet | reverts `Wallet not in registry service` |
+| Passing control -> registered wallet | succeeds (`true`), 1,692,573 gas estimated |
+| Who may read | unauthenticated `balanceOf` returned 12,673,084.01 BUIDL for one holder |
+| Gas | 0.020032 gwei; ETH/USD $1,548.90 (Chainlink on Ethereum); BUIDL transfer about $0.0525; basic transfer about $0.000652 |
+
+The article compares ZKsync Prividium with Canton and Rayls Private Networks from the Prividium docs only ([architecture overview](https://docs.zksync.io/zk-stack/prividium/overview), [data published to L1](https://docs.prividium.com/getting-started/introduction/data-on-l1)).
+
 ## Limits
 
-`eth_call` and RPC reads show what a contract or mint enforces at one pinned block/slot; issuers can change modules, roles or proxy logic later. Not legal or investment advice. Each rerun uses a new random wallet and the latest blocks/slots, so supplies and fees move. Canton is covered in the article from primary docs, not by this script.
+`eth_call` and RPC reads show what a contract or mint enforces at one pinned block/slot; issuers can change modules, roles or proxy logic later. Not legal or investment advice. Each rerun uses a new random wallet and the latest blocks/slots, so supplies and fees move. Canton and ZKsync Prividium are covered in the article from primary docs, not by this script.

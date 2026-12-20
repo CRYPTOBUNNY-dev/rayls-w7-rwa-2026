@@ -1,22 +1,22 @@
 # What is the best blockchain for RWA tokenization in 2026?
 
-No single chain is best for every RWA issuer. I tested eight live RWA token deployments on five chains on December 19, 2026, and which chain fits depends on the issuer. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026). Rayls Public Chain's public RPC reported 1.29s to finality, with zero finalized-head lag in my test. This is an RPC measurement, not a direct comparison with Avalanche's consensus-finality figure.
+No single chain is best for every RWA issuer. I tested eight live RWA token deployments on five chains on December 19, 2026, added a live BlackRock BUIDL check on Arbitrum One on December 20, 2026, and which chain fits depends on the issuer. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026). Rayls Public Chain's public RPC reported 1.29s to finality, with zero finalized-head lag in my test. This is an RPC measurement, not a direct comparison with Avalanche's consensus-finality figure.
 
 Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.
 
 ![What is the best blockchain for RWA tokenization in 2026? The Compliance Officer's RWA Test, 68 of 68 checks ran](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/cover-medium.png)
 
-As of December 19, 2026, I ran the Compliance Officer's RWA Test (`verify.py`, [GitHub repo](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026)). It asks the same read-only compliance and privacy questions of eight live RWA token deployments. Those deployments sit on five chains across three execution environments: EVM (Ethereum, Avalanche and Rayls), Stellar native assets/Soroban (Stellar), and Solana SVM (Solana). Canton is included as a documentation-based comparison, not as one of the five chains tested by my script. All 68 checks ran, and every raw output is SHA-256 hashed so anyone can rerun it with a few commands.
+As of December 19, 2026, I ran the Compliance Officer's RWA Test (`verify.py`, [GitHub repo](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026)). It asks the same read-only compliance and privacy questions of eight live RWA token deployments. Those deployments sit on five chains across three execution environments: EVM (Ethereum, Avalanche and Rayls), Stellar native assets/Soroban (Stellar), and Solana SVM (Solana). On December 20, 2026, a supplemental read-only check added BlackRock BUIDL on Arbitrum One, bringing the live coverage to six chains, still across three execution environments. Canton and ZKsync Prividium are included as documentation-based comparisons, not as chains tested by my script. All 68 checks ran, and every raw output is SHA-256 hashed so anyone can rerun it with a few commands.
 
 A PASS here means the live read-only check ran and recorded the on-chain state. It is not a compliance grade for any token or chain. NF01 is TokenOne's debenture on Rayls Public Chain, and NF02 and NF03 are TokenOne's other two debentures there.
 
 Key takeaways
 
 - Ethereum holds $10.90B of the $22.38B on RWAWeekly's chain ranking (December 17, 2026), about 49% ([RWAWeekly](https://rwaweekly.io/compare/tokenised-rwas-by-blockchain/)).
-- Transfer gates work three ways: a contract check (NF01, BUIDL on Ethereum and Avalanche, OUSG), an issuer flag (BENJI), or a token extension (BUIDL on Solana).
-- NF01 (a TokenOne debenture on Rayls Public Chain), BUIDL (Ethereum and Avalanche), and OUSG reject a brand-new wallet in live `eth_call` simulations.
+- Transfer gates work three ways: a contract check (NF01, BUIDL on Ethereum, Avalanche and Arbitrum, OUSG), an issuer flag (BENJI), or a token extension (BUIDL on Solana).
+- NF01 (a TokenOne debenture on Rayls Public Chain), BUIDL (Ethereum, Avalanche and Arbitrum), and OUSG reject a brand-new wallet in live `eth_call` simulations.
 - BENJI enforces `auth_required` on Stellar, and BUIDL on Solana uses Token-2022's `transferHook` and `permanentDelegate`.
-- None of the five public chains hides holder balances from a public RPC read. Rayls offers Private Networks for that ([docs.rayls.com](https://docs.rayls.com/docs/rayls-private-networks)). One large holder per token is shown in Table 2.
+- None of the six live public chains hides holder balances from a public RPC read. Rayls offers Private Networks for that ([docs.rayls.com](https://docs.rayls.com/docs/rayls-private-networks)). One large holder per token is shown in Table 2.
 - An NF01 transfer on Rayls cost $0.0030 in USDr dollar-priced gas.
 
 ## Which blockchains hold the most tokenized RWAs in 2026?
@@ -82,6 +82,8 @@ NF01 is the primary Rayls token shown in the scorecard; TokenOne's other two deb
 
 Ondo uses two different gates on Ethereum. In my supplemental run at Ethereum block 26,664,908 (December 19, 2026, 14:08 UTC), OUSG's sibling USDY ([Ondo docs](https://docs.ondo.finance/addresses)) returned `isAllowed = true` for a brand-new wallet, with `isBlocked` and `isSanctioned` both false, and a simulated transfer from a holder to that wallet went through. OUSG, by contrast, rejected a brand-new wallet because the `to` address must be KYC'd.
 
+Arbitrum One is the sixth live chain. In a supplemental run at Arbitrum block 534,994,729 (December 20, 2026, 06:45 UTC), BlackRock BUIDL on Arbitrum ([`0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872`](https://arbiscan.io/token/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872), from [BlackRock's official list](https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses)) had a `totalSupply` of 12,677,029.38 BUIDL. A simulated transfer from a holder to a brand-new wallet (`0xf695884c1f5da84b542cf6907cb5989c2b4617b3`, nonce 0) reverted with "Wallet not in registry service", the same gate as BUIDL on Ethereum and Avalanche, while the passing control from that holder to a registered wallet succeeded. The control transfer was estimated at 1,692,573 gas; at the RPC gas price of 0.020032 gwei and Chainlink ETH/USD $1,548.90, that is about $0.0525, and a basic 21,000-gas transfer about $0.000652. An unauthenticated `balanceOf` read one holder's balance of 12,673,084.01 BUIDL, so holder balances on Arbitrum One are publicly readable, as on Ethereum ([supplemental checks](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/main/raw/supplemental_checks.json)).
+
 Contracts: [NF01](https://explorer.rayls.com/token/0x36f480c489F4cF6AAcF91C7605504a840060e376), [NF02](https://explorer.rayls.com/token/0x424CdECec00bfe64be85F2d53A3e49Ee28d05F05), [NF03](https://explorer.rayls.com/token/0x6A05c0A11AAe5366F0A2520695b516ff6372f26c), [BUIDL Ethereum](https://etherscan.io/token/0x7712c34205737192402172409a8F7ccef8aA2AEc), [BUIDL Avalanche](https://snowtrace.io/token/0x53FC82f14F009009b440a706e31c9021E1196A2F), [BUIDL Solana](https://solscan.io/token/GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr), [OUSG](https://etherscan.io/token/0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92), [BENJI issuer](https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5). Holder balances were read from one large holder per token; the exact holder addresses are in [`raw/evm_tokens.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/evm_tokens.json), [`raw/solana_buidl.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json) and [`raw/stellar_benji.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/stellar_benji.json), and can be reproduced with `verify.py`. Solana BUIDL's authority accounts are in [`raw/solana_buidl.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/solana_buidl.json). Addresses match [BlackRock's official list](https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses) and [Ondo's docs](https://docs.ondo.finance/addresses).
 
 Findings:
@@ -119,15 +121,16 @@ USD conversion rates for the committed run, all recorded in [`raw/bench.json`](h
 
 ![Time to finality and USD cost per transfer across Rayls, Solana, Stellar, Avalanche and Ethereum](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-fee-finality.png)
 
-## Can anyone read holder balances on a public RPC, and how do Canton and Rayls handle it?
+## Can anyone read holder balances on a public RPC, and how do Canton, ZKsync Prividium and Rayls handle it?
 
-Yes, on all five public chains with zero credentials. On these chains the issuer decides who may transact. Nobody decides who may read. None of them hides balances from a public RPC read: `verify.py` read one large holder balance on every one of the five chains (Table 2).
+Yes, on all six live public chains with zero credentials. On these chains the issuer decides who may transact. Nobody decides who may read. None of them hides balances from a public RPC read: `verify.py` read one large holder balance on every one of the five chains in the committed run (Table 2), and the supplemental check read one on Arbitrum One.
 
 Rayls separates two layers. The Public Chain is open to read. Rayls Private Networks keep internal bank activity on each institution's Sovereign chain. The network operator can read cross-chain transactions through the Auditor Explorer (per docs.rayls.com).
 
-For open funds or transparent public credit, public readability is fine. A bank may not want client positions readable on a public RPC. Banks use two privacy models:
+For open funds or transparent public credit, public readability is fine. A bank may not want client positions readable on a public RPC. For private balances, banks can compare these privacy models:
 
 - Canton uses sub-transaction privacy: each participant sees only the parts of a transaction they are party to ([Canton privacy docs](https://docs.canton.network/overview/learn/privacy-model)). Broadridge's Distributed Ledger Repo on Canton averaged $397B a day in November 2026 ($7.7T settled that month, [Broadridge](https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html)).
+- ZKsync Prividium (docs only) is a permissioned private chain for institutions, built on ZKsync. Per the Prividium docs, transaction contents, contract code, storage and balances stay on the chain's own infrastructure, and the Prividium API authorizes every JSON-RPC request and filters each response to the caller's permissions. A Prividium Ledger chain posts a batch commitment and a ZK proof to an L1 such as Ethereum, which show the batch number, the new state root and when the batch settled, not the transactions in it ([Prividium docs, architecture](https://docs.zksync.io/zk-stack/prividium/overview), [data published to L1](https://docs.prividium.com/getting-started/introduction/data-on-l1)). Unlike Canton, it is EVM-based; like Rayls Private Networks, it keeps ledger data inside operator-controlled infrastructure, while Rayls pairs that private layer with a public EVM chain.
 - Rayls pairs a public EVM chain with Rayls Private Networks. Each institution runs its own Sovereign chain, so client balances stay local. Cross-bank delivery-versus-payment settles through the Private Network Hub using Enygma. Other members cannot see the private transfer amounts and receivers. The network operator can read cross-chain activity through the Auditor Explorer (per docs.rayls.com). The Auditor Explorer is a web interface for searching decrypted cross-chain transactions ([Rayls Private Networks docs](https://docs.rayls.com/docs/rayls-private-networks)). Enygma Public, the public-chain version, is a testnet pilot (as of December 19, 2026, per docs.rayls.com).
 
 ![Capitare receivables deal flow on Rayls and who sees what across Public Chain, Sovereign chain, Hub and Auditor Explorer](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/deal-flow.png)
@@ -181,7 +184,7 @@ b6d624b8fbcd3d18bdf4fae6165edd0005ef32e1d3a7d75d5c88e346fb5f251a  raw/bench.json
 a84399fabd1452a7559d7c5b2f14266a83be98e95a5fbbdf443e3eb252b4f2bb  raw/evm_tokens.json
 55089dad2dfc4483b54441de85230fed30643482ebec97699ccc7501b6ec12f4  raw/solana_buidl.json
 e5a4fc022a8ada6a872f9d3a9c0c76612ee4bf17c0707b9496641efc247c75b8  raw/stellar_benji.json
-4f73144bab4b98530229b8bc0557ea88b4c451a75f053e492c8cadf6712440f4  raw/supplemental_checks.json
+4c2dd9bf1ab8f4eb41a23109d35f0288cd8c3f78ed4a287e3af713517cb5a240  raw/supplemental_checks.json
 ```
 
 ## What are the limits of this test?
@@ -189,7 +192,8 @@ e5a4fc022a8ada6a872f9d3a9c0c76612ee4bf17c0707b9496641efc247c75b8  raw/stellar_be
 It shows what each contract, mint, or issuer account enforces at one pinned block or slot. This is not legal advice.
 
 - `eth_call` simulates a transfer without sending it. A rule can change if an issuer attaches a module, changes roles or upgrades a proxy.
-- Canton was covered from primary docs and Broadridge's published figures, not by the script (Canton's public explorer sits behind a Cloudflare challenge).
+- Canton was covered from primary docs and Broadridge's published figures, and ZKsync Prividium from the Prividium docs, not by the script (Canton's public explorer sits behind a Cloudflare challenge).
+- The Arbitrum One BUIDL check is a supplemental run on December 20, 2026, saved in `raw/supplemental_checks.json`; it is not part of the 68 checks of the December 19 committed run.
 - Rayls Private Networks, Sovereign chains, and Enygma are described from Rayls documentation, not tested by the script.
 - RWAWeekly and the Rayls Transparency Portal measure differently, so I kept them as separate sources.
 - Each rerun uses a new random wallet and the latest blocks/slots, so supplies and fees will move.
@@ -230,3 +234,6 @@ It shows what each contract, mint, or issuer account enforces at one pinned bloc
 32. Rayls blog, What are crypto vaults? (TokenOne pilot vault): https://www.rayls.com/blog/what-are-crypto-vaults
 33. Rayls explorer, TokenOne vault share token RLSTKONE02: https://explorer.rayls.com/token/0x1811630B90e6966573e809270a5e9316A25DE6fe
 34. Rayls explorer, TokenOne vault claim transaction (logs): https://explorer.rayls.com/tx/0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21?tab=logs
+35. Arbiscan, BlackRock BUIDL on Arbitrum One: https://arbiscan.io/token/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872
+36. ZKsync docs, Prividium architecture overview: https://docs.zksync.io/zk-stack/prividium/overview
+37. Prividium docs, Data published to L1: https://docs.prividium.com/getting-started/introduction/data-on-l1

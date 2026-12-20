@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Supplemental live read-only checks (December 19, 2026): Ondo USDY on Ethereum and the
-TokenOne vault (RLSTKONE02) share delivery on Rayls Public Chain.
+"""Supplemental live read-only checks: Ondo USDY on Ethereum and the TokenOne vault (RLSTKONE02)
+share delivery on Rayls Public Chain (December 19, 2026), plus BlackRock BUIDL on Arbitrum One (December 20, 2026).
 Writes raw/supplemental_checks.json. Does not touch the five raw files of the 06:25:55 UTC run.
 Stdlib only. eth_call / eth_getLogs / eth_getTransactionByHash / balanceOf reads only. No keys, no transactions."""
 import json, os, sys, time, secrets
@@ -127,10 +127,105 @@ def vault():
     out["finished_utc"] = now()
     return out
 
+ARB = "https://arb1.arbitrum.io/rpc"
+BUIDL_ARB = "0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872"  # BlackRock official token addresses, "Arbitrum: 0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872"
+ETH_USD_FEED = "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"  # Chainlink ETH/USD on Ethereum
+EIP1967_IMPL = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"
+
+def revert_reason(err):
+    data = (err or {}).get("data")
+    if isinstance(data, dict): data = data.get("data")
+    if isinstance(data, str) and data.startswith("0x08c379a0"):
+        b = bytes.fromhex(data[10:]); ln = int.from_bytes(b[32:64], "big")
+        return b[64:64+ln].decode("utf-8", "replace")
+    return (err or {}).get("message")
+
+def buidl_arbitrum():
+    out = {"started_utc": now(), "rpc": ARB, "token": BUIDL_ARB,
+           "token_source": "https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses",
+           "explorer": "https://arbiscan.io/token/" + BUIDL_ARB}
+    out["chain_id"] = int(rpc(ARB, "eth_chainId", [])["result"], 16)
+    bn = rpc(ARB, "eth_blockNumber", [])["result"]
+    blk = rpc(ARB, "eth_getBlockByNumber", [bn, False])["result"]
+    out["pinned_block"], out["pinned_block_time_utc"] = int(bn, 16), ts(ARB, bn)
+    out["pinned_block_l1_block"] = int(blk["l1BlockNumber"], 16) if blk.get("l1BlockNumber") else None
+    out["token_code_bytes"] = (len(rpc(ARB, "eth_getCode", [BUIDL_ARB, bn])["result"]) - 2)//2
+    impl = rpc(ARB, "eth_getStorageAt", [BUIDL_ARB, EIP1967_IMPL, bn])["result"]
+    out["eip1967_implementation"] = "0x" + impl[-40:]
+    out["upgradeable_proxy"] = int(impl, 16) != 0
+    for s in ["name()", "symbol()"]: out[s[:-2]] = dec_string(call(ARB, BUIDL_ARB, s, "", bn)["result"])
+    dec = dec_uint(call(ARB, BUIDL_ARB, "decimals()", "", bn)["result"]); out["decimals"] = dec
+    out["totalSupply"] = dec_uint(call(ARB, BUIDL_ARB, "totalSupply()", "", bn)["result"]) / 10**dec
+    out["walletCount"] = dec_uint(call(ARB, BUIDL_ARB, "walletCount()", "", bn)["result"])
+    out["isPaused"] = b1(call(ARB, BUIDL_ARB, "isPaused()", "", bn))
+    fresh = "0x" + secrets.token_hex(20)
+    out["fresh_wallet"] = {"address": fresh,
+        "nonce": int(rpc(ARB, "eth_getTransactionCount", [fresh, bn])["result"], 16),
+        "code_bytes": (len(rpc(ARB, "eth_getCode", [fresh, bn])["result"]) - 2)//2,
+        "balanceOf_raw": dec_uint(call(ARB, BUIDL_ARB, "balanceOf(address)", enc_addr(fresh), bn)["result"])}
+    # addresses seen in BUIDL Transfer logs over the last ~10M Arbitrum blocks (the RPC allows 10M per query)
+    T = "0x" + keccak256(b"Transfer(address,address,uint256)").hex()
+    span = 9_999_999
+    lg = rpc(ARB, "eth_getLogs", [{"address": BUIDL_ARB, "topics": [T], "fromBlock": hex(int(bn, 16) - span), "toBlock": bn}])
+    logs = lg.get("result") or []
+    out["transfer_log_scan"] = {"from_block": int(bn, 16) - span, "to_block": int(bn, 16), "transfer_logs": len(logs)}
+    cands = []
+    for l in logs:
+        for t in l["topics"][1:3]:
+            a = "0x" + t[-40:]
+            if int(a, 16) and a not in cands: cands.append(a)
+    seen = []
+    for a in cands:
+        seen.append({"address": a, "code_bytes": (len(rpc(ARB, "eth_getCode", [a, bn])["result"]) - 2)//2,
+                     "balance": dec_uint(call(ARB, BUIDL_ARB, "balanceOf(address)", enc_addr(a), bn)["result"]) / 10**dec})
+    out["addresses_seen"] = seen
+    holders = sorted([x for x in seen if x["balance"] >= 1 and x["code_bytes"] == 0], key=lambda x: -x["balance"])
+    big = holders[0]["address"]                      # largest holder: who-may-read public balance read
+    sender = holders[-1]["address"]                  # a smaller holder EOA used as the transfer sender
+    out["public_read_holder"] = big
+    out["public_read_holder_balance"] = holders[0]["balance"]
+    out["public_read_unauthenticated"] = True
+    out["sender"] = sender
+    out["sender_balance"] = holders[-1]["balance"]
+    def sim(frm, to):
+        r = rpc(ARB, "eth_call", [{"from": frm, "to": BUIDL_ARB, "data": selector("transfer(address,uint256)") + enc_addr(to) + enc_uint(10**dec)}, bn])
+        if "result" in r: return {"reverted": False, "result": r["result"]}
+        return {"reverted": True, "reason": revert_reason(r["error"]), "raw_error": r["error"]}
+    out["sim_sender_to_fresh"] = sim(sender, fresh)
+    out["sim_largest_holder_to_fresh"] = sim(big, fresh)
+    pc = call(ARB, BUIDL_ARB, "preTransferCheck(address,address,uint256)", enc_addr(sender) + enc_addr(fresh) + enc_uint(10**dec), bn)
+    res = pc.get("result") or "0x"
+    out["preTransferCheck_fresh"] = {"raw_result": res, "code": int(res[2:66], 16) if len(res) >= 66 else None,
+                                     "reason": revert_reason({"data": "0x08c379a0" + res[2+128:]}) if len(res) > 130 else None}
+    control = None
+    for x in seen:
+        if x["address"] != sender and not sim(sender, x["address"])["reverted"]:
+            control = x["address"]; break
+    out["control_receiver"] = control
+    out["sim_control_sender_to_registered"] = sim(sender, control) if control else None
+    if control:
+        g = rpc(ARB, "eth_estimateGas", [{"from": sender, "to": BUIDL_ARB, "data": selector("transfer(address,uint256)") + enc_addr(control) + enc_uint(10**dec)}, bn])
+        out["control_transfer_gas_estimate"] = int(g["result"], 16) if "result" in g else None
+    gp = int(rpc(ARB, "eth_gasPrice", [])["result"], 16)
+    out["gas_price_wei"] = gp
+    out["gas_price_gwei"] = gp / 1e9
+    feed = call(ETH, ETH_USD_FEED, "latestAnswer()")
+    px = int(feed["result"], 16) / 1e8
+    out["eth_usd"] = {"feed": ETH_USD_FEED, "chain": "ethereum", "price": px}
+    out["cost_usd_basic_transfer_21000_gas"] = 21000 * gp / 1e18 * px
+    if out.get("control_transfer_gas_estimate"):
+        out["cost_usd_buidl_transfer"] = out["control_transfer_gas_estimate"] * gp / 1e18 * px
+    out["finished_utc"] = now()
+    return out
+
 if __name__ == "__main__":
-    data = {"description": "Supplemental read-only checks run after the 06:25:55 UTC committed run; the five original raw files are unchanged.",
-            "usdy_ethereum": usdy(), "tokenone_vault_rayls": vault()}
     p = os.path.join(H, "raw", "supplemental_checks.json")
+    prev = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    data = {"description": "Supplemental read-only checks run after the 06:25:55 UTC committed run (USDY on Ethereum and the TokenOne vault on Rayls, December 19, 2026; BUIDL on Arbitrum One, December 20, 2026); the five original raw files are unchanged."}
+    # The December 19 USDY and TokenOne vault records are kept exactly as committed; they are only run if missing.
+    data["usdy_ethereum"] = prev["usdy_ethereum"] if "usdy_ethereum" in prev else usdy()
+    data["tokenone_vault_rayls"] = prev["tokenone_vault_rayls"] if "tokenone_vault_rayls" in prev else vault()
+    data["buidl_arbitrum"] = buidl_arbitrum()
     with open(p, "w", newline="\n") as f:
         json.dump(data, f, indent=1, sort_keys=True); f.write("\n")
     print("wrote", p)

@@ -1,5 +1,97 @@
 {
- "description": "Supplemental read-only checks run after the 06:25:55 UTC committed run; the five original raw files are unchanged.",
+ "buidl_arbitrum": {
+  "addresses_seen": [
+   {
+    "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+    "balance": 348.44,
+    "code_bytes": 0
+   },
+   {
+    "address": "0x7f4e4384137b6af7732e4e0951832b4152082fbb",
+    "balance": 12673084.01,
+    "code_bytes": 0
+   },
+   {
+    "address": "0xc8abbd5bc34c943c908d99581e77d0a91b104515",
+    "balance": 0.0,
+    "code_bytes": 0
+   }
+  ],
+  "chain_id": 42161,
+  "control_receiver": "0x7f4e4384137b6af7732e4e0951832b4152082fbb",
+  "control_transfer_gas_estimate": 1692573,
+  "cost_usd_basic_transfer_21000_gas": 0.0006515788608000001,
+  "cost_usd_buidl_transfer": 0.05251641843623041,
+  "decimals": 6,
+  "eip1967_implementation": "0xdbf6db49066784a69244d3b33cf44c25ec86c0f7",
+  "eth_usd": {
+   "chain": "ethereum",
+   "feed": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+   "price": 1548.9
+  },
+  "explorer": "https://arbiscan.io/token/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872",
+  "finished_utc": "2026-12-20T06:45:46Z",
+  "fresh_wallet": {
+   "address": "0xf695884c1f5da84b542cf6907cb5989c2b4617b3",
+   "balanceOf_raw": 0,
+   "code_bytes": 0,
+   "nonce": 0
+  },
+  "gas_price_gwei": 0.020032,
+  "gas_price_wei": 20032000,
+  "isPaused": false,
+  "name": "BlackRock USD Institutional Digital Liquidity Fund",
+  "pinned_block": 534994729,
+  "pinned_block_l1_block": 26669880,
+  "pinned_block_time_utc": "2026-12-20T06:45:42Z",
+  "preTransferCheck_fresh": {
+   "code": 20,
+   "raw_result": "0x00000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000001e57616c6c6574206e6f7420696e20726567697374727920736572766963650000",
+   "reason": ""
+  },
+  "public_read_holder": "0x7f4e4384137b6af7732e4e0951832b4152082fbb",
+  "public_read_holder_balance": 12673084.01,
+  "public_read_unauthenticated": true,
+  "rpc": "https://arb1.arbitrum.io/rpc",
+  "sender": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+  "sender_balance": 348.44,
+  "sim_control_sender_to_registered": {
+   "result": "0x0000000000000000000000000000000000000000000000000000000000000001",
+   "reverted": false
+  },
+  "sim_largest_holder_to_fresh": {
+   "raw_error": {
+    "code": 3,
+    "data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001e57616c6c6574206e6f7420696e20726567697374727920736572766963650000",
+    "message": "execution reverted: Wallet not in registry service"
+   },
+   "reason": "Wallet not in registry service",
+   "reverted": true
+  },
+  "sim_sender_to_fresh": {
+   "raw_error": {
+    "code": 3,
+    "data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001e57616c6c6574206e6f7420696e20726567697374727920736572766963650000",
+    "message": "execution reverted: Wallet not in registry service"
+   },
+   "reason": "Wallet not in registry service",
+   "reverted": true
+  },
+  "started_utc": "2026-12-20T06:45:43Z",
+  "symbol": "BUIDL",
+  "token": "0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872",
+  "token_code_bytes": 170,
+  "token_source": "https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses",
+  "totalSupply": 12677029.38,
+  "transfer_log_scan": {
+   "from_block": 524994730,
+   "to_block": 534994729,
+   "transfer_logs": 47
+  },
+  "upgradeable_proxy": true,
+  "walletCount": 3
+ },
+ "description": "Supplemental read-only checks run after the 06:25:55 UTC committed run (USDY on Ethereum and the TokenOne vault on Rayls, December 19, 2026; BUIDL on Arbitrum One, December 20, 2026); the five original raw files are unchanged.",
  "tokenone_vault_rayls": {
   "asset": "0xa069d3798feab32994ac5d98a9f011da6024f334",
   "asset_symbol": "BRL1.p",

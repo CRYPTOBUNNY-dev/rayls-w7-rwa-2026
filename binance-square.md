@@ -1,18 +1,19 @@
 # What is the best blockchain for RWA tokenization in 2026?
 
-No single chain is best for every RWA issuer. I tested eight live RWA token deployments on five chains on December 19, 2026, and which chain fits depends on the issuer. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026). Rayls Public Chain's public RPC reported 1.29s to finality, with zero finalized-head lag in my test. This is an RPC measurement, not a direct comparison with Avalanche's consensus-finality figure.
+No single chain is best for every RWA issuer. I tested eight live RWA token deployments on five chains on December 19, 2026, added a live BlackRock BUIDL check on Arbitrum One on December 20, 2026, and which chain fits depends on the issuer. Ethereum holds the most tokenized RWA value ($10.90B of $22.38B on RWAWeekly's chain ranking, as of December 17, 2026). Rayls Public Chain's public RPC reported 1.29s to finality, with zero finalized-head lag in my test. This is an RPC measurement, not a direct comparison with Avalanche's consensus-finality figure.
 
 Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.
 
 ![Cover](assets/cover-binance-square.png)
 
-On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a read-only Python script with zero API keys, across 8 live RWA token deployments on 5 chains across 3 execution environments (EVM: Ethereum, Avalanche and Rayls; Stellar native assets; Solana SVM). Canton is included as a documentation-based comparison, not as one of the five chains tested by my script. All 68 of 68 checks ran, and 5/5 SHA-256 hashes verified; the later supplemental checks file makes it 6/6. A PASS means the live read-only check ran and recorded the on-chain state, not a compliance grade.
+On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a read-only Python script with zero API keys, across 8 live RWA token deployments on 5 chains across 3 execution environments (EVM: Ethereum, Avalanche and Rayls; Stellar native assets; Solana SVM). A supplemental read-only check on December 20, 2026 added BlackRock BUIDL on Arbitrum One, bringing the live coverage to six chains and 3 VMs. Canton and ZKsync Prividium are documentation-based comparisons, not chains tested by my script. All 68 of 68 checks ran, and 5/5 SHA-256 hashes verified; the later supplemental checks file makes it 6/6. A PASS means the live read-only check ran and recorded the on-chain state, not a compliance grade.
 
 ## 1. Who may transact?
 
 - TokenOne NF01 (Rayls Public Chain): rejects a brand-new wallet with `CannotTransfer`; the approved transfer passes in 61,788 gas ($0.0030 in USDr). NF01 + NF02 + NF03 add up to 35,000,000, matching the R$35M issued, assuming 1 token = R$1.
 - TokenOne pilot vault (Rayls Public Chain): one `claimSharesOnBehalf` transaction at Rayls block 14,870,020 (November 20, 2026) delivered RLSTKONE02 vault shares to three addresses, in Transfer logs 1, 3 and 5, each matched by the Deposit log after it.
 - BlackRock BUIDL (Ethereum and Avalanche): rejects a fresh wallet with `"Wallet not in registry service"`; the Ethereum compliant transfer took 1,719,524 gas ($0.1870).
+- BlackRock BUIDL (Arbitrum One, `0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872` from BlackRock's official list), supplemental run at block 534,994,729 (December 20, 2026, 06:45 UTC): supply 12,677,029.38; rejects a fresh wallet with `"Wallet not in registry service"`, and the passing control to a registered wallet succeeded (1,692,573 gas, about $0.0525).
 - BlackRock BUIDL (Solana, 365.86M supply): uses `spl-token-2022` with `transferHook`, `freezeAuthority`, and `permanentDelegate`, anchored to a program-owned PDA rather than a plain keypair.
 - Ondo OUSG (Ethereum): rejects un-KYC'd wallets via its KYC registry; admin burn only, EIP-1967 contract admin.
 - Ondo USDY (Ethereum), supplemental run at block 26,664,908 (December 19, 2026, 14:08 UTC): the allowlist returned `isAllowed = true` for a brand-new wallet, `isBlocked` and `isSanctioned` were false, and a simulated transfer to that wallet went through.
@@ -22,7 +23,7 @@ On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a r
 
 ## 2. Who may read?
 
-The live-tested primary RWA token on each of the five public chains gates who may transact. None of the five public chains hides holder balances from a public RPC read. Rayls offers Private Networks for that (docs.rayls.com). One large holder per token is shown in the scorecard and the Deep Answer.
+The live-tested primary RWA token on each of the five public chains gates who may transact. None of the six live public chains hides holder balances from a public RPC read; on Arbitrum One an unauthenticated `balanceOf` read 12,673,084.01 BUIDL in one holder wallet. Rayls offers Private Networks for that (docs.rayls.com). For institutional privacy, Canton (sub-transaction privacy) and ZKsync Prividium (docs only: permissioned private ZK chain where ledger data stays on the operator's infrastructure and batch commitments with ZK proofs settle to Ethereum) are compared from their docs. One large holder per token is shown in the scorecard and the Deep Answer.
 
 ![Real terminal run](assets/terminal-pass.png)
 

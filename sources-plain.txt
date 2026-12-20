@@ -34,3 +34,6 @@ Sources (as of December 19, 2026)
 32. Rayls blog, What are crypto vaults? (TokenOne pilot vault): https://www.rayls.com/blog/what-are-crypto-vaults
 33. Rayls explorer, TokenOne vault share token RLSTKONE02: https://explorer.rayls.com/token/0x1811630B90e6966573e809270a5e9316A25DE6fe
 34. Rayls explorer, TokenOne vault claim transaction (logs): https://explorer.rayls.com/tx/0x2ca2145deff94ea870d73a994437f688a802983e395fa57a48abe6f7be0acf21?tab=logs
+35. Arbiscan, BlackRock BUIDL on Arbitrum One: https://arbiscan.io/token/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872
+36. ZKsync docs, Prividium architecture overview: https://docs.zksync.io/zk-stack/prividium/overview
+37. Prividium docs, Data published to L1: https://docs.prividium.com/getting-started/introduction/data-on-l1
