@@ -38,54 +38,7 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <p>Rayls' $6.1M is from its own Transparency Portal, as of December 17, 2026. RWAWeekly's ranking does not include Rayls yet.</p>
 <p><img alt="Where tokenized RWAs live today: RWAWeekly top 8 chains, plus the Rayls Transparency Portal as a separate source" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-rwa-market.png?v=e76f089" /></p>
 <p><strong>Table 1. RWA market and where the cash leg settles (RWAWeekly figures as of December 17, 2026)</strong></p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Chain</th>
-<th>Tokenized RWA value (source)</th>
-<th>Real deployments</th>
-<th>Where the cash leg settles</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ethereum</td>
-<td>$10.90B (RWAWeekly)</td>
-<td>BlackRock BUIDL, Ondo OUSG, EIB EUR 100m digital bond (2021)</td>
-<td>Stablecoins. Circle's smart contract lets BUIDL holders swap shares for USDC, 24/7. The EIB bond was selected by Banque de France for its CBDC experiments</td>
-</tr>
-<tr>
-<td>Stellar</td>
-<td>$4.21B (RWAWeekly)</td>
-<td>Franklin Templeton BENJI</td>
-<td>Off-chain, through the fund. BENJI shares live on Stellar, and redemptions wait for a business day (Alea)</td>
-</tr>
-<tr>
-<td>Solana</td>
-<td>$1.80B (RWAWeekly)</td>
-<td>BlackRock BUIDL (365.86M tokens live on Token-2022 in my test)</td>
-<td>Not checked</td>
-</tr>
-<tr>
-<td>Avalanche</td>
-<td>$588.4M (RWAWeekly)</td>
-<td>BlackRock BUIDL (319.50M tokens on-chain in my test)</td>
-<td>Not checked (Circle source covers Ethereum only)</td>
-</tr>
-<tr>
-<td>Canton</td>
-<td>Not on RWAWeekly's chain ranking</td>
-<td>Broadridge Distributed Ledger Repo: $397B average daily repo volume in November 2026, $7.7T settled that month</td>
-<td>Bank-to-bank repo and collateral between permissioned participants</td>
-</tr>
-<tr>
-<td>Rayls</td>
-<td>$6.1M (Rayls Transparency Portal, as of December 17, 2026)</td>
-<td>TokenOne debentures (R$35M), Capitare receivables (announced Dec 15, 2026), Núclea (close to R$1B on a Rayls Private Network, as of the December 11, 2025 AMA recap)</td>
-<td>Check docs.rayls.com for the Public Chain cash leg; USDr is used for gas. The Rayls Private Networks docs describe Enygma DvP, which swaps Enygma tokens for ERC-721 or ERC-1155 tokens in one settlement on the Private Network Hub (Enygma Public is a testnet pilot, as of December 19, 2026, per docs.rayls.com)</td>
-</tr>
-</tbody>
-</table></div>
+<p><img alt="Table 1. RWA market and where the cash leg settles (RWAWeekly figures as of December 17, 2026)" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/table-1.png?v=e76f089" /></p>
 <p>Sources: <a href="https://rwaweekly.io/chains/">RWAWeekly</a>, <a href="https://www.circle.com/pressroom/circle-announces-usdc-smart-contract-for-transfers-by-blackrocks-buidl-fund-investors">Circle</a>, <a href="https://www.eib.org/en/press/all/2021-141-european-investment-bank-eib-issues-its-first-ever-digital-bond-on-a-public-blockchain">EIB</a>, <a href="https://alearesearch.io/newsletters/benji-first-tokenized-treasuries">Alea</a>, <a href="https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html">Broadridge</a>, <a href="https://docs.rayls.com/docs/rayls-private-networks">Rayls docs</a>, <a href="https://www.rayls.com/blog/nuclea-rayls-ama-recap">Núclea AMA recap</a>.</p>
 <h2>What does a compliance officer check on an RWA token?</h2>
 <p>Six questions: is the supply real, can a stranger receive the token (who may transact), can the issuer freeze it, can the issuer move or claw it back, can the issuer pause it, and can a stranger read holder balances (who may read). I also check whether the contract is upgradeable and what kind of key controls it.</p>
@@ -104,82 +57,7 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <p><img alt="The Compliance Officer's RWA Test scorecard: 68 of 68 checks ran on the December 19 committed run, plus supplemental checks on BUIDL on Arbitrum One (6th live chain), Ondo USDY and the TokenOne vault; 6 live chains and 3 VMs" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/scorecard.png?v=e76f089" /></p>
 <p>The live-tested primary RWA token on each of the five public chains gates who may transact. None of the five hides holder balances from a public RPC read.</p>
 <p><strong>Table 2. Live compliance and privacy scorecard (December 19, 2026, 06:25 UTC, 68 of 68 checks ran)</strong></p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Token (chain)</th>
-<th>Live supply</th>
-<th>Who may transact? (fresh wallet)</th>
-<th>Passing control</th>
-<th>Freeze</th>
-<th>Forced move</th>
-<th>Code / admin key</th>
-<th>Who may read? (unauthenticated public RPC)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>NF01 (Rayls)</td>
-<td>10,000,000</td>
-<td>Reverts: <code>CannotTransfer</code></td>
-<td>OK, 61,788 gas</td>
-<td><code>setFrozenTokens</code></td>
-<td><code>forcedTransfer</code></td>
-<td>Not upgradeable (role holders for <code>setFrozenTokens</code> and <code>forcedTransfer</code> not checked here)</td>
-<td>Public read: 10,000,000 NF01 in one wallet (holder identity not verified)</td>
-</tr>
-<tr>
-<td>BUIDL (Ethereum)</td>
-<td>160,568,860.08</td>
-<td>Reverts: "Wallet not in registry service"</td>
-<td>OK, 1,719,524 gas</td>
-<td>Investor lock</td>
-<td><code>seize</code></td>
-<td>Upgradeable proxy</td>
-<td>Public read: 55,269,639.12 BUIDL</td>
-</tr>
-<tr>
-<td>BUIDL (Avalanche)</td>
-<td>319,504,867.48</td>
-<td>Reverts: "Wallet not in registry service"</td>
-<td>OK, 625,180 gas</td>
-<td>Investor lock</td>
-<td><code>seize</code></td>
-<td>Upgradeable proxy</td>
-<td>Public read: 272,014,216.25 BUIDL</td>
-</tr>
-<tr>
-<td>BUIDL (Solana)</td>
-<td>365,859,989.80</td>
-<td>Token-2022 <code>transferHook</code> (full address in Findings below)</td>
-<td>Protocol-level hook</td>
-<td><code>freezeAuthority</code></td>
-<td><code>permanentDelegate</code></td>
-<td>Token-2022 mint; PDA authority + transfer hook (full addresses below &amp; in <code>raw/solana_buidl.json</code>)</td>
-<td>Public read: 133,027,426.06 BUIDL</td>
-</tr>
-<tr>
-<td>OUSG (Ethereum)</td>
-<td>1,089,154.83</td>
-<td>Reverts: "<code>to</code> address must be KYC'd to receive tokens"</td>
-<td>OK, 79,823 gas</td>
-<td>Via KYC registry, not on token</td>
-<td>Admin burn only</td>
-<td>EIP-1967 proxy; admin is a contract</td>
-<td>Public read: 336,339.56 OUSG</td>
-</tr>
-<tr>
-<td>BENJI (Stellar)</td>
-<td>1,030,029,236.56 authorized</td>
-<td><code>auth_required</code>: 1,413 authorized, 1,191 unauthorized</td>
-<td>n/a</td>
-<td><code>auth_revocable</code></td>
-<td><code>auth_clawback_enabled</code></td>
-<td>Issuer account with 15 signers, high threshold 6</td>
-<td>Public read: 310,269,213.22 BENJI</td>
-</tr>
-</tbody>
-</table></div>
+<p><img alt="Table 2. Live compliance and privacy scorecard (December 19, 2026, 06:25 UTC, 68 of 68 checks ran)" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/table-2.png?v=e76f089" /></p>
 <p>NF01 is the primary Rayls token shown in the scorecard; TokenOne's other two debentures (NF02 and NF03) are covered in the supply findings.</p>
 <p>Ondo uses two different gates on Ethereum. In my supplemental run at Ethereum block 26,664,908 (December 19, 2026, 14:08 UTC), OUSG's sibling USDY (<a href="https://docs.ondo.finance/addresses">Ondo docs</a>) returned <code>isAllowed = true</code> for a brand-new wallet, with <code>isBlocked</code> and <code>isSanctioned</code> both false, and a simulated transfer from a holder to that wallet went through. OUSG, by contrast, rejected a brand-new wallet because the <code>to</code> address must be KYC'd.</p>
 <p>Arbitrum One is the sixth live chain. In a supplemental run at Arbitrum block 534,994,729 (December 20, 2026, 06:45 UTC), BlackRock BUIDL on Arbitrum (<a href="https://arbiscan.io/token/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872"><code>0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872</code></a>, from <a href="https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses">BlackRock's official list</a>) had a <code>totalSupply</code> of 12,677,029.38 BUIDL. A simulated transfer from a holder to a brand-new wallet (<code>0xf695884c1f5da84b542cf6907cb5989c2b4617b3</code>, nonce 0) reverted with "Wallet not in registry service", the same gate as BUIDL on Ethereum and Avalanche, while the passing control from that holder to a registered wallet succeeded. The control transfer was estimated at 1,692,573 gas; at the RPC gas price of 0.020032 gwei and Chainlink ETH/USD $1,548.90, that is about $0.0525, and a basic 21,000-gas transfer about $0.000652. An unauthenticated <code>balanceOf</code> read one holder's balance of 12,673,084.01 BUIDL, so holder balances on Arbitrum One are publicly readable, as on Ethereum (<a href="https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/main/raw/supplemental_checks.json">supplemental checks</a>).</p>
@@ -225,104 +103,9 @@ video{width:100%;border-radius:14px;border:1px solid #26262d;margin:10px 0}
 <p>Núclea has tokenized close to R$1B of Brazilian receivables on a Rayls Private Network (as of the December 11, 2025 AMA recap), in production since June 2024 (<a href="https://www.rayls.com/blog/nuclea-rayls-ama-recap">Núclea AMA recap</a>), and on December 15, 2026 Rayls announced Capitare's WhatsApp-to-onchain invoice-advance workflow (<a href="https://x.com/RaylsLabs/status/2132875148672065955">Rayls on X</a>).</p>
 <h2>Which chain fits each issuer?</h2>
 <p><strong>Table 3. Compliance officer's decision matrix</strong></p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>If you need</th>
-<th>Best fit</th>
-<th>Evidence from this test and primary sources</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The most tokenized RWA value and DeFi reach</td>
-<td>Ethereum</td>
-<td>$10.90B of tokenized RWAs; BUIDL and OUSG gates enforced; 24/7 USDC swap route for BUIDL (trade-off: 984-second RPC-based time-to-finality estimate, public balances)</td>
-</tr>
-<tr>
-<td>Fund shares across many retail/institutional wallets with account-level issuer flags</td>
-<td>Stellar</td>
-<td>BENJI issuer: <code>auth_required</code>, <code>auth_revocable</code>, <code>auth_clawback_enabled</code> under 15-signer multisig; 5.0s final ledgers; $0.0000012 fee (trade-off: public balances)</td>
-</tr>
-<tr>
-<td>High-throughput non-EVM settlement with protocol-level token extensions</td>
-<td>Solana</td>
-<td>BUIDL-SOL (365.86M supply) uses Token-2022 <code>transferHook</code>, <code>freezeAuthority</code>, <code>permanentDelegate</code> under a program-owned PDA; 2.17s finality; $0.0003 fee (trade-off: public balances)</td>
-</tr>
-<tr>
-<td>Fast EVM transfers with BUIDL's registry gate</td>
-<td>Avalanche</td>
-<td>BUIDL live (319.50M supply) with the same registry gate; 7.0s finalized-head lag; 8.0s total (public RPC); $0.0288 compliant transfer (trade-off: AVAX gas, public balances)</td>
-</tr>
-<tr>
-<td>Bank-to-bank repo and collateral with sub-transaction privacy</td>
-<td>Canton</td>
-<td>$397B average daily repo on Broadridge DLR in November 2026; per-party encrypted views (trade-off: non-EVM, permissioned network)</td>
-</tr>
-<tr>
-<td>EVM compatibility, 1.29s RPC-reported finality in my Rayls test, dollar-priced gas, and private ledgers for banks (docs).</td>
-<td>Rayls</td>
-<td>RPC-reported finality (1.29s, 0s finalized-head lag); $0.0010–$0.0030 USDr gas; NF01 <code>CannotTransfer</code>, <code>setFrozenTokens</code>, <code>forcedTransfer</code>; Private ledger per bank (docs); Enygma DvP (docs; Enygma Public is a testnet pilot as of December 19, 2026); Núclea (close to R$1B, as of the December 11, 2025 AMA recap) is a Rayls production deployment; Capitare's receivables workflow was announced December 15, 2026</td>
-</tr>
-</tbody>
-</table></div>
+<p><img alt="Table 3. Compliance officer's decision matrix" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/table-3.png?v=e76f089" /></p>
 <p><strong>Table 4. Does Rayls meet all four requirements? Split by what was tested live and what comes from docs</strong></p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Requirement</th>
-<th>Ethereum</th>
-<th>Avalanche</th>
-<th>Stellar</th>
-<th>Solana</th>
-<th>Canton (docs only)</th>
-<th>Rayls Public Chain (tested live)</th>
-<th>Rayls Private Networks (docs only)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Sub-2s finality</td>
-<td>No (972s lag, 984s total)</td>
-<td>Not shown by RPC lag (7.0s finalized-head lag; 8.0s total; docs say sub-second consensus finality)</td>
-<td>No (5.0s)</td>
-<td>Close (2.17s)</td>
-<td>From docs, not tested</td>
-<td>0s RPC finalized-head lag (measured, 1.29s)</td>
-<td>From docs, not tested</td>
-</tr>
-<tr>
-<td>EVM smart-contract compatibility</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>No</td>
-<td>No</td>
-<td>No</td>
-<td>Yes</td>
-<td>From docs, not tested</td>
-</tr>
-<tr>
-<td>Dollar-priced gas (USDr, $0.0010–$0.0030 at test time)</td>
-<td>No (ETH)</td>
-<td>No (AVAX)</td>
-<td>No (XLM)</td>
-<td>No (SOL)</td>
-<td>Fee model: from docs, not tested</td>
-<td>Yes (USDr, pegged 1:1 to USD)</td>
-<td>From docs, not tested</td>
-</tr>
-<tr>
-<td>Confidential balances</td>
-<td>No (public)</td>
-<td>No (public)</td>
-<td>No (public)</td>
-<td>No (public)</td>
-<td>Yes (from docs, not tested)</td>
-<td>Public (open to read)</td>
-<td>Internal activity on each bank's Sovereign chain; cross-chain traffic readable by the network operator via Auditor Explorer (docs)</td>
-</tr>
-</tbody>
-</table></div>
+<p><img alt="Table 4. Does Rayls meet all four requirements? Split by what was tested live and what comes from docs" src="https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/table-4.png?v=e76f089" /></p>
 <p>Rayls Public Chain met three of the four in live tests. The fourth, private balances, is covered by Rayls Private Networks (per docs.rayls.com, not tested).</p>
 <h2>How can you check this yourself?</h2>
 <p>Run these commands. The script is standard-library Python, read-only, uses no API keys, and finishes in about a minute.</p>

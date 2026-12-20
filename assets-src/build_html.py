@@ -23,7 +23,15 @@ def page(title, body, extra=""):
 <style>{CSS}</style></head><body><main>{extra}{body}</main></body></html>"""
 md=open(W+'/article-medium.md').read()
 b=markdown.markdown(md, extensions=['tables','fenced_code'])
-b=b.replace('<table>','<div class="tw"><table>').replace('</table>','</table></div>')
+# Medium drops HTML tables on import, so index.html shows the PNG renders of the 4 tables instead.
+TB='https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/table-%d.png?v=e76f089'
+tcaps=re.findall(r'<p><strong>(Table (\d)\.[^<]*)</strong></p>', b)
+assert len(tcaps)==4, len(tcaps)
+tblocks=re.findall(r'<table>.*?</table>', b, flags=re.S)
+assert len(tblocks)==4, len(tblocks)
+for (cap,n),blk in zip(tcaps,tblocks):
+    b=b.replace(blk, f'<p><img alt="{cap}" src="{TB % int(n)}" /></p>', 1)
+assert '<table' not in b
 vid='<video controls playsinline preload="metadata" poster="assets/terminal-pass.png" src="assets/walkthrough.mp4"></video>'
 vl='<p>Narrated walkthrough on YouTube: <a href="https://youtu.be/vKROCpZUgUQ">watch the live run</a></p>\n<p><a href="https://youtu.be/vKROCpZUgUQ">https://youtu.be/vKROCpZUgUQ</a></p>'
 assert b.count(vl)==1, 'video line'
