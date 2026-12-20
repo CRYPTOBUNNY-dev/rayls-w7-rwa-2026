@@ -4,7 +4,7 @@ No single chain is best for every RWA issuer. I tested eight live RWA token depl
 
 Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.
 
-![Cover](assets/cover-binance-square.png?v=e76f089)
+![Cover](assets/cover-binance-square.png?v=bs250)
 
 On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a read-only Python script with zero API keys, across 8 live RWA token deployments on 5 chains across 3 execution environments (EVM: Ethereum, Avalanche and Rayls; Stellar native assets; Solana SVM). A supplemental read-only check on December 20, 2026 added BlackRock BUIDL on Arbitrum One, bringing the live coverage to six chains and 3 VMs. Canton and ZKsync Prividium are documentation-based comparisons, not chains tested by my script. All 68 of 68 checks ran, and 5/5 SHA-256 hashes verified; the later supplemental checks file makes it 6/6. A PASS means the live read-only check ran and recorded the on-chain state, not a compliance grade.
 
