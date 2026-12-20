@@ -74,6 +74,7 @@ USD conversion (committed run, finished 2026-12-19 06:25:55 UTC, rates in `raw/b
 - `assets/`: graphics, real terminal screenshots, narrated walkthrough (`walkthrough.mp4`)
 - Narrated walkthrough on YouTube: https://youtu.be/vKROCpZUgUQ
 - Deep Answer on Medium: https://medium.com/@cryptobunny_51809/what-is-the-best-blockchain-for-rwa-tokenization-in-2026-68aa4bef1f86
+- Binance Square cross-post: https://app.binance.com/uni-qr/cart/400874337777372
 - Live pages: https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/ (Medium import page) and https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/binance-square.html (Binance Square preview)
 - `article-medium.md`, `sources-plain.txt`, `binance-square.md`: the write-ups
 - `index.html`, `binance-square.html`: web versions
