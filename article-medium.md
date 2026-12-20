@@ -4,7 +4,7 @@ No single chain is best for every RWA issuer. I tested eight live RWA token depl
 
 Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.
 
-![What is the best blockchain for RWA tokenization in 2026? The Compliance Officer's RWA Test, 68 of 68 checks ran](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/cover-medium.png)
+![What is the best blockchain for RWA tokenization in 2026? The Compliance Officer's RWA Test, 68 of 68 checks ran](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/cover-medium.png?v=e76f089)
 
 As of December 19, 2026, I ran the Compliance Officer's RWA Test (`verify.py`, [GitHub repo](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026)). It asks the same read-only compliance and privacy questions of eight live RWA token deployments. Those deployments sit on five chains across three execution environments: EVM (Ethereum, Avalanche and Rayls), Stellar native assets/Soroban (Stellar), and Solana SVM (Solana). On December 20, 2026, a supplemental read-only check added BlackRock BUIDL on Arbitrum One, bringing the live coverage to six chains, still across three execution environments. Canton and ZKsync Prividium are included as documentation-based comparisons, not as chains tested by my script. All 68 checks ran, and every raw output is SHA-256 hashed so anyone can rerun it with a few commands.
 
@@ -29,7 +29,7 @@ Rayls Public Chain went live April 30, 2026 ([Rayls blog, mainnet launch](https:
 
 Rayls' $6.1M is from its own Transparency Portal, as of December 17, 2026. RWAWeekly's ranking does not include Rayls yet.
 
-![Where tokenized RWAs live today: RWAWeekly top 8 chains, plus the Rayls Transparency Portal as a separate source](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-rwa-market.png)
+![Where tokenized RWAs live today: RWAWeekly top 8 chains, plus the Rayls Transparency Portal as a separate source](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-rwa-market.png?v=e76f089)
 
 **Table 1. RWA market and where the cash leg settles (RWAWeekly figures as of December 17, 2026)**
 
@@ -63,7 +63,7 @@ The committed run (December 19, 2026, 06:25 UTC) is pinned to Rayls block 16,762
 
 ## Which compliance controls do live RWA tokens enforce?
 
-![The Compliance Officer's RWA Test scorecard: 68 of 68 checks ran on the December 19 committed run, plus supplemental checks on BUIDL on Arbitrum One (6th live chain), Ondo USDY and the TokenOne vault; 6 live chains and 3 VMs](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/scorecard.png)
+![The Compliance Officer's RWA Test scorecard: 68 of 68 checks ran on the December 19 committed run, plus supplemental checks on BUIDL on Arbitrum One (6th live chain), Ondo USDY and the TokenOne vault; 6 live chains and 3 VMs](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/scorecard.png?v=e76f089)
 
 The live-tested primary RWA token on each of the five public chains gates who may transact. None of the five hides holder balances from a public RPC read.
 
@@ -96,9 +96,9 @@ Findings:
 - BENJI gates transfers at the account level. Stellar's issuer flags make every holder need authorization, let the issuer freeze a holder, and let it claw back, controlled by a 15-signer multisig (high threshold 6) on the [BENJI issuer account](https://horizon.stellar.org/accounts/GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5).
 - Gas for the passing transfer in this test: BUIDL needed 1,719,524 gas on Ethereum ($0.1870) and 625,180 gas on Avalanche ($0.0288). The NF01 transfer on Rayls needed 61,788 gas ($0.0030).
 
-![Real terminal: python3 show_proof.py and sha256sum -c, 68 of 68 read-only checks ran and 6 of 6 SHA-256 hashes OK](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-pass.png)
+![Real terminal: python3 show_proof.py and sha256sum -c, 68 of 68 read-only checks ran and 6 of 6 SHA-256 hashes OK](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-pass.png?v=e76f089)
 
-![Real terminal: python3 verify_supplemental.py, 6 of 6 SHA-256 hashes and all supplemental checks for Ondo USDY, the TokenOne vault and BUIDL on Arbitrum One passed](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-proof-hashes.png)
+![Real terminal: python3 verify_supplemental.py, 6 of 6 SHA-256 hashes and all supplemental checks for Ondo USDY, the TokenOne vault and BUIDL on Arbitrum One passed](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/terminal-proof-hashes.png?v=e76f089)
 
 Narrated walkthrough: [watch the live run](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/walkthrough.mp4)
 
@@ -119,7 +119,7 @@ Measured live on December 19, 2026:
 
 USD conversion rates for the committed run, all recorded in [`raw/bench.json`](https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026/blob/2ce0aa81637399ff1b3d152974934e160731c5bc/raw/bench.json): ETH/USD $1,561.08 from Chainlink's on-chain feed `0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419` on Ethereum; AVAX/USD $6.147 from Chainlink's on-chain feed `0xFF3EEb22B5E3dE6e705b44749C2559d704923FD7` on Ethereum; SOL/USD $59.86 from the Chainlink feed above; XLM/USDC 0.1209 from the Stellar DEX order book mid; and USDr at $1, since gas on Rayls is paid in USDr. The Chainlink feeds and the Stellar order book were read during the run, which finished at 06:25:55 UTC on December 19, 2026.
 
-![Time to finality and USD cost per transfer across Rayls, Solana, Stellar, Avalanche and Ethereum](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-fee-finality.png)
+![Time to finality and USD cost per transfer across Rayls, Solana, Stellar, Avalanche and Ethereum](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/chart-fee-finality.png?v=e76f089)
 
 ## Can anyone read holder balances on a public RPC, and how do Canton, ZKsync Prividium and Rayls handle it?
 
@@ -133,7 +133,7 @@ For open funds or transparent public credit, public readability is fine. A bank 
 - ZKsync Prividium (docs only) is a permissioned private chain for institutions, built on ZKsync. Per the Prividium docs, transaction contents, contract code, storage and balances stay on the chain's own infrastructure, and the Prividium API authorizes every JSON-RPC request and filters each response to the caller's permissions. A Prividium Ledger chain posts a batch commitment and a ZK proof to an L1 such as Ethereum, which show the batch number, the new state root and when the batch settled, not the transactions in it ([Prividium docs, architecture](https://docs.zksync.io/zk-stack/prividium/overview), [data published to L1](https://docs.prividium.com/getting-started/introduction/data-on-l1)). Unlike Canton, it is EVM-based; like Rayls Private Networks, it keeps ledger data inside operator-controlled infrastructure, while Rayls pairs that private layer with a public EVM chain.
 - Rayls pairs a public EVM chain with Rayls Private Networks. Each institution runs its own Sovereign chain, so client balances stay local. Cross-bank delivery-versus-payment settles through the Private Network Hub using Enygma. Other members cannot see the private transfer amounts and receivers. The network operator can read cross-chain activity through the Auditor Explorer (per docs.rayls.com). The Auditor Explorer is a web interface for searching decrypted cross-chain transactions ([Rayls Private Networks docs](https://docs.rayls.com/docs/rayls-private-networks)). Enygma Public, the public-chain version, is a testnet pilot (as of December 19, 2026, per docs.rayls.com).
 
-![Capitare receivables deal flow on Rayls and who sees what across Public Chain, Sovereign chain, Hub and Auditor Explorer](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/deal-flow.png)
+![Capitare receivables deal flow on Rayls and who sees what across Public Chain, Sovereign chain, Hub and Auditor Explorer](https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/assets/deal-flow.png?v=e76f089)
 
 Núclea has tokenized close to R$1B of Brazilian receivables on a Rayls Private Network (as of the December 11, 2025 AMA recap), in production since June 2024 ([Núclea AMA recap](https://www.rayls.com/blog/nuclea-rayls-ama-recap)), and on December 15, 2026 Rayls announced Capitare's WhatsApp-to-onchain invoice-advance workflow ([Rayls on X](https://x.com/RaylsLabs/status/2132875148672065955)).
 

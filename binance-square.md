@@ -4,7 +4,7 @@ No single chain is best for every RWA issuer. I tested eight live RWA token depl
 
 Per docs.rayls.com, Rayls Private Networks are for banks that need private balances.
 
-![Cover](assets/cover-binance-square.png)
+![Cover](assets/cover-binance-square.png?v=e76f089)
 
 On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a read-only Python script with zero API keys, across 8 live RWA token deployments on 5 chains across 3 execution environments (EVM: Ethereum, Avalanche and Rayls; Stellar native assets; Solana SVM). A supplemental read-only check on December 20, 2026 added BlackRock BUIDL on Arbitrum One, bringing the live coverage to six chains and 3 VMs. Canton and ZKsync Prividium are documentation-based comparisons, not chains tested by my script. All 68 of 68 checks ran, and 5/5 SHA-256 hashes verified; the later supplemental checks file makes it 6/6. A PASS means the live read-only check ran and recorded the on-chain state, not a compliance grade.
 
@@ -19,13 +19,13 @@ On December 19, 2026, I ran The Compliance Officer's RWA Test (`verify.py`), a r
 - Ondo USDY (Ethereum), supplemental run at block 26,664,908 (December 19, 2026, 14:08 UTC): the allowlist returned `isAllowed = true` for a brand-new wallet, `isBlocked` and `isSanctioned` were false, and a simulated transfer to that wallet went through.
 - Franklin Templeton BENJI (Stellar): `auth_required`, `auth_revocable`, and `auth_clawback_enabled` all on under a 15-signer multisig (threshold 6).
 
-![Scorecard](assets/scorecard.png)
+![Scorecard](assets/scorecard.png?v=e76f089)
 
 ## 2. Who may read?
 
 The live-tested primary RWA token on each of the five public chains gates who may transact. None of the six live public chains hides holder balances from a public RPC read; on Arbitrum One an unauthenticated `balanceOf` read 12,673,084.01 BUIDL in one holder wallet. Rayls offers Private Networks for that (docs.rayls.com). For institutional privacy, Canton (sub-transaction privacy) and ZKsync Prividium (docs only: permissioned private ZK chain where ledger data stays on the operator's infrastructure and batch commitments with ZK proofs settle to Ethereum) are compared from their docs. One large holder per token is shown in the scorecard and the Deep Answer.
 
-![Real terminal run](assets/terminal-pass.png)
+![Real terminal run](assets/terminal-pass.png?v=e76f089)
 
 ## 3. Finality and cost (live Dec 19, 2026)
 
@@ -37,13 +37,13 @@ Measured live by public RPC: EVM chains use average block time plus the gap from
 - Avalanche: 8.00s public RPC finalized-head lag (5 blocks; Avalanche docs describe sub-second consensus finality), $0.0010 basic / $0.0288 BUIDL
 - Ethereum: 984s total (~16 min) (972s lag, 81 blocks), $0.0023 basic / $0.1870 BUIDL
 
-![Fee and finality](assets/chart-fee-finality.png)
+![Fee and finality](assets/chart-fee-finality.png?v=e76f089)
 
 ## 4. Bottom line: which chain fits which issuer
 
 Rayls Public Chain was tested live on three of the four needs in my test: EVM contracts, 1.29s finality as reported by each public RPC, and dollar-priced gas. The fourth, private balances, comes from the Rayls Private Networks docs, which describe Enygma DvP (Enygma Public is a testnet pilot, as of December 19, 2026, per docs.rayls.com). Núclea (close to R$1B, as of the December 11, 2025 AMA recap) is a Rayls production deployment, and Capitare's receivables workflow was announced December 15, 2026.
 
-![Deal flow](assets/deal-flow.png)
+![Deal flow](assets/deal-flow.png?v=e76f089)
 
 ---
 
