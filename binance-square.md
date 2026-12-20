@@ -49,6 +49,6 @@ Rayls Public Chain was tested live on three of the four needs in my test: EVM co
 
 Full links and reproducible proof
 
-- Full Deep Answer (article page): https://cryptobunny-dev.github.io/rayls-w7-rwa-2026/
+- Full Deep Answer on Medium: https://medium.com/@cryptobunny_51809/what-is-the-best-blockchain-for-rwa-tokenization-in-2026-68aa4bef1f86
 - Narrated walkthrough video (YouTube): https://youtu.be/vKROCpZUgUQ
 - Reproducible verifier and SHA-256 hashes (GitHub): https://github.com/CRYPTOBUNNY-dev/rayls-w7-rwa-2026

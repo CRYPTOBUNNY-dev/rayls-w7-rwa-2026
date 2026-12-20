@@ -42,6 +42,6 @@ bs=open(W+'/binance-square.md').read()
 names={"Cover":"IMAGE 1 · cover-binance-square.png (1200×628)","Scorecard":"IMAGE 2 · scorecard.png","Real terminal run":"IMAGE 3 · terminal-pass.png (real screenshot)","Fee and finality":"IMAGE 4 · chart-fee-finality.png","Deal flow":"IMAGE 5 · deal-flow.png"}
 bb=markdown.markdown(bs, extensions=['tables'])
 for k,v in names.items(): bb=bb.replace(f'<p><img alt="{k}"', f'<span class="slot">{v}</span><p><img alt="{k}"')
-note='<div class="note">Binance Square preview. Upload each yellow-labelled image where it appears. Links stay at the bottom. The links at the bottom point to the article page and the hosted walkthrough video; swap in the Medium and YouTube links once published if you want.</div>'
+note='<div class="note">Binance Square preview. Upload each yellow-labelled image where it appears. Links stay at the bottom. The links at the bottom point to the Medium article, the YouTube walkthrough and the GitHub repo.</div>'
 open(W+'/binance-square.html','w').write(page("Binance Square preview: What is the best blockchain for RWA tokenization in 2026?", bb, bar.replace('Binance Square preview','Full article').replace('binance-square.html','index.html')+note))
 print("ok", len(b), len(bb))
